@@ -14,7 +14,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 5 | Real Numbers (6) | `ch5-real-numbers.html` | Done (2026-12-06) |
 | 6 | Functions (11) | `ch6-functions.html` | Done (2026-12-06) |
 | 7 | Indices and Logarithms (6) | `ch7-indices-and-logarithms.html` | Done (2026-12-06) |
-| 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Not started |
+| 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Done (2026-12-06) |
 | 9 | Arithmetic (4) | `ch9-arithmetic.html` | Not started |
 | 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Not started |
 | 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Not started |
@@ -79,6 +79,10 @@ Labs: function machine, arrow diagrams (domain, codomain, range), composite mach
 
 Labs: power ladder (zero and negative indices), index-law tiles (multiply, divide, power, fractional), x-as-index stepper with graphs (incl. hidden quadratic), surd area squares and conjugates, log ruler (product, quotient, power laws), growth/decay time with logs. Trainer: index laws, fractional index, x in the index, surds, log laws, growth time.
 
+## Chapter 8 contents
+
+Labs: growing patterns with difference tables, arithmetic sequence steps on a line, arithmetic series pairing (forwards + backwards rectangle), quadratic sequences (second difference 2a), geometric terms and running totals, infinite series filling a bar a/(1 − r). Trainer: arithmetic term, arithmetic sum, quadratic sequence, geometric term, geometric sum, sum to infinity.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -90,3 +94,4 @@ Labs: power ladder (zero and negative indices), index-law tiles (multiply, divid
 | 2026-12-06 | Chapter 5 Real Numbers | (same session) |
 | 2026-12-06 | Chapter 6 Functions | (same session) |
 | 2026-12-06 | Chapter 7 Indices and Logarithms | (same session) |
+| 2026-12-06 | Chapter 8 Number Patterns, Sequences and Series | (same session) |

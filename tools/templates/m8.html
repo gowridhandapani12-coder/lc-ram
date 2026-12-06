@@ -1,0 +1,596 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:8@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 8</span>
+          <h1 style="margin-top:12px">Sequences and series.<br>Spot the rule,<br><em>add it all up.</em></h1>
+          <p class="lede">Number patterns and how to describe them. Arithmetic sequences and series, quadratic sequences, and geometric sequences and series. Finally, infinite series: how adding forever can still give a finite answer.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated infinite series: pieces a, ar, ar squared filling up a bar"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/6</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Six sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 8 (Number Patterns, Sequences and Series) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 7 Indices and Logarithms. Next: Chapter 9 Arithmetic.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the numbers and watch the pattern.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="patterns">
+        <div class="labhead"><span class="pill t">Growing patterns</span><p class="goal">Build each pattern stage by stage and count. The table underneath shows the differences between terms. Constant first differences mean a linear rule; constant second differences mean a quadratic rule.</p></div>
+        <div class="panel sim">
+          <canvas id="ptC" aria-label="The pattern at the chosen stage, above a table of terms and differences"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Pattern</span><div class="btns" id="ptPick"></div></div>
+            <div class="ctl"><label for="ptN">Stage n <output id="ptNo">4</output></label><input type="range" id="ptN" min="1" max="8" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="ptOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>How many matches for 50 squares?</div><div class="try"><b>2</b>Add up the odd L-shapes. What do you always get?</div><div class="try"><b>3</b>Which patterns have constant second differences?</div></div>
+      </div>
+
+      <div class="lab" data-lab="arith" hidden>
+        <div class="labhead"><span class="pill t">Equal steps</span><p class="goal">An arithmetic sequence adds the same number d (the common difference) each time: a, a + d, a + 2d, … The nth term is Tₙ = a + (n − 1)d. Plot the terms and they lie on a straight line with slope d.</p></div>
+        <div class="panel sim">
+          <canvas id="arC" aria-label="Terms of the arithmetic sequence plotted as points on a line, with steps of size d"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="arA">First term a <output id="arAo">3</output></label><input type="range" id="arA" min="-10" max="20" step="1" value="3"></div>
+            <div class="ctl"><label for="arD">Common difference d <output id="arDo">4</output></label><input type="range" id="arD" min="-5" max="6" step="1" value="4"></div>
+            <div class="ctl"><label for="arN">Term n <output id="arNo">6</output></label><input type="range" id="arN" min="1" max="10" step="1" value="6"></div>
+          </div>
+          <div class="readout" id="arOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Why is the nth term (n − 1)d and not nd?</div><div class="try"><b>2</b>Make a decreasing sequence. What is d?</div><div class="try"><b>3</b>Find a and d so that T₅ = 0.</div></div>
+      </div>
+
+      <div class="lab" data-lab="aseries" hidden>
+        <div class="labhead"><span class="pill t">Pair them up</span><p class="goal">To add an arithmetic series, write it forwards and backwards. Each column adds to a + l (first + last), and there are n columns, so 2Sₙ = n(a + l). That gives Sₙ = n/2 (a + l) = n/2 [2a + (n − 1)d].</p></div>
+        <div class="panel sim">
+          <canvas id="srC" aria-label="Bars of the series with the same bars flipped on top, forming a rectangle"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="srA">a <output id="srAo">2</output></label><input type="range" id="srA" min="1" max="10" step="1" value="2"></div>
+            <div class="ctl"><label for="srD">d <output id="srDo">3</output></label><input type="range" id="srD" min="0" max="4" step="1" value="3"></div>
+            <div class="ctl"><label for="srN">n <output id="srNo">6</output></label><input type="range" id="srN" min="2" max="12" step="1" value="6"></div>
+          </div>
+          <div class="readout" id="srOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Set a = 1, d = 1. Find 1 + 2 + … + 12.</div><div class="try"><b>2</b>Why is the rectangle exactly twice the sum?</div><div class="try"><b>3</b>What happens when d = 0?</div></div>
+      </div>
+
+      <div class="lab" data-lab="nonlin" hidden>
+        <div class="labhead"><span class="pill t">Second differences</span><p class="goal">In a quadratic sequence Tₙ = an² + bn + c the first differences go up steadily and the second differences are constant: always 2a. Plot the terms and they sit on a parabola.</p></div>
+        <div class="panel sim">
+          <canvas id="qlC" aria-label="Difference table of the quadratic sequence above a graph of its terms on a parabola"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="qlA">a <output id="qlAo">1</output></label><input type="range" id="qlA" min="-3" max="3" step="0.5" value="1"></div>
+            <div class="ctl"><label for="qlB">b <output id="qlBo">2</output></label><input type="range" id="qlB" min="-8" max="8" step="1" value="2"></div>
+            <div class="ctl"><label for="qlCc">c <output id="qlCo">0</output></label><input type="range" id="qlCc" min="-10" max="10" step="1" value="0"></div>
+          </div>
+          <div class="readout" id="qlOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Change only c. Which rows of the table change?</div><div class="try"><b>2</b>Make the second difference 6.</div><div class="try"><b>3</b>Set a = 0. What kind of sequence is left?</div></div>
+      </div>
+
+      <div class="lab" data-lab="geo" hidden>
+        <div class="labhead"><span class="pill t">Multiply each time</span><p class="goal">A geometric sequence multiplies by the same number r (the common ratio): a, ar, ar², … So Tₙ = arⁿ⁻¹ and Sₙ = a(1 − rⁿ)/(1 − r). Bars are the terms; the line is the running total.</p></div>
+        <div class="panel sim">
+          <canvas id="gsC" aria-label="Terms of the geometric sequence as bars, with the running total as a line"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="gsA">a <output id="gsAo">3</output></label><input type="range" id="gsA" min="1" max="10" step="1" value="3"></div>
+            <div class="ctl"><label for="gsR">Common ratio r <output id="gsRo">2</output></label><input type="range" id="gsR" min="-2" max="2" step="0.25" value="2"></div>
+            <div class="ctl"><label for="gsN">n <output id="gsNo">6</output></label><input type="range" id="gsN" min="1" max="10" step="1" value="6"></div>
+          </div>
+          <div class="readout" id="gsOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make r negative. What do the terms do?</div><div class="try"><b>2</b>Set r = 0.5. Does the total keep growing forever?</div><div class="try"><b>3</b>Why does the Sₙ formula fail when r = 1?</div></div>
+      </div>
+
+      <div class="lab" data-lab="infinite" hidden>
+        <div class="labhead"><span class="pill t">Adding forever</span><p class="goal">If −1 &lt; r &lt; 1, each piece is smaller than the last, and the pieces fill up a bar of length a/(1 − r) without ever passing it. That limit is the sum to infinity: S∞ = a/(1 − r).</p></div>
+        <div class="panel sim">
+          <canvas id="ivC" aria-label="Pieces of the series filling a bar of length a over one minus r, above a graph of the partial sums"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="ivA">a <output id="ivAo">4</output></label><input type="range" id="ivA" min="1" max="10" step="1" value="4"></div>
+            <div class="ctl"><label for="ivR">r <output id="ivRo">0.5</output></label><input type="range" id="ivR" min="0.05" max="0.95" step="0.05" value="0.5"></div>
+            <div class="ctl"><label for="ivN">Pieces n <output id="ivNo">5</output></label><input type="range" id="ivN" min="1" max="20" step="1" value="5"></div>
+          </div>
+          <div class="readout" id="ivOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>With r = 0.9, how many pieces to get within 1 of S∞?</div><div class="try"><b>2</b>Write 0.333… as 3/10 + 3/100 + … and find its sum.</div><div class="try"><b>3</b>Why is there no sum to infinity for r = 2?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Sequences and Series"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Arithmetic or geometric?</h2></div><p>Add the same, or multiply by the same.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Three kinds of sequence</p><h2>The shape of the terms</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Arithmetic</h3><p>Points on a straight line.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>Quadratic</h3><p>Points on a parabola.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Geometric</h3><p>Points on an exponential curve.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">½ + ¼ + ⅛ + …</p><h2>Getting closer to 1</h2></div><p>Partial sums of the halving series.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Sequences around you</p><h2>Where you'll use them</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Sequences and Series</h3>
+          <ol class="tips">
+            <li>First decide the type: same difference (arithmetic), same second difference (quadratic) or same ratio (geometric).</li>
+            <li>Two terms given? Write two equations in a and d (or a and r) and solve them simultaneously.</li>
+            <li>Tₙ is one term; Sₙ is a total. Read which one is asked for.</li>
+            <li>Sₙ − Sₙ₋₁ = Tₙ: a quick way to get a term from a sum formula.</li>
+            <li>"How many terms…?" questions give a quadratic in n: keep the positive whole answer.</li>
+            <li>S∞ = a/(1 − r) only works when −1 &lt; r &lt; 1. Say so.</li>
+            <li>Recurring decimals are infinite geometric series.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in sequence and series questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Sequences and series on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Arithmetic term</span><span class="big">Tₙ = a + (n − 1)d</span><dl><dt>d</dt><dd>Tₙ₊₁ − Tₙ, constant</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Arithmetic sum</span><span class="big">Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l)</span></div>
+        <div class="panel fcell"><span class="pill">Quadratic</span><span class="big">Tₙ = an² + bn + c</span><dl><dt>2nd difference</dt><dd>2a</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Geometric term</span><span class="big">Tₙ = arⁿ⁻¹</span><dl><dt>r</dt><dd>Tₙ₊₁ ÷ Tₙ, constant</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Geometric sum</span><span class="big">Sₙ = a(1 − rⁿ)/(1 − r), r ≠ 1</span></div>
+        <div class="panel fcell"><span class="pill">Sum to infinity</span><span class="big">S∞ = a/(1 − r), −1 &lt; r &lt; 1</span></div>
+        <div class="panel fcell"><span class="pill">Term from sum</span><span class="big">Tₙ = Sₙ − Sₙ₋₁</span></div>
+        <div class="panel fcell"><span class="pill">Sigma</span><span class="big">Σ (r = 1 to n) of Tᵣ = Sₙ</span></div>
+        <div class="panel fcell"><span class="pill a">Handy sums</span><span class="big">1 + 2 + … + n = n(n + 1)/2 · 1 + 3 + … + (2n − 1) = n²</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 8 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  patterns:'<circle cx="5" cy="18" r="1.6"/><circle cx="10" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/><circle cx="7.5" cy="13" r="1.6"/><circle cx="12.5" cy="13" r="1.6"/><circle cx="10" cy="8" r="1.6"/>',
+  arith:'<path d="M3 20l18-14" stroke-dasharray="2 3"/><circle cx="5" cy="18.5" r="1.8"/><circle cx="11" cy="14" r="1.8"/><circle cx="17" cy="9.5" r="1.8"/>',
+  aseries:'<path d="M4 20V14M9 20V11M14 20V8M19 20V5"/><path d="M4 14V4M9 11V4M14 8V4M19 5V4" opacity=".45"/>',
+  nonlin:'<path d="M3 4q9 26 18 0"/><circle cx="7" cy="12" r="1.6"/><circle cx="12" cy="16.5" r="1.6"/><circle cx="17" cy="12" r="1.6"/>',
+  geo:'<path d="M4 20V17M9 20V14M14 20V9M19 20V3"/>',
+  infinite:'<path d="M2 12h20"/><path d="M12 8v8M18 9v6M21 10v4"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"patterns", name:"Patterns", short:"Count stage by stage; look at the differences.", tint:"var(--blush)"},
+  {id:"arith", name:"Arithmetic sequences", short:"Add d each time: Tₙ = a + (n − 1)d.", tint:"var(--apricot)"},
+  {id:"aseries", name:"Arithmetic series", short:"Pair first and last: Sₙ = n/2 (a + l).", tint:"var(--sage)"},
+  {id:"nonlin", name:"Quadratic sequences", short:"Constant second difference 2a.", tint:"var(--cream)"},
+  {id:"geo", name:"Geometric sequences and series", short:"Multiply by r: Tₙ = arⁿ⁻¹.", tint:"var(--blush)"},
+  {id:"infinite", name:"Infinite series", short:"S∞ = a/(1 − r) when −1 < r < 1.", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["patterns","describe a pattern with a rule and use differences to find its type"],
+  ["arith","find and use the nth term of an arithmetic sequence"],
+  ["aseries","find the sum of an arithmetic series"],
+  ["nonlin","find the nth term of a quadratic sequence"],
+  ["geo","find terms and sums of geometric sequences"],
+  ["infinite","find the sum to infinity, including recurring decimals"],
+];
+const LO_HEAD = {patterns:"8.1",arith:"8.2",aseries:"8.3",nonlin:"8.4",geo:"8.5",infinite:"8.6"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Sequence","","An ordered list of numbers following a rule.","patterns"],
+  ["Term","","One number in a sequence. Tₙ is the nth term.","patterns"],
+  ["First difference","","The gap between consecutive terms.","patterns"],
+  ["Second difference","","The gap between consecutive first differences.","patterns"],
+  ["Linear sequence","","A sequence with constant first differences.","patterns"],
+  ["Arithmetic sequence","","Each term is the previous one plus a fixed number d.","arith"],
+  ["Common difference","d","The fixed amount added each time.","arith"],
+  ["First term","a","T₁, the starting value.","arith"],
+  ["nth term","general term","A formula for Tₙ in terms of n.","arith"],
+  ["Series","","The sum of the terms of a sequence.","aseries"],
+  ["Arithmetic series","","The sum of an arithmetic sequence.","aseries"],
+  ["Last term","l","The final term in a finite series.","aseries"],
+  ["Sigma notation","Σ","Shorthand for a sum of terms.","aseries"],
+  ["Quadratic sequence","","A sequence with constant second differences; Tₙ = an² + bn + c.","nonlin"],
+  ["Geometric sequence","","Each term is the previous one times a fixed number r.","geo"],
+  ["Common ratio","r","The fixed multiplier: Tₙ₊₁ ÷ Tₙ.","geo"],
+  ["Geometric series","","The sum of a geometric sequence.","geo"],
+  ["Alternating sequence","","Terms switch sign, as when r < 0.","geo"],
+  ["Infinite series","","A series that never ends.","infinite"],
+  ["Converge","","Get closer and closer to a fixed value.","infinite"],
+  ["Diverge","","Not settle on a value: grow without limit or keep jumping.","infinite"],
+  ["Sum to infinity","S∞","The value the partial sums converge to.","infinite"],
+  ["Partial sum","Sₙ","The sum of the first n terms.","infinite"],
+  ["Recurring decimal","","A decimal with a block of digits that repeats forever.","infinite"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["common difference","Common difference"],["common ratio","Common ratio"],["converge","Converge"],["partial sum","Partial sum"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const nice = v => { const p=10**Math.floor(Math.log10(v)), m=v/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+const SUB = "₀₁₂₃₄₅₆₇₈₉", sb = n => String(n).split("").map(c=>SUB[c]??c).join("");
+function poly(cs, v="n"){ const n=cs.length-1; let s=""; cs.forEach((c,i)=>{ const p=n-i; if(Math.abs(c)<1e-12) return; const ac=Math.abs(c), num=dn(ac,3), body=(num==="1"&&p>0?"":num)+(p>0? v+(p>1?"²":"") : ""); s += s? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; }
+function gplot(ctx,w,h,o){ if(!o.noBg) bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, {x0,x1,y0,y1}=o;
+  const fr=frame(ctx,w,h,{x0,x1,y0,y1,xl:o.xl||"n",yl:o.yl||"Tₙ",compact:cp,xt:o.xt,yt:o.yt}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B];
+  (o.hl||[]).forEach(([y,col])=>line(ctx,fr.L,fr.Y(y),w-fr.R,fr.Y(y),col,1.4,[5,5]));
+  (o.fns||[]).forEach(F_=>curve(ctx,F_.f,F_.a??x0,F_.b??x1,fr.X,fr.Y,F_.col,(F_.lw||3)*(cp?0.7:1),F_.dash,clip));
+  return fr; }
+const yBounds = (vals,pad=0.12) => { let lo=Math.min(0,...vals), hi=Math.max(0,...vals); if(hi-lo<1){ hi+=1; } const p=(hi-lo)*pad; return [lo-(lo<0?p:p*0.3), hi+p]; };
+// Difference table: rows of terms, first and second differences
+function diffRows(ctx,w,y0,rh,terms,levels,hl,cp){ const lx=w*0.02, x0=w*(cp?0.14:0.12), cw=(w*0.97-x0)/terms.length, labs=["Tₙ","1st diff","2nd diff"]; let row=terms.slice();
+  for(let L=0; L<levels && row.length; L++){ const y=y0+L*rh, off=L*cw/2; text(ctx,cp?["T","Δ","Δ²"][L]:labs[L],lx,y+4,C.muted,F(cp?9:12,800),"left");
+    row.forEach((v,i)=>{ const x=x0+off+cw*(i+0.5), s=dn(v), on=L===0&&i===hl-1; if(on){ rr(ctx,x-cw*0.42,y-rh*0.38,cw*0.84,rh*0.76,6); ctx.fillStyle=C.terra; ctx.fill(); }
+      text(ctx,s,x,y+4,on?(C["on-accent"]||"#fff"):L===levels-1&&L>0&&new Set(row.map(v=>dn(v))).size===1?C.good:C.ink,F(fitF(s,cp?10:16,cw-4),800),"center"); });
+    row=row.slice(1).map((v,i)=>v-row[i]); } }
+// Patterns
+const PATS = [
+  {t:"Match squares", f:n=>3*n+1, rule:"3n + 1", unit:"matches"},
+  {t:"Triangle numbers", f:n=>n*(n+1)/2, rule:"n(n + 1)/2", unit:"dots"},
+  {t:"Square numbers", f:n=>n*n, rule:"n²", unit:"dots"},
+  {t:"Odd L-shapes", f:n=>2*n-1, rule:"2n − 1", unit:"dots in the new L"},
+];
+function drawPat(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, n=o.n, H=h*0.54, top=8, P=o.p;
+  if(P===0){ const s=Math.min((w-40)/n, H*0.7, cp?28:64), x0=(w-n*s)/2, y0=top+(H-s)/2, lw=cp?2.5:5, m=(x1,y1,x2,y2)=>{ line(ctx,x1,y1,x2,y2,C.terra,lw); circle(ctx,x2,y2,lw*0.75,C.apricot,null); };
+    for(let i=0;i<n;i++){ m(x0+i*s+3,y0,x0+(i+1)*s-3,y0); m(x0+i*s+3,y0+s,x0+(i+1)*s-3,y0+s); } for(let i=0;i<=n;i++) m(x0+i*s,y0+s-3,x0+i*s,y0+3); }
+  else { const g=P===1? Math.min(H/(n+0.3),(w-40)/n, cp?16:40) : Math.min(H/(n+0.3),(w-40)/n, cp?16:40), r=Math.max(2,g*0.3), y0=top+g*0.6;
+    if(P===1) for(let i=1;i<=n;i++) for(let j=0;j<i;j++) circle(ctx,w/2+(j-(i-1)/2)*g,y0+(i-1)*g,r,i===n?C.terra:C.sage,C.ink,1);
+    else for(let i=0;i<n;i++) for(let j=0;j<n;j++){ const k=Math.max(i,j)+1, col = P===2? (i===n-1||j===n-1?C.terra:C.sage) : (k===n?C.terra:k%2?C.sage:C.apricot); circle(ctx,w/2+(j-(n-1)/2)*g,y0+i*g,r,col,C.ink,1); } }
+  const terms=[1,2,3,4,5,6].map(PATS[P].f); diffRows(ctx,w,h*0.66,cp?16:h*0.13,terms,3,n<=6?n:0,cp); }
+// Arithmetic sequence
+function drawAR(ctx,w,h,o){ const {a,d,n}=o, T=k=>a+(k-1)*d, vals=[...Array(10)].map((_,i)=>T(i+1)), [y0,y1]=yBounds(vals), cp=o.compact||w<440;
+  const fr=gplot(ctx,w,h,{x0:0,x1:10.8,y0,y1,xt:1,yt:nice((y1-y0)/6),compact:o.compact,bgc:o.bgc,fns:[{f:x=>a+(x-1)*d,a:0.5,b:10.5,col:C.muted,lw:1.4,dash:[5,5]}]});
+  for(let k=1;k<10;k++){ line(ctx,fr.X(k),fr.Y(T(k)),fr.X(k+1),fr.Y(T(k)),C.apricot,cp?1.5:2.5); line(ctx,fr.X(k+1),fr.Y(T(k)),fr.X(k+1),fr.Y(T(k+1)),C.apricot,cp?1.5:2.5); }
+  if(!cp&&d) text(ctx,`d = ${mn(d)}`,fr.X(2)+6,(fr.Y(T(1))+fr.Y(T(2)))/2+4,C.ink,F(12,800),"left");
+  vals.forEach((v,i)=>{ const on=i+1===n; circle(ctx,fr.X(i+1),fr.Y(v),on?(cp?5:9):(cp?3:5),on?C.terra:C.surface,C.ink,1.3); if(on&&!cp) text(ctx,`T${sb(n)} = ${mn(v)}`,fr.X(i+1)+12,fr.Y(v)-10,C.ink,F(13,800),"left"); }); }
+// Arithmetic series: pairing picture
+function drawAS(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, {a,d,n}=o, T=k=>a+(k-1)*d, l=T(n), tot=a+l, L=cp?18:40, B=cp?16:30, Tp=cp?20:40, cw=(w-L-12)/n, u=(h-B-Tp)/tot, by=h-B;
+  for(let k=1;k<=n;k++){ const x=L+(k-1)*cw+cw*0.08, bw=cw*0.84, t1=T(k), t2=T(n+1-k);
+    ctx.fillStyle=C.terra; ctx.fillRect(x,by-t1*u,bw,t1*u); ctx.save(); ctx.globalAlpha=0.55; ctx.fillStyle=C.sage; ctx.fillRect(x,by-tot*u,bw,t2*u); ctx.restore();
+    ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.strokeRect(x,by-tot*u,bw,tot*u);
+    if(cw>(cp?18:30)){ text(ctx,String(t1),x+bw/2,by-t1*u/2+4,C["on-accent"]||"#fff",F(fitF(String(t1),cp?9:13,bw-2),800),"center"); text(ctx,String(t2),x+bw/2,by-tot*u+t2*u/2+4,C.ink,F(fitF(String(t2),cp?9:13,bw-2),800),"center"); }
+    if(!cp) text(ctx,String(k),x+bw/2,by+16,C.muted,F(11,700),"center"); }
+  line(ctx,L-4,by-tot*u,w-8,by-tot*u,C.ink,1.2,[4,4]); text(ctx,`each column = a + l = ${tot}`,L,Tp-(cp?6:12),C.ink,F(cp?10:15,800),"left");
+  if(!cp) text(ctx,`2S = ${n} × ${tot} = ${n*tot}  →  S = ${n*tot/2}`,w-10,Tp-12,C.terra,F(15,800),"right"); }
+// Quadratic sequence
+function drawQS(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, f=k=>o.a*k*k+o.b*k+o.c, terms=[1,2,3,4,5,6].map(f), top=h*0.4;
+  diffRows(ctx,w,cp?14:h*0.07,cp?14:h*0.11,terms,3,0,cp);
+  ctx.save(); ctx.translate(0,top); const vals=[...Array(7)].map((_,i)=>f(i+1)), [y0,y1]=yBounds(vals);
+  const fr=gplot(ctx,w,h-top,{x0:0,x1:7.6,y0,y1,xt:1,yt:nice((y1-y0)/4),compact:true,noBg:true,fns:[{f,a:0.3,b:7.5,col:C.muted,lw:1.4,dash:[5,5]}]});
+  vals.forEach((v,i)=>circle(ctx,fr.X(i+1),fr.Y(v),cp?3:6,C.terra,C.ink,1.2)); ctx.restore(); }
+// Geometric
+const gsVals = (a,r,N) => { const t=[], s=[]; let sum=0; for(let k=1;k<=N;k++){ const v=a*r**(k-1); sum+=v; t.push(v); s.push(sum); } return {t,s}; };
+function drawGS(ctx,w,h,o){ const {a,r,n}=o, cp=o.compact||w<440, {t,s}=gsVals(a,r,10), [y0,y1]=yBounds([...t,...s]);
+  const fr=gplot(ctx,w,h,{x0:0,x1:10.8,y0,y1,xt:1,yt:nice((y1-y0)/6),compact:o.compact,bgc:o.bgc,yl:"value"});
+  if(r!==1&&Math.abs(r)<1) line(ctx,fr.L,fr.Y(a/(1-r)),w-fr.R,fr.Y(a/(1-r)),C.olive,1.2,[6,4]);
+  const bw=(fr.X(1)-fr.X(0))*0.5;
+  t.forEach((v,i)=>{ const x=fr.X(i+1); ctx.save(); ctx.globalAlpha=i+1<=n?1:0.3; ctx.fillStyle=v>=0?C.terra:C.apricot; ctx.fillRect(x-bw/2,Math.min(fr.Y(v),fr.Y(0)),bw,Math.abs(fr.Y(v)-fr.Y(0))); ctx.restore(); });
+  ctx.strokeStyle=C.olive; ctx.lineWidth=cp?1.5:2.5; ctx.beginPath(); s.forEach((v,i)=>{ const x=fr.X(i+1), y=fr.Y(v); i? ctx.lineTo(x,y) : ctx.moveTo(x,y); }); ctx.stroke();
+  s.forEach((v,i)=>circle(ctx,fr.X(i+1),fr.Y(v),i+1===n?(cp?4:8):(cp?2.5:4),i+1===n?C.olive:C.surface,C.ink,1.1));
+  if(!cp){ text(ctx,"bars: terms Tₙ",fr.L+8,fr.T+14,C.terra,F(12,800),"left"); text(ctx,"line: running total Sₙ",fr.L+8,fr.T+30,C.olive,F(12,800),"left"); } }
+// Infinite series
+function drawIS(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, {a,r,n}=o, Sinf=a/(1-r), x0=cp?10:24, W=w-2*x0, by=cp?14:h*0.08, bh=cp?16:h*0.13;
+  ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle=C.line; ctx.fillRect(x0,by,W,bh); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.strokeRect(x0,by,W,bh);
+  let acc=0; for(let k=0;k<n;k++){ const v=a*r**k, x=x0+acc/Sinf*W, pw=v/Sinf*W; ctx.fillStyle=[C.terra,C.apricot,C.sage][k%3]; ctx.fillRect(x,by,pw,bh); ctx.strokeStyle=C.ink; ctx.lineWidth=0.8; ctx.strokeRect(x,by,pw,bh);
+    if(pw>(cp?22:44)) text(ctx,k===0?"a":k===1?"ar":`ar${["","","²","³","⁴","⁵","⁶"][k]||"ⁿ"}`,x+pw/2,by+bh/2+4,C.ink,F(cp?9:13,800),"center"); acc+=v; }
+  if(!cp) text(ctx,`S∞ = ${dn(Sinf,3)}`,x0+W,by+bh+16,C.ink,F(13,800),"right"); if(!cp) text(ctx,`S${sb(n)} = ${dn(acc,3)}`,x0,by+bh+16,C.terra,F(13,800),"left");
+  const top=by+bh+(cp?8:26); ctx.save(); ctx.translate(0,top); const N=Math.max(n,8), ps=[]; let s=0; for(let k=0;k<N;k++){ s+=a*r**k; ps.push(s); }
+  const fr=gplot(ctx,w,h-top,{x0:0,x1:N+0.8,y0:0,y1:Sinf*1.15,xt:nice(N/8),yt:nice(Sinf/4),compact:true,noBg:true,yl:"Sₙ",hl:[[Sinf,C.olive]]});
+  ps.forEach((v,i)=>circle(ctx,fr.X(i+1),fr.Y(v),cp?2.5:(i+1===n?7:4),i+1<=n?C.terra:C.surface,C.ink,1)); ctx.restore(); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  patterns:{ vis:[["pt",{p:1,n:4}]], cap:"Triangle numbers 1, 3, 6, 10, …: the first differences go up by 1, so the second differences are constant.",
+    keys:[["Tₙ","Write the terms in order and label them T₁, T₂, T₃, …"],["Δ","Constant first differences: linear rule. Constant second differences: quadratic."],["n","Check your rule against a term you didn't use to find it."]],
+    f:"T₁, T₂, T₃, …", mistake:"Guessing a rule from two terms. Check at least three." },
+  arith:{ vis:[["ar",{a:3,d:4,n:6}]], cap:"3, 7, 11, 15, …: add 4 each time. The points lie on a line of slope 4.",
+    keys:[["a","a is the first term, T₁."],["d","d = any term minus the one before it."],["n − 1","To reach Tₙ you add d only n − 1 times."]],
+    f:"Tₙ = a + (n − 1)d", mistake:"Writing Tₙ = a + nd. That gives T₁ = a + d, which is wrong." },
+  aseries:{ vis:[["sr",{a:2,d:3,n:6}]], cap:"Forwards and backwards: 6 columns, each worth 2 + 17 = 19. So 2S = 114 and S = 57.",
+    keys:[["a + l","First plus last is the same as second plus second-last."],["n/2","There are n columns, but each term is counted twice."],["Sₙ","Sₙ = n/2 [2a + (n − 1)d] if you don't know l."]],
+    f:"Sₙ = n/2 [2a + (n − 1)d]", mistake:"Using n/2 (a + l) with l found from the wrong term." },
+  nonlin:{ vis:[["ql",{a:1,b:2,c:0}]], cap:"3, 8, 15, 24, …: first differences 5, 7, 9, second difference 2, so a = 1.",
+    keys:[["2a","The constant second difference equals 2a."],["b, c","Then use T₁ and T₂ to find b and c."],["∪","Plotted, the terms lie on a parabola."]],
+    f:"Tₙ = an² + bn + c", mistake:"Taking a = the second difference. It's half of it." },
+  geo:{ vis:[["gs",{a:3,r:2,n:6}]], cap:"3, 6, 12, 24, …: multiply by 2 each time. The running total grows even faster.",
+    keys:[["r","r = any term ÷ the one before it."],["rⁿ⁻¹","Tₙ = arⁿ⁻¹: n − 1 multiplications."],["Sₙ","Sₙ = a(1 − rⁿ)/(1 − r) for r ≠ 1."]],
+    f:"Tₙ = arⁿ⁻¹", mistake:"Working out (ar)ⁿ⁻¹ instead of a × rⁿ⁻¹." },
+  infinite:{ vis:[["iv",{a:4,r:0.5,n:5}]], cap:"4 + 2 + 1 + ½ + … fills up a bar of length 8 but never passes it.",
+    keys:[["|r| < 1","The terms shrink towards 0, so the sum converges."],["S∞","S∞ = a/(1 − r)."],["0.3̇","Recurring decimals are infinite series: 0.333… = 3/10 ÷ (1 − 1/10) = 1/3."]],
+    f:"S∞ = a/(1 − r)", mistake:"Using S∞ when r ≥ 1 or r ≤ −1. Then there's no sum to infinity." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["arith","Arithmetic","var(--apricot)",["Add d each time","Tₙ = a + (n − 1)d","Sₙ = n/2 [2a + (n − 1)d]","Graph: straight line","Example: 5, 8, 11, 14, …"]],
+  ["geo","Geometric","var(--sage)",["Multiply by r each time","Tₙ = arⁿ⁻¹","Sₙ = a(1 − rⁿ)/(1 − r)","S∞ = a/(1 − r) if |r| < 1","Example: 5, 10, 20, 40, …"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,3,4,5,6,8,10].map(k=>{ const s=1-0.5**k; return `<div class="barrow"><span><b>S${sb(k)}</b></span><div class="track"><i style="width:${(s*100).toFixed(1)}%;background:var(--sage)"></i></div><span class="v">${+s.toFixed(4)}</span></div>`; }).join("") + `<p class="result">Each partial sum fills half of the gap that's left. The sum to infinity is exactly 1.</p>`;
+const AROUND = [
+  ["chart","Savings and loans","Regular payments grow as geometric series; that's how mortgages and pensions are worked out (Chapter 10).",[["Geometric series","real"]],"var(--blush)"],
+  ["bridge","Building","Rows of seats, stacked pipes and stairs follow arithmetic sequences.",[["Arithmetic","neutral"]],"var(--apricot)"],
+  ["phone","Computing","Doubling memory, data and processing power is a geometric sequence.",[["r = 2","neutral"]],"var(--sage)"],
+  ["pin","Bouncing balls","Each bounce is a fixed fraction of the last; the total distance is a sum to infinity.",[["S∞","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"patterns",label:"Patterns",col:"var(--blush)",leaves:[["Differences","Find the type."],["Tₙ","Name the terms."]]},
+  {id:"arith",label:"Arithmetic",col:"var(--apricot)",leaves:[["d","Add each time."],["a + (n − 1)d","nth term."]]},
+  {id:"aseries",label:"Arith. series",col:"var(--sage)",leaves:[["n/2 (a + l)","Pairing."],["Sₙ − Sₙ₋₁","= Tₙ."]]},
+  {id:"nonlin",label:"Quadratic",col:"var(--cream)",leaves:[["2a","2nd difference."],["Parabola","Graph shape."]]},
+  {id:"geo",label:"Geometric",col:"var(--blush)",leaves:[["r","Multiply each time."],["arⁿ⁻¹","nth term."]]},
+  {id:"infinite",label:"Infinite",col:"var(--apricot)",leaves:[["|r| < 1","Converges."],["a/(1 − r)","S∞."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["patterns","How can you tell a sequence is linear?","Its first differences are constant."],
+  ["patterns","How can you tell a sequence is quadratic?","Its second differences are constant."],
+  ["patterns","Matches for n squares in a row?","3n + 1."],
+  ["arith","nth term of an arithmetic sequence?","Tₙ = a + (n − 1)d."],
+  ["arith","Find T₂₀ of 7, 11, 15, …","7 + 19 × 4 = 83."],
+  ["arith","T₃ = 10 and T₇ = 22. Find d.","4d = 12, d = 3."],
+  ["arith","Is 100 a term of 4, 9, 14, …?","5n − 1 = 100 gives n = 20.2: no."],
+  ["aseries","Sum of an arithmetic series?","Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l)."],
+  ["aseries","1 + 2 + 3 + … + 100 = ?","100/2 × 101 = 5050."],
+  ["aseries","How do you get Tₙ from Sₙ?","Tₙ = Sₙ − Sₙ₋₁."],
+  ["nonlin","Second difference of Tₙ = 3n² + n?","6 (it's 2a)."],
+  ["nonlin","nth term of 2, 8, 18, 32, …","2n²."],
+  ["nonlin","Second difference 4, T₁ = 5, T₂ = 11. a = ?","a = 2."],
+  ["geo","nth term of a geometric sequence?","Tₙ = arⁿ⁻¹."],
+  ["geo","Find r for 48, 12, 3, …","r = 12/48 = 1/4."],
+  ["geo","Sum of the first n terms of a geometric series?","Sₙ = a(1 − rⁿ)/(1 − r)."],
+  ["geo","What happens when r is negative?","The terms alternate in sign."],
+  ["infinite","When does a geometric series have a sum to infinity?","When −1 < r < 1."],
+  ["infinite","Sum to infinity of 12 + 6 + 3 + …","12/(1 − ½) = 24."],
+  ["infinite","Write 0.5555… as a fraction.","0.5/(1 − 0.1) = 5/9."],
+  ["infinite","S∞ formula?","a/(1 − r)."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["patterns","2, 5, 10, 17, 26, … The second difference is:",["2","3","1","7"],0,"First differences 3, 5, 7, 9."],
+  ["arith","T₁₀ of 4, 7, 10, … is:",["31","34","30","28"],0,"4 + 9 × 3."],
+  ["arith","The common difference of 20, 14, 8, … is:",["6","−6","14","−20"],1,"14 − 20."],
+  ["arith","Which term of 5, 9, 13, … is 81?",["19th","20th","21st","18th"],1,"4n + 1 = 81."],
+  ["aseries","Sum of the first 20 terms of 3, 5, 7, …",["440","420","460","400"],0,"10(6 + 38) = 440."],
+  ["aseries","Sₙ = n² + 2n. T₅ =",["35","11","24","13"],1,"S₅ − S₄ = 35 − 24."],
+  ["nonlin","nth term of 4, 7, 12, 19, …",["n² + 3","3n + 1","n² + 2n + 1","2n² + 2"],0,"Second difference 2, so n² + bn + c; T₁ = 4 gives n² + 3."],
+  ["geo","T₆ of 2, 6, 18, …",["486","162","1458","96"],0,"2 × 3⁵."],
+  ["geo","r for 64, −32, 16, … is:",["2","−2","½","−½"],3,"−32 ÷ 64."],
+  ["geo","S₅ of 1 + 2 + 4 + …",["31","32","16","63"],0,"(2⁵ − 1)/(2 − 1)."],
+  ["infinite","Sum to infinity of 9 + 3 + 1 + …",["13","13.5","12","27"],1,"9/(1 − ⅓)."],
+  ["infinite","Which has a sum to infinity?",["r = 1.1","r = −1","r = −0.8","r = 2"],2,"Need −1 < r < 1."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Show that … is arithmetic","Show Tₙ₊₁ − Tₙ is a constant (no n left).","Show that Tₙ = 5n − 2 is arithmetic."],
+  ["Show that … is geometric","Show Tₙ₊₁ ÷ Tₙ is a constant.","Show that Tₙ = 3 × 2ⁿ is geometric."],
+  ["Find the general term","Write Tₙ in terms of n.","Find Tₙ for 7, 12, 17, …"],
+  ["Find the least value of n","Set up an inequality and round up to a whole number.","Find the least n for which Sₙ > 1000."],
+  ["Find, in terms of n","The answer is a formula with n in it.","Find Sₙ in terms of n."],
+  ["Express as a fraction","Write the recurring decimal as an infinite series.","Express 0.4̇5̇ as a fraction."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const seqTxt = arr => arr.map(mn).join(", ")+", …";
+const PTYPES = {
+  arithT:{ name:"Arithmetic term", gen(){ const a=rnd(-20,30), d=nz(-7,9);
+      if(Math.random()<0.5){ const n=rnd(10,60), ans=a+(n-1)*d; return { q:`Find <b>T${sb(n)}</b> of the arithmetic sequence <b>${seqTxt([a,a+d,a+2*d])}</b>`, ans, tol:0.4, unit:"", steps:[`a = ${mn(a)}, d = ${mn(d)}`,`T${sb(n)} = ${mn(a)} + ${n-1} × ${mn(d)}`,`= ${mn(ans)}`] }; }
+      const p=rnd(2,5), q=p+rnd(3,8), k=rnd(15,30), Tp=a+(p-1)*d, Tq=a+(q-1)*d, ans=a+(k-1)*d;
+      return { q:`In an arithmetic sequence <b>T${sb(p)} = ${mn(Tp)}</b> and <b>T${sb(q)} = ${mn(Tq)}</b>. Find <b>T${sb(k)}</b>.`, ans, tol:0.4, unit:"", steps:[`${q-p}d = ${mn(Tq)} − ${mn(Tp)}, so d = ${mn(d)}`,`a = ${mn(Tp)} − ${p-1} × ${mn(d)} = ${mn(a)}`,`T${sb(k)} = ${mn(a)} + ${k-1} × ${mn(d)} = ${mn(ans)}`] }; } },
+  arithS:{ name:"Arithmetic sum", gen(){ const a=rnd(-10,30), d=nz(-5,8), n=rnd(10,40), ans=n*(2*a+(n-1)*d)/2;
+      return { q:`Find the sum of the first <b>${n}</b> terms of <b>${seqTxt([a,a+d,a+2*d])}</b>`, ans, tol:0.4, unit:"", steps:[`a = ${mn(a)}, d = ${mn(d)}, n = ${n}`,`S = ${n}/2 × [2(${mn(a)}) + ${n-1}(${mn(d)})] = ${n/2} × ${mn(2*a+(n-1)*d)}`,`= ${mn(ans)}`] }; } },
+  quadT:{ name:"Quadratic sequence", gen(){ const A=nz(-3,3), B=rnd(-6,6), Cc=rnd(-8,8), f=k=>A*k*k+B*k+Cc, k=rnd(8,15), ans=f(k);
+      return { q:`The quadratic sequence <b>${seqTxt([1,2,3,4].map(f))}</b> has Tₙ = an² + bn + c. Find <b>T${sb(k)}</b>.`, ans, tol:0.4, unit:"", steps:[`Second difference ${mn(2*A)} = 2a, so a = ${mn(A)}`,`T₁ and T₂ give b = ${mn(B)}, c = ${mn(Cc)}: Tₙ = ${poly([A,B,Cc])}`,`T${sb(k)} = ${mn(ans)}`] }; } },
+  geoT:{ name:"Geometric term", gen(){ let a,r,n,ans; do{ a=nz(-5,8); r=pick([2,3,-2,-3]); n=rnd(4,9); ans=a*r**(n-1); }while(Math.abs(ans)>1e5);
+      return { q:`Find <b>T${sb(n)}</b> of the geometric sequence <b>${seqTxt([a,a*r,a*r*r])}</b>`, ans, tol:0.4, unit:"", steps:[`a = ${mn(a)}, r = ${mn(a*r)} ÷ ${mn(a)} = ${mn(r)}`,`T${sb(n)} = ${mn(a)} × (${mn(r)})^${n-1}`,`= ${mn(ans)}`] }; } },
+  geoS:{ name:"Geometric sum", gen(){ const a=rnd(1,6), r=pick([2,3,-2]), n=rnd(4,10), ans=a*(r**n-1)/(r-1);
+      return { q:`Find the sum of the first <b>${n}</b> terms of <b>${seqTxt([a,a*r,a*r*r])}</b>`, ans, tol:0.4, unit:"", steps:[`a = ${a}, r = ${mn(r)}`,`S = ${a}(1 − (${mn(r)})^${n})/(1 − (${mn(r)}))`,`= ${mn(ans)}`] }; } },
+  infS:{ name:"Sum to infinity", gen(){ const den=pick([2,3,4,5]), num=rnd(1,den-1), neg=Math.random()<0.25, r=(neg?-1:1)*num/den, a=rnd(1,3)*den*den, ans=a/(1-r);
+      return { q:`Find the sum to infinity of <b>${mn(a)} ${neg?"−":"+"} ${Math.abs(a*r)} + ${a*r*r} ${neg?"−":"+"} …</b> (two decimal places if needed).`, ans, tol:0.01, unit:"", steps:[`a = ${a}, r = ${neg?"−":""}${num}/${den}`,`|r| < 1, so S∞ = ${a} ÷ (1 − (${neg?"−":""}${num}/${den}))`,`= ${dn(ans)}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["The sequence 2, 6, 18, 54, … is arithmetic.",0,"It multiplies by 3: geometric."],
+  ["Constant second differences mean the sequence is quadratic.",1,"Tₙ = an² + bn + c with 2a = second difference."],
+  ["Tₙ = a + nd for an arithmetic sequence.",0,"It's a + (n − 1)d."],
+  ["1 + 2 + 3 + … + 50 = 1275.",1,"50 × 51 ÷ 2."],
+  ["Tₙ = Sₙ − Sₙ₋₁.",1,"Take away the first n − 1 terms."],
+  ["A geometric sequence with r = −2 alternates in sign.",1,"Multiplying by a negative flips the sign each time."],
+  ["1 + 2 + 4 + 8 + … has a sum to infinity.",0,"r = 2: the sum grows without limit."],
+  ["The sum to infinity of 1 + ½ + ¼ + … is 2.",1,"1/(1 − ½)."],
+  ["0.999… = 1",1,"0.9/(1 − 0.1) = 1."],
+  ["The second difference of Tₙ = 5n² is 5.",0,"It's 2a = 10."],
+  ["A geometric sequence with 0 < r < 1 decreases.",1,"(for a > 0) Each term is a fraction of the last."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Arithmetic sequences and series", intro:"A theatre has 20 seats in the front row, and each row has 2 more seats than the row in front.",
+    parts:[["a","Show that the number of seats in row n is 2n + 18.",4,"Tₙ = 20 + (n − 1)2 (2) = 2n + 18 (2)."],
+      ["b","How many seats are in row 15?",4,"2(15) + 18 = 48 (4)."],
+      ["c","How many seats are in the first 15 rows?",6,"S₁₅ = 15/2 (20 + 48) (4) = 510 (2)."],
+      ["d","Find the least number of rows needed for at least 1,000 seats.",8,"Sₙ = n/2 [40 + 2(n − 1)] = n(n + 19) (3); n² + 19n − 1000 ≥ 0 gives n ≥ 23.52 (3); 24 rows (2)."]] },
+  { title:"Quadratic sequences", intro:"3, 8, 15, 24, 35, …",
+    parts:[["a","Find the first and second differences.",4,"5, 7, 9, 11 (2); 2, 2, 2 (2)."],
+      ["b","Find Tₙ in the form an² + bn + c.",8,"2a = 2 so a = 1 (2); 1 + b + c = 3 and 4 + 2b + c = 8 (3); b = 2, c = 0: Tₙ = n² + 2n (3)."],
+      ["c","Find T₂₀.",3,"400 + 40 = 440 (3)."],
+      ["d","Which term is 255?",5,"n² + 2n − 255 = 0 (2); (n + 17)(n − 15) = 0 (2); n = 15 (1)."]] },
+  { title:"Geometric and infinite series", intro:"A ball is dropped from 8 m. After each bounce it rises to ¾ of its previous height.",
+    parts:[["a","Find the heights after the first three bounces.",4,"6 m, 4.5 m, 3.375 m (4)."],
+      ["b","Find the height after the 10th bounce, to two decimal places.",4,"8 × 0.75¹⁰ (2) = 0.45 m (2)."],
+      ["c","Find the total distance travelled before the ball comes to rest.",8,"Down 8, then up and down each bounce: 8 + 2 × (6 + 4.5 + …) (3); 6/(1 − 0.75) = 24 (3); 8 + 48 = 56 m (2)."],
+      ["d","Write 0.272727… as a fraction, using an infinite series.",6,"27/100 + 27/10000 + … (2); (27/100) ÷ (1 − 1/100) (2) = 27/99 = 3/11 (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Patterns and differences","nth term of an arithmetic sequence","Sum of an arithmetic series","Quadratic sequences","Geometric sequences and series","Sums to infinity and recurring decimals"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Spot the type","Check differences and ratios before choosing a formula.","Growing patterns lab"],["Two equations","Turn two given terms into simultaneous equations.","Equal steps lab"],["Term or sum?","Underline whether Tₙ or Sₙ is asked for.","Pair them up lab"],["Halve the 2nd difference","a = second difference ÷ 2.","Second differences lab"],["Check |r| < 1","State the condition before using S∞.","Adding forever lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+// Patterns
+const pt = {p:0,n:4};
+btnPick("ptPick", PATS.map(p=>p.t), pt, "p", ()=>ptUpd());
+function ptUpd(){ $("ptNo").textContent=pt.n; const P=PATS[pt.p], v=P.f(pt.n), lin=pt.p===0||pt.p===3;
+  setReadout($("ptOut"),[["Stage",`n = ${pt.n}: ${v} ${P.unit}`],["Rule",`Tₙ = ${P.rule}`],["Differences",lin? "first differences constant: linear" : "second differences constant: quadratic"],["Stage 50",`T₅₀ = ${P.f(50)}`],...(pt.p===3?[["Total so far",`1 + 3 + … + ${v} = ${pt.n*pt.n} = n²`]]:pt.p===1?[["Why",`two copies make an n × (n + 1) rectangle`]]:[])]); if(ptC) ptC.redraw(); }
+slide([["ptN","n"]], pt, ptUpd);
+// Arithmetic
+const ar = {a:3,d:4,n:6};
+function arUpd(){ $("arAo").textContent=mn(ar.a); $("arDo").textContent=mn(ar.d); $("arNo").textContent=ar.n; const {a,d,n}=ar, T=k=>a+(k-1)*d;
+  setReadout($("arOut"),[["Sequence",seqTxt([1,2,3,4,5].map(T))],["nth term",`Tₙ = ${mn(a)} + (n − 1)(${mn(d)}) = ${poly([d,a-d])}`],[`T${sb(n)}`,`${mn(a)} + ${n-1} × ${mn(d)} = ${mn(T(n))}`],["Type",d>0?"increasing":d<0?"decreasing":"constant (d = 0)"],["Graph",`points on a line of slope ${mn(d)}`]]); if(arC) arC.redraw(); }
+slide([["arA","a"],["arD","d"],["arN","n"]], ar, arUpd);
+// Arithmetic series
+const sr = {a:2,d:3,n:6};
+function srUpd(){ $("srAo").textContent=sr.a; $("srDo").textContent=sr.d; $("srNo").textContent=sr.n; const {a,d,n}=sr, l=a+(n-1)*d, S=n*(a+l)/2;
+  setReadout($("srOut"),[["Series",[...Array(Math.min(n,5))].map((_,i)=>a+i*d).join(" + ")+(n>5?` + … + ${l}`:"")],["First + last",`${a} + ${l} = ${a+l}`],["2Sₙ",`${n} × ${a+l} = ${n*(a+l)}`],["Sₙ",`n/2 (a + l) = ${S}`],["Check",`n/2 [2a + (n − 1)d] = ${n/2} × ${2*a+(n-1)*d} = ${S}`]]); if(srC) srC.redraw(); }
+slide([["srA","a"],["srD","d"],["srN","n"]], sr, srUpd);
+// Quadratic sequences
+const ql = {a:1,b:2,c:0};
+function qlUpd(){ $("qlAo").textContent=dn(ql.a); $("qlBo").textContent=mn(ql.b); $("qlCo").textContent=mn(ql.c); const f=k=>ql.a*k*k+ql.b*k+ql.c, t=[1,2,3,4,5].map(f), d1=t.slice(1).map((v,i)=>v-t[i]);
+  setReadout($("qlOut"),[["Tₙ",ql.a? poly([ql.a,ql.b,ql.c]) : poly([ql.b,ql.c])+" (linear: a = 0)"],["Terms",seqTxt(t.map(v=>+v.toFixed(2)))],["1st differences",d1.map(v=>dn(v)).join(", ")],["2nd difference",`${dn(2*ql.a)} = 2a`],["Going back",`a = ${dn(2*ql.a)} ÷ 2 = ${dn(ql.a)}`]]); if(qlC) qlC.redraw(); }
+slide([["qlA","a"],["qlB","b"],["qlCc","c"]], ql, qlUpd);
+// Geometric
+const gs = {a:3,r:2,n:6};
+function gsUpd(){ $("gsAo").textContent=gs.a; $("gsRo").textContent=dn(gs.r); $("gsNo").textContent=gs.n; const {a,r,n}=gs, {t,s}=gsVals(a,r,n);
+  setReadout($("gsOut"),[["Sequence",seqTxt(t.slice(0,4).map(v=>+v.toFixed(3)))],[`T${sb(n)}`,`${a} × ${dn(r)}^${n-1} = ${dn(t[n-1],3)}`],[`S${sb(n)}`, r===1? `n × a = ${n*a}` : `${a}(1 − ${dn(r)}^${n})/(1 − ${dn(r)}) = ${dn(s[n-1],3)}`],["Behaviour", r===0? "every term after the first is 0" : r===1? "every term is the same" : Math.abs(r)<1? `terms shrink; Sₙ → ${dn(a/(1-r),3)}` : r===-1? "terms flip between a and −a" : `terms grow${r<0?" and alternate in sign":""}`]]); if(gsC) gsC.redraw(); }
+slide([["gsA","a"],["gsR","r"],["gsN","n"]], gs, gsUpd);
+// Infinite
+const iv = {a:4,r:0.5,n:5};
+function ivUpd(){ $("ivAo").textContent=iv.a; $("ivRo").textContent=dn(iv.r); $("ivNo").textContent=iv.n; const {a,r,n}=iv, Sn=a*(1-r**n)/(1-r), Si=a/(1-r);
+  setReadout($("ivOut"),[["Series",`${a} + ${dn(a*r,3)} + ${dn(a*r*r,3)} + …`],[`S${sb(n)}`,dn(Sn,4)],["S∞",`a/(1 − r) = ${a}/${dn(1-r)} = ${dn(Si,4)}`],["Gap left",`${dn(Si-Sn,4)} (= r${n>1?"ⁿ":""} × S∞)`],["Converges?","yes: −1 < r < 1"]]); if(ivC) ivC.redraw(); }
+slide([["ivA","a"],["ivR","r"],["ivN","n"]], iv, ivUpd);
+
+/* ================= CREATE CANVASES ================= */
+let ptC=null, arC=null, srC=null, qlC=null, gsC=null, ivC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const t=reduce?0.4:(heroT*0.35)%1; drawIS(s.ctx,s.w,s.h,{a:4,r:0.5,n:1+Math.floor(t*10),compact:true}); }, 440);
+ptC = makeCanvas($("ptC"), 0.55, 280, s => drawPat(s.ctx,s.w,s.h,pt), 460);
+arC = makeCanvas($("arC"), 0.5, 260, s => drawAR(s.ctx,s.w,s.h,ar), 440);
+srC = makeCanvas($("srC"), 0.5, 260, s => drawAS(s.ctx,s.w,s.h,sr), 440);
+qlC = makeCanvas($("qlC"), 0.6, 300, s => drawQS(s.ctx,s.w,s.h,ql), 480);
+gsC = makeCanvas($("gsC"), 0.5, 260, s => drawGS(s.ctx,s.w,s.h,gs), 440);
+ivC = makeCanvas($("ivC"), 0.55, 280, s => drawIS(s.ctx,s.w,s.h,iv), 460);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  pt:(s,o)=>drawPat(s.ctx,s.w,s.h,{...o,compact:true}), ar:(s,o)=>drawAR(s.ctx,s.w,s.h,{...o,compact:true}), sr:(s,o)=>drawAS(s.ctx,s.w,s.h,{...o,compact:true}),
+  ql:(s,o)=>drawQS(s.ctx,s.w,s.h,{...o,compact:true}), gs:(s,o)=>drawGS(s.ctx,s.w,s.h,{...o,compact:true}), iv:(s,o)=>drawIS(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["ar",{a:2,d:3,n:0}], n2:["ql",{a:1,b:0,c:1}], n3:["gs",{a:1,r:1.5,n:0}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+ptUpd(); arUpd(); srUpd(); qlUpd(); gsUpd(); ivUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

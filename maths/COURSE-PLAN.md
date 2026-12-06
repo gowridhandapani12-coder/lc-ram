@@ -19,7 +19,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Done (2026-12-06) |
 | 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Done (2026-12-06) |
 | 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Done (2026-12-06) |
-| 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Not started |
+| 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Done (2026-12-06) |
 | 14 | Differential Calculus II (5) | `ch14-differential-calculus-ii.html` | Not started |
 | 15 | Integral Calculus (7) | `ch15-integral-calculus.html` | Not started |
 
@@ -99,6 +99,10 @@ Labs: domino chain (base case + inductive step), sigma sums with partial-sum bar
 
 Labs: powers of i on the unit circle, Argand diagram with modulus and conjugate, add/subtract/scale as parallelograms, multiplication as turn-and-stretch, division by the conjugate, quadratic roots as a conjugate pair, cubic roots and coefficients, polar form, De Moivre power spiral, and nth roots as a regular polygon. Trainer: modulus, multiply, divide, argument, De Moivre.
 
+## Chapter 13 contents
+
+Labs: slope traced along a curve, limits closing in from both sides (holes, a jump, continuity), chord-to-tangent first principles, and tangent labs for the power, chain, product/quotient, trig, inverse trig and e/ln rules (with slope graphs), plus implicit differentiation on a circle, ellipse and hyperbola. Trainer: power rule, chain rule, product/quotient, e and ln, trig.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -115,3 +119,4 @@ Labs: powers of i on the unit circle, Argand diagram with modulus and conjugate,
 | 2026-12-06 | Chapter 10 Financial Mathematics | (same session) |
 | 2026-12-06 | Chapter 11 Proof by Induction | (same session) |
 | 2026-12-06 | Chapter 12 Complex Numbers | (same session) |
+| 2026-12-06 | Chapter 13 Differential Calculus I | (same session) |

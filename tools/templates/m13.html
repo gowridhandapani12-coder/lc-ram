@@ -1,0 +1,713 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:13@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 13</span>
+          <h1 style="margin-top:12px">Differentiation.<br>How steep is it<br><em>right here?</em></h1>
+          <p class="lede">The derivative measures how fast a function is changing at a single point: the slope of its tangent. Limits, first principles, the rules (power, chain, product, quotient), and the derivatives of trig, inverse trig, exponential and log functions, plus implicit differentiation.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated tangent line sliding along a curve"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/10</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Ten sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 13 (Differential Calculus I) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 12 Complex Numbers. Next: Chapter 14 Differential Calculus II.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Slide the point along the curve and watch the tangent and its slope.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="intro">
+        <div class="labhead"><span class="pill t">The slope changes</span><p class="goal">A curve doesn't have one slope: it's steep in some places and flat in others. The tangent shows the slope at one point. Slide the point and watch the slope graph (the derivative) being drawn underneath.</p></div>
+        <div class="panel sim">
+          <canvas id="icC" aria-label="A curve with a tangent line at the chosen point and the slope traced as a second graph"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="icPick"></div></div>
+            <div class="ctl"><label for="icX">x <output id="icXo">1.5</output></label><input type="range" id="icX" min="-2.5" max="2.5" step="0.05" value="1.5"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="icD" aria-pressed="false">Show all of f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="icOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where is the tangent flat? What is f′ there?</div><div class="try"><b>2</b>Where is the curve falling? Is f′ positive or negative?</div><div class="try"><b>3</b>Why is the slope graph of x² a straight line?</div></div>
+      </div>
+
+      <div class="lab" data-lab="limits" hidden>
+        <div class="labhead"><span class="pill t">Getting closer</span><p class="goal">The limit of f(x) as x → a is the value f(x) gets close to as x gets close to a, from both sides. f doesn't even need to be defined at a. If both sides agree and equal f(a), f is continuous there.</p></div>
+        <div class="panel sim">
+          <canvas id="lmC" aria-label="Graph with two points closing in on x equals a from the left and the right"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="lmPick"></div></div>
+            <div class="ctl"><label for="lmH">Distance from a, h <output id="lmHo">1</output></label><input type="range" id="lmH" min="0" max="6" step="1" value="0"></div>
+          </div>
+          <div class="readout" id="lmOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Factorise x² − 1 to find the first limit by algebra.</div><div class="try"><b>2</b>Why does the jump have no limit at 1?</div><div class="try"><b>3</b>Is sin x / x defined at 0? Does it have a limit?</div></div>
+      </div>
+
+      <div class="lab" data-lab="first" hidden>
+        <div class="labhead"><span class="pill t">From chord to tangent</span><p class="goal">The slope of the chord from x to x + h is [f(x + h) − f(x)] / h. Shrink h towards 0 and the chord turns into the tangent: that limit is f′(x). This is differentiation from first principles.</p></div>
+        <div class="panel sim">
+          <canvas id="fpC" aria-label="Curve with a chord through x and x plus h, and the tangent at x"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="fpPick"></div></div>
+            <div class="ctl"><label for="fpX">x <output id="fpXo">1</output></label><input type="range" id="fpX" min="-2" max="2" step="0.5" value="1"></div>
+            <div class="ctl"><label for="fpH">h <output id="fpHo">2</output></label><input type="range" id="fpH" min="0" max="7" step="1" value="0"></div>
+          </div>
+          <div class="readout" id="fpOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Expand (x + h)² − x² and divide by h.</div><div class="try"><b>2</b>What does the chord slope approach for x² at x = 1?</div><div class="try"><b>3</b>Why can't you just put h = 0 at the start?</div></div>
+      </div>
+
+      <div class="lab" data-lab="power" hidden>
+        <div class="labhead"><span class="pill t">The power rule</span><p class="goal">The derivative of xⁿ is nxⁿ⁻¹: bring the power down and reduce it by 1. It works for any rational n, so rewrite roots and fractions as powers first: √x = x^½, 1/x = x⁻¹. Constants disappear.</p></div>
+        <div class="panel sim">
+          <canvas id="prC" aria-label="Graph of the function with its tangent at the chosen point"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="prPick"></div></div>
+            <div class="ctl"><label for="prX">x <output id="prXo">1</output></label><input type="range" id="prX" min="-2.5" max="2.5" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="prD" aria-pressed="false">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="prOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Differentiate 1/x² by writing it as x⁻².</div><div class="try"><b>2</b>Why does √x have a vertical tangent at 0?</div><div class="try"><b>3</b>Find where x³ − 3x has slope 0.</div></div>
+      </div>
+
+      <div class="lab" data-lab="chain" hidden>
+        <div class="labhead"><span class="pill t">The chain rule</span><p class="goal">For a function of a function, y = f(g(x)): differentiate the outside, keep the inside, then multiply by the derivative of the inside. dy/dx = f′(g(x)) × g′(x).</p></div>
+        <div class="panel sim">
+          <canvas id="chC" aria-label="Graph of the composite function with its tangent"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="chPick"></div></div>
+            <div class="ctl"><label for="chX">x <output id="chXo">1</output></label><input type="range" id="chX" min="-1" max="1" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="chD" aria-pressed="false">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="chOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Differentiate (2x − 1)³. Where does the 2 come from?</div><div class="try"><b>2</b>Write √(x² + 1) as a power first.</div><div class="try"><b>3</b>Check one slope with the readout.</div></div>
+      </div>
+
+      <div class="lab" data-lab="prodq" hidden>
+        <div class="labhead"><span class="pill t">Product and quotient rules</span><p class="goal">Product: (uv)′ = u′v + uv′. Quotient: (u/v)′ = (vu′ − uv′)/v². Pick a function to see which rule it needs and how the pieces fit together.</p></div>
+        <div class="panel sim">
+          <canvas id="pqC" aria-label="Graph of a product or quotient with its tangent"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="pqPick"></div></div>
+            <div class="ctl"><label for="pqX">x <output id="pqXo">1</output></label><input type="range" id="pqX" min="-1" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="pqD" aria-pressed="false">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="pqOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Expand x²(x − 2) and differentiate. Same answer?</div><div class="try"><b>2</b>Where is x/(x² + 1) flat?</div><div class="try"><b>3</b>Why is the quotient rule's bottom always v²?</div></div>
+      </div>
+
+      <div class="lab" data-lab="trig" hidden>
+        <div class="labhead"><span class="pill t">Trig derivatives</span><p class="goal">In radians: (sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec²x. Turn on the slope graph: the slope of the sine wave is the cosine wave.</p></div>
+        <div class="panel sim">
+          <canvas id="trC" aria-label="Trig graph with its tangent and slope graph"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="trPick"></div></div>
+            <div class="ctl"><label for="trX">x (radians) <output id="trXo">1</output></label><input type="range" id="trX" min="-6.28" max="6.28" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="trD" aria-pressed="true">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="trOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where is the slope of sin x equal to 1?</div><div class="try"><b>2</b>Why does sin 2x have slopes up to 2?</div><div class="try"><b>3</b>Is tan x ever decreasing?</div></div>
+      </div>
+
+      <div class="lab" data-lab="invtrig" hidden>
+        <div class="labhead"><span class="pill t">Inverse trig derivatives</span><p class="goal">(sin⁻¹(x/a))′ = 1/√(a² − x²) and (tan⁻¹(x/a))′ = a/(a² + x²). These are on the formula booklet. sin⁻¹ only works for −a &lt; x &lt; a.</p></div>
+        <div class="panel sim">
+          <canvas id="itC" aria-label="Inverse trig graph with its tangent"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="itPick"></div></div>
+            <div class="ctl"><label for="itX">x <output id="itXo">0.5</output></label><input type="range" id="itX" min="-0.95" max="0.95" step="0.05" value="0.5"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="itD" aria-pressed="false">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="itOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where is tan⁻¹x steepest?</div><div class="try"><b>2</b>Why does the slope of sin⁻¹x blow up near ±1?</div><div class="try"><b>3</b>Compare the slopes of sin⁻¹x and cos⁻¹x.</div></div>
+      </div>
+
+      <div class="lab" data-lab="explog" hidden>
+        <div class="labhead"><span class="pill t">eˣ and ln x</span><p class="goal">eˣ is its own derivative: its slope always equals its height. (e^(kx))′ = ke^(kx). (ln x)′ = 1/x, and with the chain rule (ln f(x))′ = f′(x)/f(x).</p></div>
+        <div class="panel sim">
+          <canvas id="exC" aria-label="Exponential or log graph with its tangent and slope graph"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="exPick"></div></div>
+            <div class="ctl"><label for="exX">x <output id="exXo">1</output></label><input type="range" id="exX" min="-3" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="exD" aria-pressed="true">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="exOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Check slope = height for eˣ at three points.</div><div class="try"><b>2</b>What is the slope of ln x at x = 2?</div><div class="try"><b>3</b>Where is x eˣ flat?</div></div>
+      </div>
+
+      <div class="lab" data-lab="implicit" hidden>
+        <div class="labhead"><span class="pill t">Implicit differentiation</span><p class="goal">When x and y are mixed in one equation, differentiate every term with respect to x. A y term picks up a factor dy/dx (chain rule). Then solve for dy/dx. Move the point round the curve.</p></div>
+        <div class="panel sim">
+          <canvas id="imC" aria-label="A curve given by an equation in x and y, with the tangent at the chosen point"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Curve</span><div class="btns" id="imPick"></div></div>
+            <div class="ctl"><label for="imT">Position <output id="imTo">50</output></label><input type="range" id="imT" min="-180" max="180" step="5" value="50"></div>
+          </div>
+          <div class="readout" id="imOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where is the tangent to the circle vertical?</div><div class="try"><b>2</b>Why is the circle's tangent perpendicular to the radius?</div><div class="try"><b>3</b>Differentiate x² + y² = 16 yourself.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Differential Calculus I"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>The rules at a glance</h2></div><p>Which rule, when.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Three pictures</p><h2>What a derivative is</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Chord → tangent</h3><p>Shrink h.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>Slope graph</h3><p>f′ under f.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Implicit</h3><p>Tangent to a circle.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">(eˣ)′ = eˣ</p><h2>Height and slope are the same</h2></div><p>x = 0 to 2.5.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Derivatives around you</p><h2>Where they're used</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Differentiation</h3>
+          <ol class="tips">
+            <li>Rewrite roots and fractions as powers before you differentiate: 3/√x = 3x^(−½).</li>
+            <li>First principles: write f(x + h), subtract f(x), divide by h, then let h → 0. Show every line.</li>
+            <li>Chain rule: outside derivative × inside derivative. Don't forget the inside.</li>
+            <li>Quotient rule: bottom × (derivative of top) − top × (derivative of bottom), all over bottom squared.</li>
+            <li>Trig derivatives only work in radians. Set your calculator to RAD.</li>
+            <li>The derivatives of sin⁻¹(x/a), tan⁻¹(x/a), eˣ and ln x are in the formulae and tables booklet.</li>
+            <li>Implicit: every y term gets × dy/dx; collect the dy/dx terms on one side.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in differentiation questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Differentiation on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">First principles</span><span class="big">f′(x) = lim (h→0) [f(x + h) − f(x)]/h</span></div>
+        <div class="panel fcell"><span class="pill">Power</span><span class="big">(xⁿ)′ = nxⁿ⁻¹</span></div>
+        <div class="panel fcell"><span class="pill">Chain</span><span class="big">dy/dx = dy/du × du/dx</span></div>
+        <div class="panel fcell"><span class="pill">Product</span><span class="big">(uv)′ = u′v + uv′</span></div>
+        <div class="panel fcell"><span class="pill">Quotient</span><span class="big">(u/v)′ = (vu′ − uv′)/v²</span></div>
+        <div class="panel fcell"><span class="pill">Trig</span><span class="big">sin → cos, cos → −sin, tan → sec²</span></div>
+        <div class="panel fcell"><span class="pill">Inverse trig</span><span class="big">sin⁻¹(x/a) → 1/√(a² − x²); tan⁻¹(x/a) → a/(a² + x²)</span></div>
+        <div class="panel fcell"><span class="pill a">e and ln</span><span class="big">(eˣ)′ = eˣ, (ln x)′ = 1/x</span></div>
+        <div class="panel fcell"><span class="pill a">Implicit</span><span class="big">d/dx (y²) = 2y dy/dx</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 13 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  intro:'<path d="M3 18q6-14 9-6t9-8"/><path d="M8 6l8 6"/>',
+  limits:'<path d="M3 12h7M14 12h7"/><circle cx="12" cy="12" r="2"/>',
+  first:'<path d="M3 19q8-2 18-15"/><path d="M6 17l12-9"/>',
+  power:'<path d="M5 19V9M5 9l-2 2M5 9l2 2"/><path d="M11 19l6-10M17 19l-6-10"/>',
+  chain:'<rect x="3" y="9" width="8" height="6" rx="3"/><rect x="13" y="9" width="8" height="6" rx="3"/>',
+  prodq:'<path d="M6 6l12 12M18 6L6 18"/>',
+  trig:'<path d="M2 12q3-8 5 0t5 0 5 0 5 0"/>',
+  invtrig:'<path d="M4 20q2-12 8-8t8-8"/>',
+  explog:'<path d="M3 20q10 0 18-16"/>',
+  implicit:'<circle cx="12" cy="12" r="7"/><path d="M14 4l6 6"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"intro", name:"Calculus", short:"The slope of a curve changes from point to point.", tint:"var(--blush)"},
+  {id:"limits", name:"Limits and continuity", short:"What f(x) gets close to as x → a.", tint:"var(--apricot)"},
+  {id:"first", name:"First principles", short:"Chord slope [f(x + h) − f(x)]/h as h → 0.", tint:"var(--sage)"},
+  {id:"power", name:"Polynomials and powers", short:"(xⁿ)′ = nxⁿ⁻¹, for rational n.", tint:"var(--cream)"},
+  {id:"chain", name:"The chain rule", short:"Outside derivative × inside derivative.", tint:"var(--blush)"},
+  {id:"prodq", name:"Product and quotient rules", short:"u′v + uv′ and (vu′ − uv′)/v².", tint:"var(--apricot)"},
+  {id:"trig", name:"Trigonometric functions", short:"sin → cos → −sin, in radians.", tint:"var(--sage)"},
+  {id:"invtrig", name:"Inverse trig functions", short:"sin⁻¹ and tan⁻¹ from the booklet.", tint:"var(--cream)"},
+  {id:"explog", name:"eˣ and ln x", short:"(eˣ)′ = eˣ; (ln x)′ = 1/x.", tint:"var(--blush)"},
+  {id:"implicit", name:"Implicit differentiation", short:"Differentiate y terms with × dy/dx.", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["intro","explain the derivative as the slope of the tangent and a rate of change"],
+  ["limits","find limits by substitution and factorising, and decide if a function is continuous"],
+  ["first","differentiate simple functions from first principles"],
+  ["power","differentiate polynomials and rational powers of x"],
+  ["chain","use the chain rule"],
+  ["prodq","use the product and quotient rules"],
+  ["trig","differentiate sin, cos and tan (in radians)"],
+  ["invtrig","differentiate sin⁻¹ and tan⁻¹ functions"],
+  ["explog","differentiate exponential and natural log functions"],
+  ["implicit","differentiate implicitly and find slopes of curves given by equations"],
+];
+const LO_HEAD = {intro:"13.1",limits:"13.2",first:"13.3",power:"13.4",chain:"13.5",prodq:"13.6",trig:"13.7",invtrig:"13.8",explog:"13.9",implicit:"13.10"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Calculus","","The maths of change: differentiation and integration.","intro"],
+  ["Tangent","","The line that touches a curve at a point and has the same slope there.","intro"],
+  ["Derivative","f′(x), dy/dx","The slope of the tangent: the rate of change of f.","intro"],
+  ["Rate of change","","How fast one quantity changes compared with another.","intro"],
+  ["Limit","lim","The value f(x) approaches as x approaches a.","limits"],
+  ["Continuous","","No breaks: the limit at a exists and equals f(a).","limits"],
+  ["Discontinuity","","A break in a graph: a hole, a jump or an asymptote.","limits"],
+  ["Chord","","A line joining two points on a curve.","first"],
+  ["First principles","","Finding f′ from the limit of [f(x + h) − f(x)]/h.","first"],
+  ["Power rule","","(xⁿ)′ = nxⁿ⁻¹.","power"],
+  ["Chain rule","","(f(g(x)))′ = f′(g(x))·g′(x).","chain"],
+  ["Product rule","","(uv)′ = u′v + uv′.","prodq"],
+  ["Quotient rule","","(u/v)′ = (vu′ − uv′)/v².","prodq"],
+  ["Radian","rad","The angle unit used in calculus; π rad = 180°.","trig"],
+  ["Inverse trig function","sin⁻¹, tan⁻¹","Gives the angle with a given sine or tangent.","invtrig"],
+  ["Euler's number","e","2.718…: the base for which (eˣ)′ = eˣ.","explog"],
+  ["Natural logarithm","ln","Logarithm to base e.","explog"],
+  ["Implicit function","","A curve given by an equation in x and y, not y = ….","implicit"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["tangent","Tangent"],["chain rule","Chain rule"],["product rule","Product rule"],["quotient rule","Quotient rule"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const nice = v => { const p=10**Math.floor(Math.log10(v)), m=v/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹", spw = n => String(n).split("").map(c=>c==="-"?"⁻":SUPD[+c]).join("");
+function gplot(ctx,w,h,o){ if(!o.noBg) bg(ctx,w,h,o.bgc); const cp=o.compact||w<440; let {x0,x1,y0,y1}=o; if(o.eq){ const pw=w-(cp?48:62), ph=h-(cp?36:50), yr=(x1-x0)*ph/pw, yc=(y0+y1)/2; y0=yc-yr/2; y1=yc+yr/2; }
+  const fr=frame(ctx,w,h,{x0,x1,y0,y1,xl:"x",yl:o.yl||"y",compact:cp,xt:o.xt,yt:o.yt}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B]; fr.clip=clip; fr.y0=y0; fr.y1=y1;
+  (o.fns||[]).forEach(G=>curve(ctx,G.f,G.a??x0,G.b??x1,fr.X,fr.Y,G.col,(G.lw||3)*(cp?0.7:1),G.dash,clip));
+  return fr; }
+const PI=Math.PI, sec2=x=>1/Math.cos(x)**2;
+// Function lists for the tangent labs: t, f, d (derivative), ds (derivative as text), how, xa/xb slider range, da/db drawing domain, v view
+const DL = {
+  ic:[
+    {t:"x³ − 3x", f:x=>x**3-3*x, d:x=>3*x*x-3, ds:"3x² − 3", how:"slope 0 at x = ±1 (the turning points)", xa:-2.3, xb:2.3, v:[-2.5,2.5,-5,5]},
+    {t:"x²", f:x=>x*x, d:x=>2*x, ds:"2x", how:"slope doubles x: a straight-line slope graph", xa:-2.5, xb:2.5, v:[-2.7,2.7,-5,7]},
+    {t:"4 − x²", f:x=>4-x*x, d:x=>-2*x, ds:"−2x", how:"rising for x < 0, falling for x > 0", xa:-2.5, xb:2.5, v:[-2.7,2.7,-5,5]},
+  ],
+  pr:[
+    {t:"x³ − 3x", f:x=>x**3-3*x, d:x=>3*x*x-3, ds:"3x² − 3", how:"3x² from x³; −3 from −3x", xa:-2.3, xb:2.3, v:[-2.5,2.5,-5,5]},
+    {t:"x⁴ − 2x²", f:x=>x**4-2*x*x, d:x=>4*x**3-4*x, ds:"4x³ − 4x", how:"each term: power down, reduce by 1", xa:-1.6, xb:1.6, v:[-1.8,1.8,-3,4]},
+    {t:"√x = x^½", f:x=>Math.sqrt(x), d:x=>0.5/Math.sqrt(x), ds:"½x^(−½) = 1/(2√x)", how:"write √x as x^½ first", xa:0.1, xb:6, da:0, v:[-0.4,6.4,-0.6,3]},
+    {t:"1/x = x⁻¹", f:x=>1/x, d:x=>-1/(x*x), ds:"−x⁻² = −1/x²", how:"write 1/x as x⁻¹ first", xa:0.25, xb:4, da:0.15, v:[-0.3,4.3,-3,5]},
+    {t:"x^(3/2)", f:x=>x**1.5, d:x=>1.5*Math.sqrt(x), ds:"(3/2)x^½", how:"3/2 comes down; 3/2 − 1 = 1/2", xa:0, xb:4, da:0, v:[-0.3,4.3,-1,8.5]},
+  ],
+  ch:[
+    {t:"(2x − 1)³", f:x=>(2*x-1)**3, d:x=>6*(2*x-1)**2, ds:"3(2x − 1)² × 2 = 6(2x − 1)²", how:"outside: ( )³ → 3( )²; inside: 2x − 1 → 2", xa:-0.3, xb:1.3, v:[-0.4,1.4,-5,6]},
+    {t:"√(x² + 1)", f:x=>Math.sqrt(x*x+1), d:x=>x/Math.sqrt(x*x+1), ds:"½(x² + 1)^(−½) × 2x = x/√(x² + 1)", how:"outside: ( )^½; inside: x² + 1 → 2x", xa:-3, xb:3, v:[-3.2,3.2,-1.2,3.5]},
+    {t:"(x² − 1)²", f:x=>(x*x-1)**2, d:x=>4*x*(x*x-1), ds:"2(x² − 1) × 2x = 4x(x² − 1)", how:"outside: ( )²; inside: x² − 1 → 2x", xa:-1.6, xb:1.6, v:[-1.8,1.8,-3,3.5]},
+    {t:"1/(3x + 1)", f:x=>1/(3*x+1), d:x=>-3/(3*x+1)**2, ds:"−(3x + 1)⁻² × 3 = −3/(3x + 1)²", how:"write as (3x + 1)⁻¹; inside → 3", xa:0, xb:3, da:-0.25, v:[-0.3,3.2,-3,4]},
+  ],
+  pq:[
+    {t:"x²(x − 2)", f:x=>x*x*(x-2), d:x=>3*x*x-4*x, ds:"2x(x − 2) + x²·1 = 3x² − 4x", how:"product: u = x², v = x − 2", xa:-1, xb:2.8, v:[-1.3,3,-4,4]},
+    {t:"(x + 1)(x² − 3)", f:x=>(x+1)*(x*x-3), d:x=>3*x*x+2*x-3, ds:"1·(x² − 3) + (x + 1)·2x = 3x² + 2x − 3", how:"product: u = x + 1, v = x² − 3", xa:-2.3, xb:1.8, v:[-2.5,2,-5,4]},
+    {t:"x/(x² + 1)", f:x=>x/(x*x+1), d:x=>(1-x*x)/(x*x+1)**2, ds:"[(x² + 1)·1 − x·2x]/(x² + 1)² = (1 − x²)/(x² + 1)²", how:"quotient: u = x, v = x² + 1", xa:-4, xb:4, v:[-4.2,4.2,-1.2,1.2]},
+    {t:"(x − 1)/(x + 2)", f:x=>(x-1)/(x+2), d:x=>3/(x+2)**2, ds:"[(x + 2) − (x − 1)]/(x + 2)² = 3/(x + 2)²", how:"quotient: u = x − 1, v = x + 2", xa:-1, xb:4, v:[-1.2,4.2,-2.5,3.5]},
+  ],
+  tr:[
+    {t:"sin x", f:Math.sin, d:Math.cos, ds:"cos x", how:"slope of sine = cosine", xa:-6.28, xb:6.28, v:[-6.6,6.6,-1.7,1.7]},
+    {t:"cos x", f:Math.cos, d:x=>-Math.sin(x), ds:"−sin x", how:"slope of cosine = −sine", xa:-6.28, xb:6.28, v:[-6.6,6.6,-1.7,1.7]},
+    {t:"sin 2x", f:x=>Math.sin(2*x), d:x=>2*Math.cos(2*x), ds:"2 cos 2x", how:"chain rule: × 2 from the inside", xa:-3.14, xb:3.14, v:[-3.4,3.4,-2.4,2.4]},
+    {t:"tan x", f:Math.tan, d:sec2, ds:"sec²x = 1/cos²x", how:"always positive: tan x always rises", xa:-1.25, xb:1.25, da:-1.4, db:1.4, v:[-1.6,1.6,-4,6]},
+    {t:"x sin x", f:x=>x*Math.sin(x), d:x=>Math.sin(x)+x*Math.cos(x), ds:"sin x + x cos x", how:"product rule", xa:-6, xb:6, v:[-6.4,6.4,-6.5,6.5]},
+  ],
+  it:[
+    {t:"sin⁻¹x", f:Math.asin, d:x=>1/Math.sqrt(1-x*x), ds:"1/√(1 − x²)", how:"booklet formula with a = 1; only for −1 < x < 1", xa:-0.95, xb:0.95, da:-1, db:1, v:[-1.3,1.3,-2,3.5]},
+    {t:"cos⁻¹x", f:Math.acos, d:x=>-1/Math.sqrt(1-x*x), ds:"−1/√(1 − x²)", how:"the negative of the slope of sin⁻¹x", xa:-0.95, xb:0.95, da:-1, db:1, v:[-1.3,1.3,-3.5,3.5]},
+    {t:"tan⁻¹x", f:Math.atan, d:x=>1/(1+x*x), ds:"1/(1 + x²)", how:"booklet formula with a = 1; steepest at 0", xa:-4, xb:4, v:[-4.2,4.2,-1.8,1.8]},
+    {t:"sin⁻¹(x/2)", f:x=>Math.asin(x/2), d:x=>1/Math.sqrt(4-x*x), ds:"1/√(4 − x²)", how:"a = 2 in 1/√(a² − x²)", xa:-1.9, xb:1.9, da:-2, db:2, v:[-2.3,2.3,-2,2.5]},
+    {t:"tan⁻¹(x/3)", f:x=>Math.atan(x/3), d:x=>3/(9+x*x), ds:"3/(9 + x²)", how:"a = 3 in a/(a² + x²)", xa:-6, xb:6, v:[-6.3,6.3,-1.7,1.7]},
+  ],
+  ex:[
+    {t:"eˣ", f:Math.exp, d:Math.exp, ds:"eˣ", how:"its own derivative: slope = height", xa:-3, xb:2, v:[-3.2,2.2,-1,8]},
+    {t:"e²ˣ", f:x=>Math.exp(2*x), d:x=>2*Math.exp(2*x), ds:"2e²ˣ", how:"chain rule: × 2", xa:-2, xb:0.9, v:[-2.2,1.1,-1,8]},
+    {t:"e⁻ˣ", f:x=>Math.exp(-x), d:x=>-Math.exp(-x), ds:"−e⁻ˣ", how:"chain rule: × (−1)", xa:-1.8, xb:3, v:[-2,3.2,-6.5,6.5]},
+    {t:"ln x", f:Math.log, d:x=>1/x, ds:"1/x", how:"only for x > 0", xa:0.15, xb:6, da:0.02, v:[-0.3,6.3,-3,6]},
+    {t:"ln(x² + 1)", f:x=>Math.log(x*x+1), d:x=>2*x/(x*x+1), ds:"2x/(x² + 1)", how:"(ln f)′ = f′/f", xa:-4, xb:4, v:[-4.2,4.2,-1.5,3.2]},
+    {t:"x eˣ", f:x=>x*Math.exp(x), d:x=>Math.exp(x)*(1+x), ds:"eˣ + x eˣ = eˣ(1 + x)", how:"product rule; flat at x = −1", xa:-4, xb:1.2, v:[-4.2,1.4,-1.5,6.5]},
+  ],
+};
+function drawTG(ctx,w,h,o){ const Q=DL[o.L][o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, x=o.x, da=Q.da??x0, db=Q.db??x1;
+  const fns=[{f:Q.f,a:da,b:db,col:C.terra}];
+  if(o.showD) fns.push({f:Q.d,a:da,b:db,col:C.olive,lw:2,dash:[6,5]});
+  else if(o.trace) fns.push({f:Q.d,a:Q.xa,b:x,col:C.olive,lw:2.2});
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns});
+  const y=Q.f(x), m=Q.d(x), s=(x1-x0)*0.22/Math.sqrt(1+(m*(x1-x0)/(y1-y0))**2);
+  if(isFinite(m)) curve(ctx,X=>y+m*(X-x),x-s,x+s,fr.X,fr.Y,C.ink,cp?1.5:2.4,null,fr.clip);
+  if((o.showD||o.trace)&&isFinite(m)&&m>=y0&&m<=y1) circle(ctx,fr.X(x),fr.Y(m),cp?2.5:5,C.olive,C.ink,1);
+  circle(ctx,fr.X(x),fr.Y(y),cp?3:6,C.terra,C.ink,1.2);
+  if(!cp){ const s1=`f(x) = ${Q.t}`, s2=`slope at x = ${dn(x)}: ${dn(m)}`; text(ctx,s1,fr.L+10,fr.T+18,C.terra,F(fitF(s1,16,w*0.6),800),"left"); text(ctx,s2,fr.L+10,fr.T+40,C.ink,F(14,800),"left"); if(o.showD||o.trace) text(ctx,`f′(x) = ${Q.ds}`,fr.L+10,fr.T+60,C.olive,F(fitF(Q.ds,13,w*0.55),800),"left"); } }
+// Limits
+const LMF = [
+  {t:"(x² − 1)/(x − 1)", a:1, f:x=>(x*x-1)/(x-1), L:2, kind:"hole", alg:"(x − 1)(x + 1)/(x − 1) = x + 1 → 2", v:[-1,3,-0.5,4.5]},
+  {t:"(x² − 4)/(x − 2)", a:2, f:x=>(x*x-4)/(x-2), L:4, kind:"hole", alg:"(x − 2)(x + 2)/(x − 2) = x + 2 → 4", v:[0,4,0,6.5]},
+  {t:"sin x / x", a:0, f:x=>Math.sin(x)/x, L:1, kind:"hole", alg:"not defined at 0, but the values approach 1", v:[-7,7,-0.5,1.4]},
+  {t:"x (x < 1), x + 1 (x ≥ 1)", a:1, f:x=>x<1?x:x+1, L:null, kind:"jump", alg:"left side → 1, right side → 2: no limit", v:[-1,3,-1,4]},
+  {t:"x² + 1", a:1, f:x=>x*x+1, L:2, kind:"cont", alg:"just substitute: 1² + 1 = 2 = f(1): continuous", v:[-1,3,-0.5,6]},
+];
+const LMH = [1,0.5,0.2,0.1,0.01,0.001,0.0001];
+function drawLM(ctx,w,h,o){ const Q=LMF[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, hh=LMH[o.h], a=Q.a;
+  const fns = Q.kind==="jump"? [{f:Q.f,a:x0,b:a-1e-9,col:C.terra},{f:Q.f,a:a,b:x1,col:C.terra}] : [{f:Q.f,a:x0,b:x1,col:C.terra}];
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns});
+  line(ctx,fr.X(a),fr.T,fr.X(a),h-fr.B,C.muted,1,[4,4]);
+  if(Q.kind==="hole"){ circle(ctx,fr.X(a),fr.Y(Q.L),cp?3:6,C.surface,C.terra,2); }
+  if(Q.kind==="jump"){ circle(ctx,fr.X(a),fr.Y(a),cp?3:6,C.surface,C.terra,2); circle(ctx,fr.X(a),fr.Y(a+1),cp?3:6,C.terra,C.terra,2); }
+  [[a-hh,C.olive],[a+hh,C.sage]].forEach(([x,col])=>{ const y=Q.f(x); if(y>=y0&&y<=y1) circle(ctx,fr.X(x),fr.Y(y),cp?3:6,col,C.ink,1.2); });
+  if(!cp) text(ctx,`f(x) = ${Q.t}, x → ${a}`,fr.L+10,fr.T+18,C.terra,F(15,800),"left"); }
+// First principles
+const FPF = [
+  {t:"x²", f:x=>x*x, d:x=>2*x, q:(x,h)=>`2x + h = ${dn(2*x+h,4)}`, lim:"2x", v:[-3,3.2,-2,9]},
+  {t:"x³", f:x=>x**3, d:x=>3*x*x, q:(x,h)=>`3x² + 3xh + h² = ${dn(3*x*x+3*x*h+h*h,4)}`, lim:"3x²", v:[-2.5,3.2,-8,12]},
+  {t:"3x − x²", f:x=>3*x-x*x, d:x=>3-2*x, q:(x,h)=>`3 − 2x − h = ${dn(3-2*x-h,4)}`, lim:"3 − 2x", v:[-2.5,4.2,-10,4]},
+];
+const FPH = [2,1,0.5,0.25,0.1,0.01,0.001,0.0001];
+function drawFP(ctx,w,h,o){ const Q=FPF[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, x=o.x, hh=FPH[o.h], y=Q.f(x), y2=Q.f(x+hh), ms=(y2-y)/hh, m=Q.d(x);
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[{f:Q.f,col:C.terra}]});
+  curve(ctx,X=>y+m*(X-x),x0,x1,fr.X,fr.Y,C.olive,cp?1.2:2,[6,5],fr.clip);
+  curve(ctx,X=>y+ms*(X-x),x0,x1,fr.X,fr.Y,C.ink,cp?1.5:2.4,null,fr.clip);
+  circle(ctx,fr.X(x),fr.Y(y),cp?3:6,C.terra,C.ink,1.2); circle(ctx,fr.X(x+hh),fr.Y(y2),cp?3:6,C.sage,C.ink,1.2);
+  if(!cp){ text(ctx,`chord slope ${dn(ms,4)}`,fr.L+10,fr.T+18,C.ink,F(15,800),"left"); text(ctx,`tangent slope ${dn(m,4)}`,fr.L+10,fr.T+40,C.olive,F(15,800),"left"); } }
+// Implicit
+const IMF = [
+  {t:"x² + y² = 16", P:t=>[4*Math.cos(t*PI/180),4*Math.sin(t*PI/180)], m:(x,y)=>-x/y, diff:"2x + 2y·dy/dx = 0", ds:"dy/dx = −x/y", v:[-7.5,7.5,-5,5], all:[-180,180]},
+  {t:"x²/9 + y²/4 = 1", P:t=>[3*Math.cos(t*PI/180),2*Math.sin(t*PI/180)], m:(x,y)=>-4*x/(9*y), diff:"2x/9 + (2y/4)·dy/dx = 0", ds:"dy/dx = −4x/(9y)", v:[-5,5,-3,3], all:[-180,180]},
+  {t:"x² − y² = 4", P:t=>{ const u=t/90; return [2*Math.cosh(u),2*Math.sinh(u)]; }, m:(x,y)=>x/y, diff:"2x − 2y·dy/dx = 0", ds:"dy/dx = x/y", v:[-7,7,-4.5,4.5], hyp:true},
+];
+function drawIM(ctx,w,h,o){ const Q=IMF[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440; const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,eq:true});
+  ctx.save(); ctx.beginPath(); ctx.rect(...fr.clip); ctx.clip(); ctx.strokeStyle=C.terra; ctx.lineWidth=cp?2:3;
+  const branch = sgn => { ctx.beginPath(); for(let k=0;k<=200;k++){ const t=-180+360*k/200; let [x,y]=Q.P(t); x*=sgn; k?ctx.lineTo(fr.X(x),fr.Y(y)):ctx.moveTo(fr.X(x),fr.Y(y)); } ctx.stroke(); };
+  branch(1); if(Q.hyp) branch(-1); ctx.restore();
+  const [x,y]=Q.P(o.t), vert=Math.abs(y)<1e-9, m=vert?Infinity:Q.m(x,y), L=1.8, dx=vert?0:L/Math.sqrt(1+m*m), dy=vert?L:m*dx;
+  line(ctx,fr.X(x-dx),fr.Y(y-dy),fr.X(x+dx),fr.Y(y+dy),C.ink,cp?1.5:2.4);
+  circle(ctx,fr.X(x),fr.Y(y),cp?3:6,C.terra,C.ink,1.2);
+  if(!cp){ text(ctx,Q.t,fr.L+10,fr.T+18,C.terra,F(15,800),"left"); text(ctx,`at (${dn(x)}, ${dn(y)}): slope ${vert?"vertical":dn(m)}`,fr.L+10,fr.T+40,C.ink,F(14,800),"left"); } }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  intro:{ vis:[["tg",{L:"ic",i:0,x:1.6,trace:true}]], cap:"The slope of x³ − 3x traced underneath: negative between −1 and 1, positive outside.",
+    keys:[["tangent","The derivative is the slope of the tangent at a point."],["rate","It's the rate of change: metres per second, euro per item…"],["f′, dy/dx","Two ways to write the derivative."]],
+    f:"slope of tangent = f′(x)", mistake:"Thinking a curve has one slope everywhere." },
+  limits:{ vis:[["lm",{i:0,h:2}]], cap:"(x² − 1)/(x − 1) has a hole at x = 1, but the values close in on 2.",
+    keys:[["sub","Try substituting first; if you get 0/0, simplify."],["factorise","Cancel the common factor, then substitute."],["continuous","Continuous at a: the limit exists and equals f(a)."]],
+    f:"lim (x→a) f(x) = L", mistake:"Writing 0/0 as an answer: it means 'simplify first'." },
+  first:{ vis:[["fp",{i:0,x:1,h:1}]], cap:"The chord from x = 1 to x = 2 has slope 3; as h shrinks it tends to 2.",
+    keys:[["f(x + h)","Write it out and expand."],["÷ h","Subtract f(x) and divide every term by h."],["h → 0","Only then let h go to 0."]],
+    f:"f′(x) = lim [f(x + h) − f(x)]/h", mistake:"Putting h = 0 before dividing, which gives 0/0." },
+  power:{ vis:[["tg",{L:"pr",i:0,x:1.6}]], cap:"x³ − 3x has slope 3(1.6)² − 3 = 4.68 at x = 1.6.",
+    keys:[["nxⁿ⁻¹","Bring the power down, reduce it by 1."],["powers","Rewrite √x, 1/x, 1/x² as x^½, x⁻¹, x⁻²."],["constants","The derivative of a constant is 0."]],
+    f:"(xⁿ)′ = nxⁿ⁻¹", mistake:"Differentiating 1/x² as 1/(2x)." },
+  chain:{ vis:[["tg",{L:"ch",i:1,x:1}]], cap:"√(x² + 1): outside ( )^½, inside x² + 1.",
+    keys:[["outside","Differentiate the outer function, leaving the inside alone."],["× inside′","Multiply by the derivative of the inside."],["u","You can call the inside u: dy/dx = dy/du × du/dx."]],
+    f:"dy/dx = dy/du × du/dx", mistake:"Forgetting to multiply by the inside's derivative." },
+  prodq:{ vis:[["tg",{L:"pq",i:2,x:0.5}]], cap:"x/(x² + 1) needs the quotient rule; it's flat at x = ±1.",
+    keys:[["u′v + uv′","Product rule: two terms, added."],["(vu′ − uv′)/v²","Quotient rule: order matters on top."],["simplify","Factorise the answer where you can."]],
+    f:"(uv)′ = u′v + uv′", mistake:"Swapping the order on top of the quotient rule, which flips the sign." },
+  trig:{ vis:[["tg",{L:"tr",i:0,x:1,showD:true}]], cap:"The slope graph of sin x (dashed) is cos x.",
+    keys:[["sin → cos","(sin x)′ = cos x."],["cos → −sin","(cos x)′ = −sin x."],["radians","These only work with x in radians."]],
+    f:"(sin x)′ = cos x, (cos x)′ = −sin x", mistake:"Using degrees: the slopes come out wrong." },
+  invtrig:{ vis:[["tg",{L:"it",i:2,x:1}]], cap:"tan⁻¹x has slope 1/(1 + x²): ½ at x = 1.",
+    keys:[["sin⁻¹","(sin⁻¹(x/a))′ = 1/√(a² − x²)."],["tan⁻¹","(tan⁻¹(x/a))′ = a/(a² + x²)."],["booklet","Both are in the formulae and tables booklet."]],
+    f:"(tan⁻¹x)′ = 1/(1 + x²)", mistake:"Mixing up sin⁻¹x with 1/sin x." },
+  explog:{ vis:[["tg",{L:"ex",i:0,x:1,showD:true}]], cap:"For eˣ the slope graph sits right on top of the curve.",
+    keys:[["eˣ","(eˣ)′ = eˣ; (e^(kx))′ = ke^(kx)."],["1/x","(ln x)′ = 1/x, for x > 0."],["f′/f","(ln f(x))′ = f′(x)/f(x)."]],
+    f:"(eˣ)′ = eˣ, (ln x)′ = 1/x", mistake:"Writing (e^(3x))′ = e^(3x), forgetting the 3." },
+  implicit:{ vis:[["im",{i:0,t:50}]], cap:"x² + y² = 16: the slope −x/y makes the tangent perpendicular to the radius.",
+    keys:[["d/dx","Differentiate both sides with respect to x."],["× dy/dx","Each y term gets a dy/dx: (y²)′ = 2y dy/dx."],["solve","Collect dy/dx terms and solve."]],
+    f:"d/dx f(y) = f′(y) dy/dx", mistake:"Differentiating y² as 2y, forgetting dy/dx." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["power","Which rule?","var(--sage)",["Sum of powers of x: power rule","Function inside a function: chain rule","Two functions multiplied: product rule","One function over another: quotient rule","Mixed x and y: implicit"]],
+  ["explog","Standard derivatives","var(--apricot)",["xⁿ → nxⁿ⁻¹","sin x → cos x, cos x → −sin x, tan x → sec²x","eˣ → eˣ, ln x → 1/x","sin⁻¹(x/a) → 1/√(a² − x²)","tan⁻¹(x/a) → a/(a² + x²)"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [0,0.5,1,1.5,2,2.5].map(x=>{ const v=Math.exp(x); return `<div class="barrow"><span><b>x = ${x}</b></span><div class="track"><i style="width:${(v/12.2*100).toFixed(1)}%;background:var(--sage)"></i></div><span class="v">height ${dn(v)}, slope ${dn(v)}</span></div>`; }).join("") + `<p class="result">The slope of eˣ at every point equals its height. That's what makes e special.</p>`;
+const AROUND = [
+  ["phone","Speed","Speed is the derivative of distance; acceleration is the derivative of speed.",[["Physics","real"]],"var(--blush)"],
+  ["chart","Economics","Marginal cost is the derivative of total cost: the cost of one more item.",[["Marginal cost","neutral"]],"var(--apricot)"],
+  ["bridge","Engineering","The slope of a beam or road at any point, and how fast stresses change.",[["Slope","neutral"]],"var(--sage)"],
+  ["pin","Medicine","How fast a drug's concentration in the blood rises and falls.",[["Rates","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"intro",label:"Slope",col:"var(--blush)",leaves:[["Tangent","Touches."],["Rate","Per unit."]]},
+  {id:"limits",label:"Limits",col:"var(--apricot)",leaves:[["0/0","Simplify."],["Continuous","No breaks."]]},
+  {id:"first",label:"First principles",col:"var(--sage)",leaves:[["Chord","f(x + h)."],["h → 0","Tangent."]]},
+  {id:"power",label:"Power rule",col:"var(--cream)",leaves:[["nxⁿ⁻¹","Down, minus 1."],["x^½","Roots."]]},
+  {id:"chain",label:"Chain rule",col:"var(--blush)",leaves:[["Outside","Then inside."],["du/dx","Multiply."]]},
+  {id:"prodq",label:"Product, quotient",col:"var(--apricot)",leaves:[["u′v + uv′","Product."],["÷ v²","Quotient."]]},
+  {id:"trig",label:"Trig",col:"var(--sage)",leaves:[["sin → cos","Radians."],["tan → sec²","Always up."]]},
+  {id:"invtrig",label:"Inverse trig",col:"var(--cream)",leaves:[["sin⁻¹","1/√(a² − x²)."],["tan⁻¹","a/(a² + x²)."]]},
+  {id:"explog",label:"e and ln",col:"var(--blush)",leaves:[["eˣ","Itself."],["ln x","1/x."]]},
+  {id:"implicit",label:"Implicit",col:"var(--apricot)",leaves:[["y terms","× dy/dx."],["Solve","For dy/dx."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["intro","What does f′(a) measure?","The slope of the tangent at x = a: the rate of change there."],
+  ["intro","Slope where a curve has a turning point?","0."],
+  ["limits","lim (x→3) (x² − 9)/(x − 3)?","x + 3 → 6."],
+  ["limits","When is f continuous at a?","The limit exists and equals f(a)."],
+  ["first","First principles formula?","f′(x) = lim (h→0) [f(x + h) − f(x)]/h."],
+  ["first","[(x + h)² − x²]/h simplifies to?","2x + h."],
+  ["power","Derivative of 5x⁴?","20x³."],
+  ["power","Derivative of 6/x²?","−12x⁻³ = −12/x³."],
+  ["power","Derivative of √x?","1/(2√x)."],
+  ["chain","Derivative of (3x + 2)⁵?","15(3x + 2)⁴."],
+  ["chain","Derivative of √(1 − x²)?","−x/√(1 − x²)."],
+  ["prodq","Product rule?","(uv)′ = u′v + uv′."],
+  ["prodq","Quotient rule?","(u/v)′ = (vu′ − uv′)/v²."],
+  ["trig","Derivative of cos 3x?","−3 sin 3x."],
+  ["trig","Derivative of tan x?","sec²x."],
+  ["invtrig","Derivative of tan⁻¹(x/2)?","2/(4 + x²)."],
+  ["invtrig","Derivative of sin⁻¹(x/5)?","1/√(25 − x²)."],
+  ["explog","Derivative of e^(4x)?","4e^(4x)."],
+  ["explog","Derivative of ln(3x)?","1/x (the 3 cancels)."],
+  ["explog","Derivative of ln(x² + 5)?","2x/(x² + 5)."],
+  ["implicit","d/dx of y³?","3y² dy/dx."],
+  ["implicit","dy/dx for x² + y² = 25?","−x/y."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["intro","The derivative at a point is the slope of the:",["chord","tangent","normal","axis"],1,"Touches the curve there."],
+  ["limits","lim (x→2) (x² − 4)/(x − 2) =",["0","2","4","undefined"],2,"x + 2 → 4."],
+  ["limits","A jump in a graph means the function is:",["continuous","discontinuous","differentiable","constant"],1,"Left and right limits differ."],
+  ["first","For f(x) = x², [f(x + h) − f(x)]/h =",["2x","2x + h","x + h","h"],1,"(2xh + h²)/h."],
+  ["power","d/dx (4x³ − 2x + 7) =",["12x² − 2","12x² − 2 + 7","4x² − 2","12x³ − 2"],0,"Constant → 0."],
+  ["power","d/dx (x^(−1/2)) =",["−½x^(−3/2)","½x^(½)","−½x^(−½)","−2x^(−3/2)"],0,"−½ − 1 = −3/2."],
+  ["chain","d/dx (x² + 1)³ =",["3(x² + 1)²","6x(x² + 1)²","3(2x)²","6x(x² + 1)³"],1,"3( )² × 2x."],
+  ["prodq","d/dx (x eˣ) =",["eˣ","x eˣ","eˣ(1 + x)","1 + eˣ"],2,"Product rule."],
+  ["prodq","d/dx (1/(x + 1)) =",["1/(x + 1)²","−1/(x + 1)²","ln(x + 1)","−1/(x + 1)"],1,"(x + 1)⁻¹ → −(x + 1)⁻²."],
+  ["trig","d/dx (sin 4x) =",["cos 4x","4 cos 4x","−4 cos 4x","4 sin 4x"],1,"Chain: × 4."],
+  ["invtrig","d/dx (tan⁻¹x) at x = 0 =",["0","1","½","π/4"],1,"1/(1 + 0)."],
+  ["explog","d/dx (ln x²) =",["1/x²","2/x","2x","1/(2x)"],1,"ln x² = 2 ln x."],
+  ["implicit","d/dx (y²) =",["2y","2y dy/dx","y² dy/dx","2"],1,"Chain rule on y."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Differentiate from first principles","Use the limit definition; no rules allowed.","Differentiate x² − 3x from first principles."],
+  ["Find dy/dx","Use the rules; simplify your answer.","Find dy/dx if y = x² sin x."],
+  ["Find the slope of the tangent at","Differentiate, then substitute the x value.","Find the slope of y = ln(2x + 1) at x = 0."],
+  ["Find the equation of the tangent","Slope from f′, point from f, then y − y₁ = m(x − x₁).","Find the tangent to y = x³ at (1, 1)."],
+  ["Evaluate the limit","Substitute; if 0/0, factorise and cancel.","Evaluate lim (x→4) (x² − 16)/(x − 4)."],
+  ["Show that dy/dx = …","Work towards the given form; every step visible.","Show that if y = (x − 1)/(x + 1), dy/dx = 2/(x + 1)²."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const polyS = terms => { let s=""; terms.filter(([c])=>c!==0).forEach(([c,p],k)=>{ const a=Math.abs(c), body=(a===1&&p>0?"":String(a))+(p===0?"":p===1?"x":"x"+spw(p)); s += k? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; };
+const ANG = [[0,"0"],[PI/6,"π/6"],[PI/4,"π/4"],[PI/3,"π/3"],[PI/2,"π/2"],[PI,"π"]];
+const PTYPES = {
+  powq:{ name:"Power rule", gen(){ const n=rnd(2,5), m=rnd(1,n-1), a=nz(-4,4), b=nz(-6,6), c=rnd(-9,9), k=nz(-3,3), ans=a*n*k**(n-1)+b*m*k**(m-1);
+      return { q:`f(x) = <b>${polyS([[a,n],[b,m],[c,0]])}</b>. Find <b>f′(${mn(k)})</b>.`, ans, tol:0.4, unit:"", steps:[`f′(x) = ${polyS([[a*n,n-1],[b*m,m-1]])}`,`f′(${mn(k)}) = ${mn(a*n)}(${mn(k)})${spw(n-1)} + ${m===1?mn(b*m):mn(b*m)+"("+mn(k)+")"+spw(m-1)}`.replace(/\+ −/g,"− "),`= ${ans}`], _f:x=>a*x**n+b*x**m+c, _x:k }; } },
+  chainq:{ name:"Chain rule", gen(){ const p=nz(-3,3), q=nz(-5,5), n=rnd(2,4), k=rnd(-2,2), u=p*k+q, ans=n*p*u**(n-1);
+      return { q:`y = <b>(${polyS([[p,1],[q,0]])})${spw(n)}</b>. Find <b>dy/dx</b> when <b>x = ${mn(k)}</b>.`, ans, tol:0.4, unit:"", steps:[`dy/dx = ${n}(${polyS([[p,1],[q,0]])})${spw(n-1)} × ${mn(p)}`,`At x = ${mn(k)}: inside = ${mn(u)}`,`= ${n} × (${mn(u)})${spw(n-1)} × (${mn(p)}) = ${mn(ans)}`], _f:x=>(p*x+q)**n, _x:k }; } },
+  prodq:{ name:"Product / quotient", gen(){ if(Math.random()<0.5){ const p=nz(-4,4), q=nz(-5,5), k=nz(-3,3), ans=(k*k+q)+2*k*(k+p);
+        return { q:`y = <b>(${polyS([[1,1],[p,0]])})(${polyS([[1,2],[q,0]])})</b>. Use the product rule to find <b>dy/dx</b> at <b>x = ${mn(k)}</b>.`, ans, tol:0.4, unit:"", steps:[`u = ${polyS([[1,1],[p,0]])}, v = ${polyS([[1,2],[q,0]])}; u′ = 1, v′ = 2x`,`dy/dx = (x² ${q<0?"−":"+"} ${Math.abs(q)}) + 2x(x ${p<0?"−":"+"} ${Math.abs(p)})`,`At x = ${mn(k)}: ${k*k+q} + ${2*k*(k+p)} = ${ans}`.replace(/\+ −/g,"− ")], _f:x=>(x+p)*(x*x+q), _x:k }; }
+      let p, q, k; do{ p=nz(-5,5); q=nz(-5,5); k=rnd(-2,3); }while(p===q||k+q===0); const ans=(q-p)/(k+q)**2;
+      return { q:`y = <b>(${polyS([[1,1],[p,0]])})/(${polyS([[1,1],[q,0]])})</b>. Use the quotient rule to find <b>dy/dx</b> at <b>x = ${mn(k)}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`dy/dx = [(x ${q<0?"−":"+"} ${Math.abs(q)})·1 − (x ${p<0?"−":"+"} ${Math.abs(p)})·1]/(x ${q<0?"−":"+"} ${Math.abs(q)})² = ${mn(q-p)}/(x ${q<0?"−":"+"} ${Math.abs(q)})²`,`At x = ${mn(k)}: ${mn(q-p)}/${(k+q)**2}`,`= ${dn(ans,4)}`], _f:x=>(x+p)/(x+q), _x:k }; } },
+  expq:{ name:"e and ln", gen(){ if(Math.random()<0.5){ const a=nz(-3,4), p=nz(-3,3), k=pick([0,1,-1,0.5]), ans=a*p*Math.exp(p*k);
+        return { q:`y = <b>${a===1?"":a===-1?"−":a}${p===1?"eˣ":p===-1?"e⁻ˣ":"e"+spw(p)+"ˣ"}</b>. Find <b>dy/dx</b> at <b>x = ${mn(k)}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`dy/dx = ${mn(a)} × ${mn(p)} × e^(${mn(p)}x) = ${mn(a*p)}e^(${mn(p)}x)`,`At x = ${mn(k)}: ${mn(a*p)}e^(${dn(p*k)})`,`= ${dn(ans,4)}`], _f:x=>a*Math.exp(p*x), _x:k }; }
+      let p, q, k; do{ p=nz(-3,4); q=rnd(-3,6); k=rnd(-1,3); }while(p*k+q<=0); const ans=p/(p*k+q);
+      return { q:`y = <b>ln(${polyS([[p,1],[q,0]])})</b>. Find <b>dy/dx</b> at <b>x = ${mn(k)}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`dy/dx = (derivative of inside)/(inside) = ${mn(p)}/(${polyS([[p,1],[q,0]])})`,`At x = ${mn(k)}: ${mn(p)}/${p*k+q}`,`= ${dn(ans,4)}`], _f:x=>Math.log(p*x+q), _x:k }; } },
+  trigq:{ name:"Trig", gen(){ const a=nz(-4,4), b=rnd(1,3), sn=Math.random()<0.5, [c,cs]=pick(ANG), ans= sn? a*b*Math.cos(b*c) : -a*b*Math.sin(b*c);
+      const fs=`${a===1?"":a===-1?"−":mn(a)+" "}${sn?"sin":"cos"} ${b===1?"":b}x`;
+      return { q:`y = <b>${fs}</b>. Find <b>dy/dx</b> at <b>x = ${cs}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`dy/dx = ${sn? `${mn(a*b)} cos ${b===1?"":b}x` : `${mn(-a*b)} sin ${b===1?"":b}x`}`,`At x = ${cs}: angle ${b===1?"":b+" × "}${cs} (radians)`,`= ${dn(ans,4)}`], _f:x=>sn? a*Math.sin(b*x) : a*Math.cos(b*x), _x:c }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["The derivative of a constant is 0.",1,"A constant has a flat graph."],
+  ["d/dx (x⁵) = 5x⁴.",1,"Power rule."],
+  ["d/dx (1/x) = ln x.",0,"It's −1/x²; ln x is the antiderivative."],
+  ["The derivative of uv is u′v′.",0,"It's u′v + uv′."],
+  ["d/dx (sin x) = cos x only when x is in radians.",1,"In degrees there's an extra factor π/180."],
+  ["d/dx (e^(2x)) = e^(2x).",0,"Chain rule: 2e^(2x)."],
+  ["If lim (x→a) f(x) = f(a), f is continuous at a.",1,"That's the definition."],
+  ["sin x / x is defined at x = 0.",0,"It has a limit (1), but 0/0 isn't defined."],
+  ["d/dx (y²) = 2y dy/dx.",1,"Chain rule."],
+  ["tan x is decreasing somewhere.",0,"Its slope sec²x is always positive."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Limits and first principles", intro:"",
+    parts:[["a","Evaluate lim (x→3) (x² − 9)/(x − 3).",4,"Factorise (x − 3)(x + 3) (2); cancel, substitute: 6 (2)."],
+      ["b","Differentiate f(x) = x² − 5x from first principles.",9,"f(x + h) = x² + 2xh + h² − 5x − 5h (3); f(x + h) − f(x) = 2xh + h² − 5h (2); ÷ h: 2x + h − 5 (2); h → 0: 2x − 5 (2)."],
+      ["c","Find the point on the curve y = x² − 5x where the tangent is parallel to the x-axis.",4,"2x − 5 = 0 (2); (2.5, −6.25) (2)."],
+      ["d","Find the equation of the tangent to the curve at x = 1.",5,"Slope −3 (1); point (1, −4) (2); y + 4 = −3(x − 1), y = −3x − 1 (2)."]] },
+  { title:"The rules", intro:"Differentiate each with respect to x.",
+    parts:[["a","y = 4x³ − 6/x + 2√x.",5,"12x² + 6/x² + 1/√x (5)."],
+      ["b","y = (5 − 2x)⁴.",4,"4(5 − 2x)³ × (−2) = −8(5 − 2x)³ (4)."],
+      ["c","y = x² e^(3x). Simplify your answer.",6,"Product rule (2): 2x e^(3x) + 3x² e^(3x) (2) = x e^(3x)(2 + 3x) (2)."],
+      ["d","y = (2x + 1)/(x − 3). Show dy/dx = −7/(x − 3)².",6,"[(x − 3)(2) − (2x + 1)(1)]/(x − 3)² (3); top 2x − 6 − 2x − 1 = −7 (3)."]] },
+  { title:"Trig, logs and implicit", intro:"",
+    parts:[["a","Find dy/dx if y = sin²x. Hence find the slope at x = π/4.",6,"2 sin x cos x (3); at π/4: 2(√2/2)(√2/2) = 1 (3)."],
+      ["b","Find dy/dx if y = ln(x² + 4x).",4,"(2x + 4)/(x² + 4x) (4)."],
+      ["c","Find the derivative of tan⁻¹(x/4), and its value at x = 4.",5,"4/(16 + x²) (3); at 4: 4/32 = 1/8 (2)."],
+      ["d","The curve x² + xy + y² = 7 passes through (1, 2). Find the slope of the tangent there.",7,"2x + y + x dy/dx + 2y dy/dx = 0 (3); 2 + 2 + dy/dx + 4 dy/dx = 0 (2); dy/dx = −4/5 (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Slope and rate of change","Limits and continuity","First principles","Power rule","Chain rule","Product and quotient rules","Trig derivatives","Inverse trig derivatives","eˣ and ln x","Implicit differentiation"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Rewrite as powers","Before differentiating roots and fractions.","The power rule lab"],["Spot the rule","Product, quotient or chain?","Product and quotient rules lab"],["Inside × outside","The chain rule every time.","The chain rule lab"],["Radians","Trig calculus needs radians.","Trig derivatives lab"],["× dy/dx","For every y term.","Implicit differentiation lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+const CV = {};
+// tangent labs (one shared builder)
+const TL = {};
+function tanLab(p, key, x, opt={}){ const st={L:key,i:0,x,showD:!!opt.showD,trace:!!opt.trace}; TL[p]=st;
+  const range = () => { const F=DL[key][st.i], s=$(p+"X"); s.min=F.xa; s.max=F.xb; st.x=Math.min(F.xb,Math.max(F.xa,st.x)); s.value=st.x; };
+  const upd = () => { const F=DL[key][st.i], m=F.d(st.x), y=F.f(st.x), c=y-m*st.x; $(p+"Xo").textContent=dn(st.x);
+    setReadout($(p+"Out"),[["f(x)",F.t],["f′(x)",F.ds],["How",F.how],[`At x = ${dn(st.x)}`,`f = ${dn(y,3)}, slope = ${dn(m,3)}`],["Tangent",`y = ${dn(m,3)}x ${c<0?"−":"+"} ${dn(Math.abs(c),3)}`],["Here f is",Math.abs(m)<0.02?"flat (turning point?)":m>0?"increasing":"decreasing"]]); if(CV[p]) CV[p].redraw(); };
+  btnPick(p+"Pick", DL[key].map(F=>F.t), st, "i", ()=>{ range(); upd(); });
+  slide([[p+"X","x"]], st, upd);
+  $(p+"D").addEventListener("click",()=>{ st.showD=!st.showD; $(p+"D").setAttribute("aria-pressed",st.showD); upd(); });
+  range(); return upd; }
+const TUPD = [tanLab("ic","ic",1.5,{trace:true}), tanLab("pr","pr",1), tanLab("ch","ch",1), tanLab("pq","pq",1), tanLab("tr","tr",1,{showD:true}), tanLab("it","it",0.5), tanLab("ex","ex",1,{showD:true})];
+// limits
+const lm = {i:0,h:0};
+btnPick("lmPick", LMF.map(F=>F.t), lm, "i", ()=>lmUpd());
+function lmUpd(){ const F=LMF[lm.i], hh=LMH[lm.h], a=F.a; $("lmHo").textContent=hh;
+  setReadout($("lmOut"),[["f(x)",F.t],[`f(${a} − ${hh})`,dn(F.f(a-hh),5)],[`f(${a} + ${hh})`,dn(F.f(a+hh),5)],["Limit",F.L==null?"does not exist":String(F.L)],["Why",F.alg],["Continuous at "+a+"?",F.kind==="cont"?"yes":F.kind==="hole"?"no: f("+a+") isn't defined":"no: there's a jump"]]); if(CV.lm) CV.lm.redraw(); }
+slide([["lmH","h"]], lm, lmUpd);
+// first principles
+const fp = {i:0,x:1,h:0};
+btnPick("fpPick", FPF.map(F=>F.t), fp, "i", ()=>fpUpd());
+function fpUpd(){ const F=FPF[fp.i], hh=FPH[fp.h], x=fp.x; $("fpXo").textContent=dn(x); $("fpHo").textContent=hh;
+  setReadout($("fpOut"),[["f(x)",F.t],["Chord slope",`[f(${dn(x)} + ${hh}) − f(${dn(x)})] / ${hh}`],["Simplifies to",F.q(x,hh)],["As h → 0",`${F.lim} = ${dn(F.d(x),4)}`],["So f′(x)",F.lim]]); if(CV.fp) CV.fp.redraw(); }
+slide([["fpX","x"],["fpH","h"]], fp, fpUpd);
+// implicit
+const im = {i:0,t:50};
+btnPick("imPick", IMF.map(F=>F.t), im, "i", ()=>imUpd());
+function imUpd(){ const F=IMF[im.i], [x,y]=F.P(im.t), vert=Math.abs(y)<1e-9; $("imTo").textContent=im.t;
+  setReadout($("imOut"),[["Curve",F.t],["Differentiate",F.diff],["Solve",F.ds],["Point",`(${dn(x,3)}, ${dn(y,3)})`],["Slope",vert?"vertical tangent (y = 0)":dn(F.m(x,y),3)]]); if(CV.im) CV.im.redraw(); }
+slide([["imT","t"]], im, imUpd);
+
+/* ================= CREATE CANVASES ================= */
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const x=reduce?1.2:2.1*Math.sin(heroT*0.6); drawTG(s.ctx,s.w,s.h,{L:"ic",i:0,x,trace:false,compact:true}); }, 440);
+["ic","pr","ch","pq","tr","it","ex"].forEach(p=>{ CV[p] = makeCanvas($(p+"C"), 0.58, 260, s => drawTG(s.ctx,s.w,s.h,TL[p]), 460); });
+CV.lm = makeCanvas($("lmC"), 0.58, 260, s => drawLM(s.ctx,s.w,s.h,lm), 460);
+CV.fp = makeCanvas($("fpC"), 0.58, 260, s => drawFP(s.ctx,s.w,s.h,fp), 460);
+CV.im = makeCanvas($("imC"), 0.58, 260, s => drawIM(s.ctx,s.w,s.h,im), 460);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  tg:(s,o)=>drawTG(s.ctx,s.w,s.h,{...o,compact:true}), lm:(s,o)=>drawLM(s.ctx,s.w,s.h,{...o,compact:true}),
+  fp:(s,o)=>drawFP(s.ctx,s.w,s.h,{...o,compact:true}), im:(s,o)=>drawIM(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["fp",{i:0,x:1,h:1}], n2:["tg",{L:"tr",i:0,x:1,showD:true}], n3:["im",{i:0,t:50}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+TUPD.forEach(u=>u()); lmUpd(); fpUpd(); imUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

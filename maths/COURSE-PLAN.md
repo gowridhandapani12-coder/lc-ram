@@ -16,7 +16,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 7 | Indices and Logarithms (6) | `ch7-indices-and-logarithms.html` | Done (2026-12-06) |
 | 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Done (2026-12-06) |
 | 9 | Arithmetic (4) | `ch9-arithmetic.html` | Done (2026-12-06) |
-| 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Not started |
+| 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Done (2026-12-06) |
 | 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Not started |
 | 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Not started |
 | 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Not started |
@@ -87,6 +87,10 @@ Labs: growing patterns with difference tables, arithmetic sequence steps on a li
 
 Labs: tolerance band and percentage error on a number line, job costing bars (materials, wastage, labour, markup), income tax waterfall (cut-off point, two rates, credits, net income), VAT add/remove with the wrong-method marker. Tax figures are labelled as examples. Trainer: % error, tolerance, costing, income tax, VAT.
 
+## Chapter 10 contents
+
+Labs: present value bars (P growing to F), compound vs simple interest with equivalent monthly rate and doubling time, reducing-balance depreciation bars, savings plan (each payment's growth) and loan repayments (balance and interest/capital split). Trainer: present value, compound, equivalent rate (AER), depreciation, savings plan, loan repayment.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -100,3 +104,4 @@ Labs: tolerance band and percentage error on a number line, job costing bars (ma
 | 2026-12-06 | Chapter 7 Indices and Logarithms | (same session) |
 | 2026-12-06 | Chapter 8 Number Patterns, Sequences and Series | (same session) |
 | 2026-12-06 | Chapter 9 Arithmetic | (same session) |
+| 2026-12-06 | Chapter 10 Financial Mathematics | (same session) |

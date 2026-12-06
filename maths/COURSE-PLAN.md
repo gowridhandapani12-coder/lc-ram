@@ -8,7 +8,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | Ch | Title | File | Status |
 |----|-------|------|--------|
 | 1 | Algebra I (6 sections) | `ch1-algebra-i.html` | Done (2026-12-06) |
-| 2 | Algebra II (9) | `ch2-algebra-ii.html` | Not started |
+| 2 | Algebra II (9) | `ch2-algebra-ii.html` | Done (2026-12-06) |
 | 3 | Algebra III (6) | `ch3-algebra-iii.html` | Not started |
 | 4 | Length, Area and Volume (4) | `ch4-length-area-and-volume.html` | Not started |
 | 5 | Real Numbers (6) | `ch5-real-numbers.html` | Not started |
@@ -32,8 +32,20 @@ cancel) · Pascal's triangle (general term of (a + bx)ⁿ) · Divide and check (
 graph). 6 goals, 25 flashcards, 17 quiz questions, 38 glossary terms, 6 trainer types (each sampled 1500×, 0 wrong),
 true/false drill, 3 long questions. Exam prep: Paper 1 / Paper 2, 300 marks each.
 
+## Chapter 2 contents
+
+Sections: linear equations · simultaneous (two unknowns) · simultaneous (three unknowns) · quadratic equations ·
+one linear and one non-linear · factor theorem · manipulating formulae · unknown coefficients · problem solving.
+Labs: Balance (ax + b = cx + d, slide x until level) · Two lines meet (elimination, parallel/same-line cases) ·
+Eliminate, eliminate, substitute (random 3×3 system stepped row by row) · Solve a quadratic (discriminant, factors,
+roots on the graph) · Line meets curve (circle, parabola, xy = c; tangent detection) · Root hunter (mystery cubic, test
+divisors) · Change the subject (6 formulas stepped, numeric check) · Match the coefficients (completed square overlaid,
+turning point) · From words to x (rectangle from perimeter and area). 9 goals, 27 flashcards, 18 quiz questions,
+36 glossary terms, 6 trainer types (each sampled 1500×, 0 wrong), true/false drill, 3 long questions.
+
 ## Run log
 
 | Date | Built | Usage |
 |------|-------|-------|
 | 2026-12-06 | Subject set up (15-chapter hub); Chapter 1 Algebra I | weekly 27% → 29%; 5-hour window 44% → 59% |
+| 2026-12-06 | Chapter 2 Algebra II | (same session as Chapter 1) |

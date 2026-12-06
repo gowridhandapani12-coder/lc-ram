@@ -1,0 +1,623 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:3@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 3</span>
+          <h1 style="margin-top:12px">Algebra III.<br>Not just one answer:<br><em>a whole range.</em></h1>
+          <p class="lede">Equations with square roots, where squaring can sneak in false answers. Inequalities, whose answers are whole intervals: linear, quadratic and rational. The modulus, which measures distance. Proving that one expression is always at least another. And the discriminant, which tells you about the roots before you find them.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated parabola with the x values where it lies below the axis highlighted"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/6</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Six sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 3 (Algebra III) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 2 Algebra II. Next: Chapter 4 Length, Area and Volume.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the numbers and watch the answer move.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="surd">
+        <div class="labhead"><span class="pill t">Real or fake root?</span><p class="goal">To solve √(ax + b) = x + c, square both sides and solve the quadratic. But squaring also solves −√(ax + b) = x + c (the dashed curve), so one root may be fake. A root is real only if x + c ≥ 0. Green points are real, red ones are rejected.</p></div>
+        <div class="panel sim">
+          <canvas id="sdC" aria-label="The square-root curve, its mirror image dashed, and the line, with the meeting points marked"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="sdA">a <output id="sdAo">2</output></label><input type="range" id="sdA" min="1" max="6" step="1" value="2"></div>
+            <div class="ctl"><label for="sdB">b <output id="sdBo">3</output></label><input type="range" id="sdB" min="-10" max="20" step="1" value="3"></div>
+            <div class="ctl"><label for="sdCc">c <output id="sdCo">0</output></label><input type="range" id="sdCc" min="-6" max="6" step="1" value="0"></div>
+          </div>
+          <div class="readout" id="sdOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Solve √(2x + 3) = x on paper. Which root is fake, and why?</div><div class="try"><b>2</b>Find a, b, c where both roots are real.</div><div class="try"><b>3</b>Find values where the line misses the curve completely.</div></div>
+      </div>
+
+      <div class="lab" data-lab="linineq" hidden>
+        <div class="labhead"><span class="pill t">Flip the sign</span><p class="goal">Solve a linear inequality just like an equation, with one extra rule: multiplying or dividing by a negative number flips the inequality sign. The answer is a ray on the number line. A filled dot means the end value is included, a hollow dot means it isn't.</p></div>
+        <div class="panel sim">
+          <canvas id="liC" aria-label="Number line with the solution shaded"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="liA">a <output id="liAo">−2</output></label><input type="range" id="liA" min="-6" max="6" step="1" value="-2"></div>
+            <div class="ctl"><label for="liB">b <output id="liBo">0</output></label><input type="range" id="liB" min="-15" max="15" step="1" value="0"></div>
+            <div class="ctl"><label for="liCc">c <output id="liCo">6</output></label><input type="range" id="liCc" min="-15" max="15" step="1" value="6"></div>
+            <div class="ctl"><span class="lbl">ax + b ? c</span><div class="btns" id="liOp"><button data-o="&lt;" aria-pressed="false">&lt;</button><button data-o="≤" aria-pressed="false">≤</button><button data-o="&gt;" aria-pressed="true">&gt;</button><button data-o="≥" aria-pressed="false">≥</button></div></div>
+          </div>
+          <div class="readout" id="liOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make a negative. Watch the sign flip when you divide.</div><div class="try"><b>2</b>Check one value inside the shaded part and one outside.</div><div class="try"><b>3</b>What happens when a = 0?</div></div>
+      </div>
+
+      <div class="lab" data-lab="quadineq" hidden>
+        <div class="labhead"><span class="pill t">Above or below the axis</span><p class="goal">For a quadratic inequality, find the roots, sketch the graph, and read off where it is above (&gt; 0) or below (&lt; 0) the x-axis. For a rational one, multiply both sides by the square of the denominator (always positive, so the sign stays), then do the same. Green marks the solution.</p></div>
+        <div class="panel sim">
+          <canvas id="qiC" aria-label="Graph with the solution x values highlighted on the x-axis"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Type</span><div class="btns" id="qiMode"><button data-m="quad" aria-pressed="true">ax² + bx + c ? 0</button><button data-m="rat" aria-pressed="false">(x + p) ÷ (x + q) ? k</button></div></div>
+            <div class="ctl"><label for="qiS1"><span id="qiL1">a</span> <output id="qiS1o">1</output></label><input type="range" id="qiS1" min="-3" max="3" step="1" value="1"></div>
+            <div class="ctl"><label for="qiS2"><span id="qiL2">b</span> <output id="qiS2o">−1</output></label><input type="range" id="qiS2" min="-10" max="10" step="1" value="-1"></div>
+            <div class="ctl"><label for="qiS3"><span id="qiL3">c</span> <output id="qiS3o">−12</output></label><input type="range" id="qiS3" min="-15" max="15" step="1" value="-12"></div>
+            <div class="ctl"><span class="lbl">Sign</span><div class="btns" id="qiOp"><button data-o="&lt;" aria-pressed="false">&lt;</button><button data-o="≤" aria-pressed="false">≤</button><button data-o="&gt;" aria-pressed="true">&gt;</button><button data-o="≥" aria-pressed="false">≥</button></div></div>
+          </div>
+          <div class="readout" id="qiOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Solve x² − x − 12 &gt; 0 on paper, then check with the graph.</div><div class="try"><b>2</b>Make a negative. How does the answer change?</div><div class="try"><b>3</b>In the rational type, why is x = −q never part of the answer?</div></div>
+      </div>
+
+      <div class="lab" data-lab="modulus" hidden>
+        <div class="labhead"><span class="pill t">Distance from zero</span><p class="goal">|x| is the distance of x from 0, so it's never negative. The graph of y = |ax + b| is a V. Solving |ax + b| &lt; c means the V is below the line y = c: that's −c &lt; ax + b &lt; c. For &gt; c, the V is above the line: two separate rays.</p></div>
+        <div class="panel sim">
+          <canvas id="mdC" aria-label="V-shaped graph and a horizontal line, with the solution highlighted"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="mdA">a <output id="mdAo">2</output></label><input type="range" id="mdA" min="1" max="4" step="1" value="2"></div>
+            <div class="ctl"><label for="mdB">b <output id="mdBo">−3</output></label><input type="range" id="mdB" min="-8" max="8" step="1" value="-3"></div>
+            <div class="ctl"><label for="mdCc">c <output id="mdCo">5</output></label><input type="range" id="mdCc" min="-2" max="8" step="1" value="5"></div>
+            <div class="ctl"><span class="lbl">|ax + b| ? c</span><div class="btns" id="mdOp"><button data-o="&lt;" aria-pressed="true">&lt;</button><button data-o="≤" aria-pressed="false">≤</button><button data-o="&gt;" aria-pressed="false">&gt;</button><button data-o="≥" aria-pressed="false">≥</button></div></div>
+          </div>
+          <div class="readout" id="mdOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Solve |2x − 3| &lt; 5 on paper, then check.</div><div class="try"><b>2</b>Make c negative. Why does &lt; have no solution but &gt; has every x?</div><div class="try"><b>3</b>Solve it a second way: square both sides.</div></div>
+      </div>
+
+      <div class="lab" data-lab="proof" hidden>
+        <div class="labhead"><span class="pill t">AM ≥ GM, by picture</span><p class="goal">For positive a and b, (a + b) ÷ 2 ≥ √(ab). In a semicircle with diameter a + b, the radius is the average (a + b) ÷ 2, and the vertical line where a meets b has height √(ab). It can never be taller than the radius. The algebra: (√a − √b)² ≥ 0.</p></div>
+        <div class="panel sim">
+          <canvas id="pfC" aria-label="Semicircle with diameter a plus b, the radius and the vertical half-chord drawn"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="pfA">a <output id="pfAo">9</output></label><input type="range" id="pfA" min="0.5" max="12" step="0.5" value="9"></div>
+            <div class="ctl"><label for="pfB">b <output id="pfBo">4</output></label><input type="range" id="pfB" min="0.5" max="12" step="0.5" value="4"></div>
+          </div>
+          <div class="readout" id="pfOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>When are the two lengths equal?</div><div class="try"><b>2</b>Write the proof starting from (√a − √b)² ≥ 0.</div><div class="try"><b>3</b>Prove a² + b² ≥ 2ab the same way.</div></div>
+      </div>
+
+      <div class="lab" data-lab="disc" hidden>
+        <div class="labhead"><span class="pill t">Find k</span><p class="goal">The discriminant b² − 4ac decides the roots: &gt; 0 two real roots, = 0 equal roots, &lt; 0 no real roots. When a coefficient contains k, the discriminant is an expression in k. Left: the quadratic for your k. Right: the discriminant as k changes; green shows the k values that give real roots.</p></div>
+        <div class="panel sim">
+          <canvas id="dcC" aria-label="Left, the parabola for the chosen k; right, the discriminant plotted against k"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Equation</span><div class="btns" id="dcFam"></div></div>
+            <div class="ctl"><label for="dcK">k <output id="dcKo">6</output></label><input type="range" id="dcK" min="-10" max="10" step="0.5" value="6"></div>
+          </div>
+          <div class="readout" id="dcOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>For each equation, find the k values that give equal roots.</div><div class="try"><b>2</b>Watch the parabola as the right-hand dot crosses zero.</div><div class="try"><b>3</b>In kx² + 4x + 1, why is k = 0 special?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Algebra III"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Which method?</h2></div><p>Match the question to the method.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Read the graph</p><h2>Three inequalities, three pictures</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>x² − 4 &lt; 0</h3><p>Below the axis: between the roots, −2 &lt; x &lt; 2.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>x² − 4 &gt; 0</h3><p>Above the axis: outside the roots, x &lt; −2 or x &gt; 2.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>|x − 1| &lt; 2</h3><p>The V is under the line: −1 &lt; x &lt; 3.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">x² + kx + 9 = 0</p><h2>The discriminant as k grows</h2></div><p>b² − 4ac = k² − 36.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Inequalities around you</p><h2>Where you'll use them</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Algebra III</h3>
+          <ol class="tips">
+            <li>Surd equations: get the root on its own, square, solve, then <b>check every answer</b> in the original.</li>
+            <li>Inequalities: dividing or multiplying by a negative <b>flips the sign</b>.</li>
+            <li>Quadratic inequalities: find the roots, sketch the graph, read the answer off it.</li>
+            <li>Rational inequalities: multiply by the denominator <b>squared</b>, never just the denominator.</li>
+            <li>|ax + b| &lt; c → −c &lt; ax + b &lt; c. Or square both sides when both are modulus.</li>
+            <li>Proofs: work from something true, such as (a − b)² ≥ 0, to what you need. Say why each step keeps the sign.</li>
+            <li>Discriminant questions: write b² − 4ac in terms of k, then set = 0, ≥ 0 or &lt; 0 as asked.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in inequality questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Solve it</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Algebra III on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Surd equations</span><span class="big">isolate √, square, solve, check</span><dl><dt>Fake roots</dt><dd>come from squaring</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Linear inequality</span><span class="big">× or ÷ by a negative: flip the sign</span><dl><dt>● / ○</dt><dd>included / not included</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Quadratic inequality</span><span class="big">roots, sketch, read off</span><dl><dt>a &gt; 0, &lt; 0</dt><dd>between the roots</dd><dt>a &gt; 0, &gt; 0</dt><dd>outside the roots</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Rational inequality</span><span class="big">multiply by (denominator)²</span><dl><dt>Excluded</dt><dd>where the denominator is 0</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Modulus</span><span class="big">|x| &lt; c ⇔ −c &lt; x &lt; c</span><dl><dt>|x| &gt; c</dt><dd>x &lt; −c or x &gt; c</dd><dt>|A| ≤ |B|</dt><dd>A² ≤ B²</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Key facts for proofs</span><span class="big">(anything)² ≥ 0</span><dl><dt>a² + b²</dt><dd>≥ 2ab</dd><dt>a, b &gt; 0</dt><dd>(a + b) ÷ 2 ≥ √(ab)</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Discriminant</span><span class="big">Δ = b² − 4ac</span><dl><dt>Δ &gt; 0</dt><dd>two real roots</dd><dt>Δ = 0</dt><dd>equal roots</dd><dt>Δ &lt; 0</dt><dd>no real roots</dd><dt>Δ ≥ 0</dt><dd>real roots</dd></dl></div>
+        <div class="panel fcell"><span class="pill a">Always positive</span><span class="big">Δ &lt; 0 and a &gt; 0 ⇒ ax² + bx + c &gt; 0 for all x</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 3 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  surd:'<path d="M3 13l3-2 4 9 5-16h6"/>',
+  linineq:'<path d="M2 16h20"/><circle cx="9" cy="16" r="2.5"/><path d="M9 11h12M18 8l3 3-3 3"/>',
+  quadineq:'<path d="M3 4q9 26 18 0"/><path d="M2 15h20"/><path d="M7 15h10" stroke-width="3.5"/>',
+  modulus:'<path d="M4 4l8 14 8-14"/><path d="M2 10h20"/>',
+  proof:'<path d="M3 18a9 9 0 0118 0z"/><path d="M12 18V9M9 18v-7"/>',
+  disc:'<path d="M3 20q4-24 9-8t9-8"/><path d="M2 14h20"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"surd", name:"Surd equations", short:"Isolate the root, square, solve, and check for fake roots.", tint:"var(--blush)"},
+  {id:"linineq", name:"Linear inequalities", short:"Like equations, but flip the sign when you × or ÷ by a negative.", tint:"var(--apricot)"},
+  {id:"quadineq", name:"Quadratic and rational inequalities", short:"Roots, sketch, read off. Rational: × by the denominator squared.", tint:"var(--sage)"},
+  {id:"modulus", name:"Absolute value (modulus)", short:"|x| is distance from 0: |x| < c means −c < x < c.", tint:"var(--cream)"},
+  {id:"proof", name:"Inequalities: proofs", short:"Start from a square ≥ 0 and work to the result.", tint:"var(--blush)"},
+  {id:"disc", name:"Discriminants", short:"b² − 4ac decides real, equal or no roots. Find k.", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["surd","solve equations involving surds and reject fake roots"],
+  ["linineq","solve linear inequalities and show the answer on a number line"],
+  ["quadineq","solve quadratic and rational inequalities"],
+  ["modulus","solve equations and inequalities with the modulus"],
+  ["proof","prove inequalities such as a² + b² ≥ 2ab"],
+  ["disc","use the discriminant to find conditions on the roots"],
+];
+const LO_HEAD = {surd:"3.1",linineq:"3.2",quadineq:"3.3",modulus:"3.4",proof:"3.5",disc:"3.6"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Surd","","A root that can't be simplified to a whole number, such as √2.","surd"],
+  ["Surd equation","","An equation with the unknown under a square root, such as √(x + 5) = x − 1.","surd"],
+  ["Isolate","","Get one term on its own on one side before you square.","surd"],
+  ["Extraneous root","fake root","A value produced by squaring that doesn't satisfy the original equation.","surd"],
+  ["Verify","check","Substitute an answer into the original equation to confirm it works.","surd"],
+  ["Inequality","","A statement using <, ≤, > or ≥ instead of =.","linineq"],
+  ["Strict inequality","","< or >: the end value is not included (hollow dot).","linineq"],
+  ["Number line","","A line showing the real numbers, used to picture the solution set.","linineq"],
+  ["Solution set","","All the values that satisfy an inequality.","linineq"],
+  ["Flip the sign","reverse","Multiplying or dividing by a negative number reverses the inequality.","linineq"],
+  ["Interval","","A continuous range of real numbers, such as −2 < x < 3.","linineq"],
+  ["Quadratic inequality","","An inequality like ax² + bx + c > 0.","quadineq"],
+  ["Critical values","","The values where the expression is zero or undefined; they split the number line.","quadineq"],
+  ["Rational inequality","","An inequality with x in a denominator, such as (2x − 1) ÷ (x + 2) < 1.","quadineq"],
+  ["Denominator squared","","Multiplying by (x + q)², which is never negative, keeps the inequality sign.","quadineq"],
+  ["Modulus","absolute value","|x|: the distance of x from 0, always ≥ 0.","modulus"],
+  ["V-graph","","The graph of y = |ax + b|, with its corner on the x-axis.","modulus"],
+  ["Distance between","","|x − p| is the distance between x and p on the number line.","modulus"],
+  ["Proof","","A chain of true statements leading to the result.","proof"],
+  ["AM–GM inequality","","For a, b > 0: (a + b) ÷ 2 ≥ √(ab), equal only when a = b.","proof"],
+  ["Arithmetic mean","AM","(a + b) ÷ 2.","proof"],
+  ["Geometric mean","GM","√(ab).","proof"],
+  ["Perfect square","","An expression like (a − b)², which can never be negative.","proof"],
+  ["Discriminant","b² − 4ac","Tells you the nature of the roots of ax² + bx + c = 0.","disc"],
+  ["Equal roots","","Both roots the same: b² − 4ac = 0; the graph touches the x-axis.","disc"],
+  ["Real roots","","b² − 4ac ≥ 0; the graph meets the x-axis.","disc"],
+  ["Distinct roots","","Two different real roots: b² − 4ac > 0.","disc"],
+  ["Imaginary roots","no real roots","b² − 4ac < 0; the graph misses the x-axis.","disc"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["discriminant","Discriminant"],["modulus","Modulus"],["critical values","Critical values"],["extraneous","Extraneous root"],["AM–GM","AM–GM inequality"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+// Algebra formatting
+const SUP = {2:"²",3:"³",4:"⁴"};
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+function poly(cs, v="x"){ const n=cs.length-1; let s=""; cs.forEach((c,i)=>{ const p=n-i; if(!c) return; const ac=Math.abs(c), body=(ac===1&&p>0?"":ac)+(p>0? v+(p>1?SUP[p]:"") : ""); s += s? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; }
+const br = k => k===0? "x" : `(x ${k<0?"−":"+"} ${Math.abs(k)})`;
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const frac = (n,d) => { if(d<0){ n=-n; d=-d; } const g=gcd(n,d)||1; n/=g; d/=g; return d===1? mn(n) : `${mn(n)}/${d}`; };
+// Inequalities: solution sets
+const OPS = {"<":v=>v<-1e-7, "≤":v=>v<=1e-7, ">":v=>v>1e-7, "≥":v=>v>=-1e-7};
+const FLIP = {"<":">","≤":"≥",">":"<","≥":"≤"};
+function solveSet(f, crit, op, excl=[]){ const cs=[...new Set(crit.filter(isFinite).map(v=>Math.round(v*1e9)/1e9))].sort((a,b)=>a-b), n=cs.length, items=[];
+  const mid=k=> n===0? 0 : k===0? cs[0]-1 : k===n? cs[n-1]+1 : (cs[k-1]+cs[k])/2;
+  for(let k=0;k<=n;k++){ items.push({I:true,k,in:OPS[op](f(mid(k)))}); if(k<n){ const v=cs[k], ex=excl.some(e=>Math.abs(e-v)<1e-9), fv=ex?NaN:f(v); items.push({I:false,v,in:!ex&&isFinite(fv)&&OPS[op](fv)}); } }
+  const segs=[]; let i=0; while(i<items.length){ if(!items[i].in){ i++; continue; } let j=i; while(j+1<items.length&&items[j+1].in) j++;
+    const L=items[i], R=items[j]; segs.push({a:L.I?(L.k===0?-Infinity:cs[L.k-1]):L.v, ia:!L.I, b:R.I?(R.k===n?Infinity:cs[R.k]):R.v, ib:!R.I}); i=j+1; }
+  return segs; }
+function segText(segs){ if(!segs.length) return "no real x"; return segs.map(s=>{ if(s.a===-Infinity&&s.b===Infinity) return "all real x"; if(s.a===s.b) return `x = ${dn(s.a)}`;
+  if(s.a===-Infinity) return `x ${s.ib?"≤":"<"} ${dn(s.b)}`; if(s.b===Infinity) return `x ${s.ia?"≥":">"} ${dn(s.a)}`; return `${dn(s.a)} ${s.ia?"≤":"<"} x ${s.ib?"≤":"<"} ${dn(s.b)}`; }).join(" or "); }
+function shadeX(ctx,fr,segs,x0,x1,cp,yv=0){ const y=fr.Y(yv); segs.forEach(s=>{ const a=Math.max(s.a,x0), b=Math.min(s.b,x1); if(a>b) return;
+    ctx.save(); ctx.strokeStyle=C.good; ctx.lineWidth=cp?4:7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(fr.X(a),y); ctx.lineTo(fr.X(b),y); ctx.stroke(); ctx.restore();
+    [[s.a,s.ia],[s.b,s.ib]].forEach(([v,inc])=>{ if(isFinite(v)&&v>=x0&&v<=x1) circle(ctx,fr.X(v),y,cp?3:6,inc?C.good:C.surface,C.good,2); }); }); }
+function plot(ctx,fr,f,x0,x1,col,lw,dash,clip,brk=[]){ const pts=[x0,...brk.filter(b=>b>x0&&b<x1).sort((a,b)=>a-b),x1];
+  for(let i=0;i<pts.length-1;i++){ const a=i?pts[i]+0.02:pts[i], b=i<pts.length-2?pts[i+1]-0.02:pts[i+1]; if(b>a) curve(ctx,f,a,b,fr.X,fr.Y,col,lw,dash,clip); } }
+function overlay(ctx,fr,f,segs,x0,x1,cp,clip,brk=[]){ segs.forEach(s=>{ const a=Math.max(s.a,x0), b=Math.min(s.b,x1); if(b>a) plot(ctx,fr,f,a,b,C.good,cp?5:9,null,clip,brk); }); }
+function yRange(f,x0,x1,lim=30){ let lo=Infinity, hi=-Infinity; for(let i=0;i<=200;i++){ const y=f(x0+(x1-x0)*i/200); if(isFinite(y)){ lo=Math.min(lo,y); hi=Math.max(hi,y); } }
+  lo=Math.max(Math.min(lo,0),-lim); hi=Math.min(Math.max(hi,0),lim); const pad=Math.max(1,(hi-lo)*0.1); return [lo-pad,hi+pad]; }
+// Surd equation
+function sdSolve(o){ const B=2*o.c-o.a, Cc=o.c*o.c-o.b, D=B*B-4*Cc, xs=D<-1e-9?[]:D<1e-9?[-B/2]:[(-B-Math.sqrt(D))/2,(-B+Math.sqrt(D))/2];
+  return {B,C:Cc,D,roots:xs.map(x=>({x,ok:x+o.c>=-1e-9}))}; }
+function drawSurd(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, x0=-8, x1=12, fr=frame(ctx,w,h,{x0,x1,y0:-8,y1:10,xl:"x",yl:"y",compact:cp,xt:2,yt:2}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B], xs=Math.max(x0,-o.b/o.a);
+  if(xs<x1){ curve(ctx,x=>-Math.sqrt(Math.max(0,o.a*x+o.b)),xs,x1,fr.X,fr.Y,C.muted,cp?1.5:2,[6,5],clip); curve(ctx,x=>Math.sqrt(Math.max(0,o.a*x+o.b)),xs,x1,fr.X,fr.Y,C.terra,cp?2:3,null,clip); }
+  curve(ctx,x=>x+o.c,x0,x1,fr.X,fr.Y,C.olive,cp?2:3,null,clip);
+  sdSolve(o).roots.forEach(r=>{ const y=r.x+o.c; if(r.x<x0||r.x>x1||y<-8||y>10) return; circle(ctx,fr.X(r.x),fr.Y(y),cp?4:7,r.ok?C.good:C.bad,C.ink,1.5); if(!cp) text(ctx,`x = ${dn(r.x)} ${r.ok?"✓":"✗"}`,fr.X(r.x)+10,fr.Y(y)-10,C.ink,F(12,800),"left"); }); }
+// Number line
+function liSegs(o){ const k=o.a, r=o.c-o.b; if(k===0) return OPS[o.op](-r)? [{a:-Infinity,b:Infinity}] : []; const t=r/k, op=k<0?FLIP[o.op]:o.op;
+  return op==="<"||op==="≤"? [{a:-Infinity,b:t,ib:op==="≤"}] : [{a:t,ia:op==="≥",b:Infinity}]; }
+function drawNL(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, segs=liSegs(o), t=o.a? (o.c-o.b)/o.a : 0, lo=Math.floor(t)-(cp?5:8), hi=lo+(cp?10:16), L=cp?14:30, X=v=>L+(v-lo)/(hi-lo)*(w-2*L), y=h*0.62;
+  line(ctx,L-6,y,w-L+6,y,C.ink,2); arrowHead(ctx,w-L+8,y,1,0,C.ink,cp?6:9); arrowHead(ctx,L-8,y,-1,0,C.ink,cp?6:9);
+  for(let v=lo;v<=hi;v++){ line(ctx,X(v),y-(cp?4:6),X(v),y+(cp?4:6),C.ink,1.2); if(!cp||v%2===0) text(ctx,mn(v),X(v),y+(cp?16:26),C.muted,M(cp?9:12),"center"); }
+  const yy=y-(cp?12:20); segs.forEach(s=>{ const a=Math.max(s.a,lo-0.5), b=Math.min(s.b,hi+0.5); ctx.save(); ctx.strokeStyle=C.terra; ctx.lineWidth=cp?4:7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(X(a),yy); ctx.lineTo(X(b),yy); ctx.stroke(); ctx.restore();
+    if(s.a===-Infinity) arrowHead(ctx,X(a)-4,yy,-1,0,C.terra,cp?8:12); if(s.b===Infinity) arrowHead(ctx,X(b)+4,yy,1,0,C.terra,cp?8:12);
+    [[s.a,s.ia],[s.b,s.ib]].forEach(([v,inc])=>{ if(isFinite(v)) circle(ctx,X(v),yy,cp?4:8,inc?C.terra:C.surface,C.terra,2.5); }); });
+  text(ctx,segText(segs),w/2,cp?18:34,C.ink,F(cp?13:22,800),"center");
+  if(o.a<0&&!cp) text(ctx,"divided by a negative: sign flipped",w/2,58,C.bad,F(13,800),"center"); }
+// Quadratic / rational inequality
+function qiSolve(o){ if(o.mode==="quad"){ const {s1:a,s2:b,s3:c}=o, f=x=>a*x*x+b*x+c, D=b*b-4*a*c, crit=D<0?[]:[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)]; return {f,crit,excl:[],segs:solveSet(f,crit,o.op),D}; }
+  const {s1:p,s2:q,s3:k}=o, f=x=>(x+p)/(x+q)-k, crit=[-q]; if(k!==1) crit.push((k*q-p)/(1-k)); return {f,crit,excl:[-q],segs:solveSet(f,crit,o.op,[-q])}; }
+function drawQI(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, S=qiSolve(o), x0=-8, x1=8;
+  if(o.mode==="quad"){ const f=S.f, [y0,y1]=yRange(f,x0,x1), fr=frame(ctx,w,h,{x0,x1,y0,y1,xl:"x",yl:"y",compact:cp,xt:2}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B];
+    overlay(ctx,fr,f,S.segs,x0,x1,cp,clip); curve(ctx,f,x0,x1,fr.X,fr.Y,C.terra,cp?2:3,null,clip); shadeX(ctx,fr,S.segs,x0,x1,cp); return; }
+  const g=x=>(x+o.s1)/(x+o.s2), fr=frame(ctx,w,h,{x0,x1,y0:-8,y1:8,xl:"x",yl:"y",compact:cp,xt:2,yt:2}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B], brk=[-o.s2];
+  line(ctx,fr.X(-o.s2),fr.T,fr.X(-o.s2),h-fr.B,C.muted,1.2,[5,5]); curve(ctx,()=>o.s3,x0,x1,fr.X,fr.Y,C.olive,cp?2:3,null,clip);
+  overlay(ctx,fr,g,S.segs,x0,x1,cp,clip,brk); plot(ctx,fr,g,x0,x1,C.terra,cp?2:3,null,clip,brk); shadeX(ctx,fr,S.segs,x0,x1,cp); }
+// Modulus
+function mdSegs(o){ const f=x=>Math.abs(o.a*x+o.b)-o.c, crit=o.c>0?[(-o.c-o.b)/o.a,(o.c-o.b)/o.a]:o.c===0?[-o.b/o.a]:[]; return solveSet(f,crit,o.op); }
+function drawMod(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, xc=Math.round(-o.b/o.a), x0=xc-8, x1=xc+8, f=x=>Math.abs(o.a*x+o.b), fr=frame(ctx,w,h,{x0,x1,y0:-3,y1:12,xl:"x",yl:"y",compact:cp,xt:2,yt:2}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B], segs=mdSegs(o);
+  curve(ctx,()=>o.c,x0,x1,fr.X,fr.Y,C.olive,cp?2:3,null,clip); overlay(ctx,fr,f,segs,x0,x1,cp,clip,[-o.b/o.a]); plot(ctx,fr,f,x0,x1,C.terra,cp?2:3,null,clip,[-o.b/o.a]);
+  line(ctx,fr.X(-o.b/o.a)-0.01,fr.Y(0),fr.X(-o.b/o.a),fr.Y(0),C.terra,1); shadeX(ctx,fr,segs,x0,x1,cp);
+  if(!cp) text(ctx,`y = ${mn(o.c)}`,w-fr.R-6,fr.Y(o.c)-8,C.olive,F(12,800),"right"); }
+// AM-GM semicircle
+function drawAM(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, a=o.a, b=o.b, s=Math.min((w-(cp?30:80))/(a+b),(h-(cp?34:70))/((a+b)/2)), R=(a+b)/2*s, cx=w/2, by=h-(cp?18:34), xs=cx-R, px=xs+a*s, gm=Math.sqrt(a*b)*s;
+  ctx.save(); ctx.globalAlpha=0.18; ctx.fillStyle=C.sage; ctx.beginPath(); ctx.arc(cx,by,R,Math.PI,0); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.strokeStyle=C.ink; ctx.lineWidth=cp?1.5:2; ctx.beginPath(); ctx.arc(cx,by,R,Math.PI,0); ctx.stroke(); line(ctx,xs,by,xs+2*R,by,C.ink,cp?1.5:2);
+  line(ctx,cx,by,cx,by-R,C.terra,cp?2.5:4); line(ctx,px,by,px,by-gm,C.olive,cp?2.5:4); circle(ctx,px,by-gm,cp?3:5,C.olive,C.ink,1); circle(ctx,cx,by,cp?2:4,C.ink);
+  text(ctx,"a = "+dn(a),xs+a*s/2,by+(cp?13:22),C.muted,F(cp?10:13,800),"center"); text(ctx,"b = "+dn(b),px+b*s/2,by+(cp?13:22),C.muted,F(cp?10:13,800),"center");
+  if(!cp){ text(ctx,`AM = ${dn((a+b)/2)}`,cx+(px>cx?-8:8),by-R+18,C.terra,F(14,800),px>cx?"right":"left"); text(ctx,`GM = ${dn(Math.sqrt(a*b))}`,px+(px>cx?8:-8),by-gm/2,C.olive,F(14,800),px>cx?"left":"right"); } }
+// Discriminant with k
+const FAMS = [
+  {name:"x² + kx + 9", A:k=>1, B:k=>k, C:k=>9, Dt:"k² − 36", crit:[-6,6], real:"k ≤ −6 or k ≥ 6", equal:"k = −6 or k = 6"},
+  {name:"kx² + 4x + 1", A:k=>k, B:k=>4, C:k=>1, Dt:"16 − 4k", crit:[4], real:"k ≤ 4 (and k ≠ 0 for a quadratic)", equal:"k = 4"},
+  {name:"x² + (k − 2)x + k + 1", A:k=>1, B:k=>k-2, C:k=>k+1, Dt:"(k − 2)² − 4(k + 1) = k² − 8k", crit:[0,8], real:"k ≤ 0 or k ≥ 8", equal:"k = 0 or k = 8"},
+];
+const famD = (F_,k) => F_.B(k)**2-4*F_.A(k)*F_.C(k);
+function drawDisc(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, F_=FAMS[o.fam], k=o.k, A=F_.A(k), B=F_.B(k), Cc=F_.C(k), f=x=>A*x*x+B*x+Cc, w1=Math.floor(w*0.5);
+  { const [y0,y1]=yRange(f,-8,8,25), fr=frame(ctx,w1,h,{x0:-8,x1:8,y0,y1,xl:"x",yl:"y",compact:true,xt:4}), clip=[fr.L,fr.T,w1-fr.L-fr.R,h-fr.T-fr.B]; curve(ctx,f,-8,8,fr.X,fr.Y,C.terra,cp?2:3,null,clip);
+    const D=B*B-4*A*Cc; if(A&&D>=-1e-9){ [(-B-Math.sqrt(Math.max(0,D)))/(2*A),(-B+Math.sqrt(Math.max(0,D)))/(2*A)].forEach(r=>{ if(r>=-8&&r<=8) circle(ctx,fr.X(r),fr.Y(0),cp?3:6,C.good,C.ink,1.2); }); } }
+  ctx.save(); ctx.translate(w1,0); const Df=kk=>famD(F_,kk), [y0,y1]=yRange(Df,-10,10,120), w2=w-w1, fr=frame(ctx,w2,h,{x0:-10,x1:10,y0,y1,xl:"k",yl:"Δ",compact:true,xt:5}), clip=[fr.L,fr.T,w2-fr.L-fr.R,h-fr.T-fr.B], segs=solveSet(Df,F_.crit,"≥");
+  overlay(ctx,fr,Df,segs,-10,10,true,clip); curve(ctx,Df,-10,10,fr.X,fr.Y,C.olive,cp?2:3,null,clip); shadeX(ctx,fr,segs,-10,10,true); const dk=Df(k); circle(ctx,fr.X(k),fr.Y(Math.max(y0,Math.min(y1,dk))),cp?4:7,C.apricot,C.ink,1.5); ctx.restore();
+  line(ctx,w1,8,w1,h-8,C.line,1); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  surd:{ vis:[["surd",{a:2,b:3,c:0}]], cap:"√(2x + 3) = x: squaring gives x = 3 or x = −1, but only x = 3 works.",
+    keys:[["√","Get the square root on its own on one side."],["²","Square both sides and solve the equation you get."],["✓","Check every answer in the original. Reject any that fail."]],
+    f:"isolate, square, solve, check", mistake:"Squaring term by term: (x + 1)² is x² + 2x + 1, not x² + 1." },
+  linineq:{ vis:[["numline",{a:-2,b:0,c:6,op:">"}]], cap:"−2x > 6: divide by −2 and flip the sign, so x < −3.",
+    keys:[["=","Add, subtract, multiply and divide as with equations."],["⇄","× or ÷ by a negative number: flip the inequality sign."],["●○","Filled dot for ≤ and ≥, hollow dot for < and >."]],
+    f:"÷ by a negative: < becomes >", mistake:"Forgetting to flip the sign when you divide by a negative number." },
+  quadineq:{ vis:[["qi",{mode:"quad",s1:1,s2:-1,s3:-12,op:">"}]], cap:"x² − x − 12 > 0: the graph is above the axis outside the roots, so x < −3 or x > 4.",
+    keys:[["0","Get everything on one side: expression ? 0."],["∪","Find the roots and sketch. Above the axis is > 0, below is < 0."],["(  )²","Rational: multiply both sides by the denominator squared, so the sign stays."]],
+    f:"roots → sketch → read off", mistake:"Multiplying by (x + 2) without knowing its sign. Use (x + 2)² instead." },
+  modulus:{ vis:[["mod",{a:2,b:-3,c:5,op:"<"}]], cap:"|2x − 3| < 5: the V is below the line y = 5 between x = −1 and x = 4.",
+    keys:[["|x|","Distance from 0: never negative."],["<","|A| < c ⇔ −c < A < c: one interval."],[">","|A| > c ⇔ A < −c or A > c: two rays."]],
+    f:"|A| < c ⇔ −c < A < c", mistake:"Writing |x − 2| < 3 as x − 2 < 3 only, and missing the other end." },
+  proof:{ vis:[["am",{a:9,b:4}]], cap:"a = 9, b = 4: AM = 6.5 ≥ GM = 6. The half-chord can't be taller than the radius.",
+    keys:[["²≥0","Any real number squared is ≥ 0: start there."],["⇒","Expand and rearrange, keeping track of the sign at each step."],["=","Say when equality holds (often a = b)."]],
+    f:"(a − b)² ≥ 0 ⇒ a² + b² ≥ 2ab", mistake:"Starting from the result and working to something true. That isn't a proof unless every step reverses." },
+  disc:{ vis:[["disc",{fam:0,k:6}]], cap:"x² + 6x + 9 = 0: Δ = 36 − 36 = 0, so the roots are equal (x = −3).",
+    keys:[["Δ","Δ = b² − 4ac. Write it in terms of k."],["=0","Equal roots: set Δ = 0 and solve for k."],["≥0","Real roots: Δ ≥ 0, a quadratic inequality in k."]],
+    f:"Δ > 0 two · Δ = 0 equal · Δ < 0 none", mistake:"Using the wrong b: in x² + (k − 2)x + k + 1, b is (k − 2), the whole bracket." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["quadineq","Solving inequalities","var(--sage)",["Linear: like an equation, flip on ÷ negative","Quadratic: roots, sketch, read off","Rational: × by the denominator squared","|A| < c: −c < A < c","|A| ≤ |B|: square both sides"]],
+  ["disc","Facts about roots","var(--apricot)",["Δ > 0: two distinct real roots","Δ = 0: equal roots, graph touches the axis","Δ < 0: no real roots","Δ ≥ 0: real roots","Surd equations: always check for fake roots"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [0,2,4,6,8,10].map(k=>{ const D=k*k-36; return `<div class="barrow"><span><b>k = ${k}</b></span><div class="track"><i style="width:${(Math.abs(D)/64*100).toFixed(1)}%;background:var(--${D>0?"sage":D===0?"apricot":"terra"})"></i></div><span class="v">${mn(D)}</span></div>`; }).join("") + `<p class="result">Negative: no real roots. Zero (k = 6): equal roots, x = −3. Positive: two real roots.</p>`;
+const AROUND = [
+  ["chart","Budgets and limits","Spending must stay at or below a budget: a linear inequality decides how many items you can buy.",[["Linear","neutral"]],"var(--blush)"],
+  ["pin","Tolerances","A part must be 50 mm give or take 0.2 mm: |x − 50| ≤ 0.2.",[["Modulus","real"]],"var(--apricot)"],
+  ["bridge","Safe ranges","A projectile clears a wall while its height, a quadratic, is above the wall: a quadratic inequality.",[["Quadratic","neutral"]],"var(--sage)"],
+  ["phone","Optimising","AM ≥ GM shows a square gives the largest area for a fixed perimeter.",[["Proof","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"surd",label:"Surd equations",col:"var(--blush)",leaves:[["Square","Both sides."],["Check","Reject fakes."]]},
+  {id:"linineq",label:"Linear",col:"var(--apricot)",leaves:[["Flip","÷ by a negative."],["Number line","● or ○."]]},
+  {id:"quadineq",label:"Quadratic & rational",col:"var(--sage)",leaves:[["Sketch","Above or below."],["(den)²","Keeps the sign."]]},
+  {id:"modulus",label:"Modulus",col:"var(--cream)",leaves:[["Distance","Never negative."],["−c < A < c","For |A| < c."]]},
+  {id:"proof",label:"Proofs",col:"var(--blush)",leaves:[["Square ≥ 0","Start here."],["AM ≥ GM","a, b > 0."]]},
+  {id:"disc",label:"Discriminant",col:"var(--apricot)",leaves:[["b² − 4ac","In terms of k."],["= 0","Equal roots."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["surd","First step for √(x + 7) − 1 = x?","Isolate the root: √(x + 7) = x + 1, then square."],
+  ["surd","Why must you check answers to surd equations?","Squaring can create fake (extraneous) roots."],
+  ["surd","Solve √(x + 5) = x − 1.","x + 5 = x² − 2x + 1 → x² − 3x − 4 = 0 → x = 4 or −1. Only x = 4 works."],
+  ["linineq","Solve −3x ≤ 12.","Divide by −3 and flip: x ≥ −4."],
+  ["linineq","What does a hollow dot on a number line mean?","The end value is not included (< or >)."],
+  ["linineq","Solve 2x + 5 > 11.","2x > 6, x > 3."],
+  ["quadineq","Solve x² − 9 < 0.","−3 < x < 3 (between the roots)."],
+  ["quadineq","Solve (x − 1)(x − 4) ≥ 0.","x ≤ 1 or x ≥ 4 (outside the roots)."],
+  ["quadineq","Why multiply a rational inequality by the denominator squared?","It is never negative, so the inequality sign stays the same."],
+  ["quadineq","Which x is never in the solution of (x + 1) ÷ (x − 2) > 0?","x = 2: the denominator would be zero."],
+  ["modulus","What is |−7|?","7: the distance from 0."],
+  ["modulus","Solve |x − 3| < 2.","−2 < x − 3 < 2, so 1 < x < 5."],
+  ["modulus","Solve |x| ≥ 4.","x ≤ −4 or x ≥ 4."],
+  ["modulus","How do you solve |x − 1| ≤ |x + 3|?","Square both sides: x² − 2x + 1 ≤ x² + 6x + 9 → x ≥ −1."],
+  ["proof","Prove a² + b² ≥ 2ab.","(a − b)² ≥ 0 → a² − 2ab + b² ≥ 0 → a² + b² ≥ 2ab."],
+  ["proof","State the AM–GM inequality.","For a, b > 0: (a + b) ÷ 2 ≥ √(ab), with equality when a = b."],
+  ["proof","Prove x + 1/x ≥ 2 for x > 0.","Multiply by x > 0: x² + 1 ≥ 2x ⇔ (x − 1)² ≥ 0, true."],
+  ["disc","Δ for ax² + bx + c?","b² − 4ac."],
+  ["disc","Condition for equal roots?","b² − 4ac = 0."],
+  ["disc","x² + kx + 16 = 0 has equal roots. Find k.","k² − 64 = 0, k = ±8."],
+  ["disc","How can you show a quadratic is always positive?","a > 0 and b² − 4ac < 0 (or complete the square)."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["surd","Solve √(x + 5) = x − 1.",["x = 4","x = −1","x = 4 or x = −1","no solution"],0,"x = −1 gives √4 = 2 but −1 − 1 = −2: reject."],
+  ["surd","Why can squaring both sides give wrong answers?",["it loses roots","it also solves −√(…) = …","it changes the domain","it never does"],1,"The squared equation has the roots of both versions."],
+  ["linineq","Solve −2x > 6.",["x > −3","x < −3","x > 3","x < 3"],1,"Divide by −2 and flip."],
+  ["linineq","Solve 2x + 1 ≤ 7.",["x ≤ 3","x ≥ 3","x < 3","x ≤ 4"],0,"2x ≤ 6."],
+  ["quadineq","Solve x² − 4 < 0.",["x < −2 or x > 2","−2 < x < 2","x < 2","x > −2"],1,"Below the axis: between the roots."],
+  ["quadineq","Solve (x − 1)(x − 5) ≥ 0.",["1 ≤ x ≤ 5","x ≤ 1 or x ≥ 5","x ≥ 5","1 < x < 5"],1,"Above the axis: outside the roots, ends included."],
+  ["modulus","Solve |x − 2| < 3.",["−1 < x < 5","x < 5","x < −1 or x > 5","1 < x < 5"],0,"−3 < x − 2 < 3."],
+  ["modulus","|x| = −4 has:",["x = 4","x = ±4","no solution","x = −4"],2,"A modulus is never negative."],
+  ["proof","Which true fact proves a² + b² ≥ 2ab?",["(a + b)² ≥ 0","(a − b)² ≥ 0","a + b ≥ 0","ab ≥ 0"],1,"Expand (a − b)²."],
+  ["proof","For positive a, b, (a + b) ÷ 2 compared with √(ab) is:",["always ≥","always ≤","always =","it depends"],0,"AM ≥ GM."],
+  ["disc","A quadratic has equal roots when:",["b² − 4ac > 0","b² − 4ac = 0","b² − 4ac < 0","c = 0"],1,"Δ = 0."],
+  ["disc","x² + kx + 16 = 0 has equal roots. Then k =",["±4","±8","16","±16"],1,"k² = 64."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Solve","Find every value (or range of values) that works.","Solve x² − 2x − 15 ≤ 0."],
+  ["Verify","Check by substituting into the original.","Verify your answers to √(x + 6) = x."],
+  ["Prove","Give a chain of true statements leading to the result.","Prove that a² + 9 ≥ 6a."],
+  ["Show that","Prove a given result step by step.","Show that the roots are real for all k."],
+  ["Find the range of values","Give an interval or intervals.","Find the range of k for which the roots are real."],
+  ["Illustrate","Show the solution on a number line.","Illustrate your answer on the number line."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const PTYPES = {
+  surd:{ name:"Surd equation", gen(){ let c,r,s,a,b; do{ c=rnd(-3,3); r=rnd(1,6)-c; s=-rnd(1,5)-c; a=2*c+r+s; b=c*c-r*s; }while(a<=0||r===s);
+      return { q:`Solve <b>√(${poly([a,b])}) = ${poly([1,c])}</b>. Give the root that works.`, ans:r, unit:"", steps:[`Square: ${poly([a,b])} = ${poly([1,2*c,c*c])}`,`${poly([1,2*c-a,c*c-b])} = 0 → ${br(-r)}${br(-s)} = 0 → x = ${mn(r)} or ${mn(s)}`,`Check: x = ${mn(s)} makes the right side ${mn(s+c)} < 0, reject. x = ${mn(r)}`] }; } },
+  linineq:{ name:"Linear inequality", gen(){ let a,cc; do{ a=rnd(-6,6); cc=rnd(-6,6); }while(a===cc); const b=rnd(-15,15), d=rnd(-15,15), op=pick(["<","≤",">","≥"]), k=a-cc, r=d-b, t=r/k, op2=k<0?FLIP[op]:op, low=op2==="<"||op2==="≤";
+      const ans = op2==="<"? Math.ceil(t-1e-9)-1 : op2==="≤"? Math.floor(t+1e-9) : op2===">"? Math.floor(t+1e-9)+1 : Math.ceil(t-1e-9);
+      return { q:`Solve <b>${poly([a,b])} ${op} ${poly([cc,d])}</b>. Give the <b>${low?"largest":"smallest"}</b> integer that satisfies it.`, ans, unit:"", steps:[`${poly([k,0])} ${op} ${mn(r)}`,`Divide by ${mn(k)}${k<0?" and flip the sign":""}: x ${op2} ${frac(r,k)}`,`${low?"Largest":"Smallest"} integer: ${mn(ans)}`] }; } },
+  quadineq:{ name:"Quadratic inequality", gen(){ let r1,r2; do{ r1=rnd(-6,5); r2=rnd(-5,7); }while(r2-r1<2); const a=pick([1,1,2,-1]), op=a>0?pick(["<","≤"]):pick([">","≥"]), strict=op==="<"||op===">", n=strict?r2-r1-1:r2-r1+1;
+      return { q:`How many integers satisfy <b>${poly([a,-a*(r1+r2),a*r1*r2])} ${op} 0</b>?`, ans:n, unit:"", steps:[`Roots: ${a===1?"":a===-1?"−":a}${br(-r1)}${br(-r2)} = 0 → x = ${mn(r1)}, ${mn(r2)}`,`${a>0?"∪-shaped: below":"∩-shaped: above"} the axis between the roots: ${mn(r1)} ${strict?"<":"≤"} x ${strict?"<":"≤"} ${mn(r2)}`,`Integers: ${n}`] }; } },
+  modulus:{ name:"Modulus", gen(){ const a=rnd(1,4), b=rnd(-9,9), c=rnd(1,10), big=Math.random()<0.5, ans=big?(c-b)/a:(-c-b)/a;
+      return { q:`Solve <b>|${poly([a,b])}| ≤ ${c}</b>. Give the <b>${big?"largest":"smallest"}</b> value of x (two decimal places if needed).`, ans, unit:"", steps:[`${mn(-c)} ≤ ${poly([a,b])} ≤ ${c}`,`${mn(-c-b)} ≤ ${poly([a,0])} ≤ ${mn(c-b)}`,`${frac(-c-b,a)} ≤ x ≤ ${frac(c-b,a)}: ${big?"largest":"smallest"} ${dn(ans)}`] }; } },
+  disc:{ name:"Discriminant (find k)", gen(){ const v=rnd(1,3);
+      if(v===1){ const m=rnd(1,9); return { q:`<b>x² + kx + ${m*m} = 0</b> has equal roots and k &gt; 0. Find <b>k</b>.`, ans:2*m, unit:"", steps:[`Δ = k² − 4(1)(${m*m}) = 0`,`k² = ${4*m*m}`,`k = ${2*m}`] }; }
+      if(v===2){ const c=rnd(1,4), t=rnd(1,3), b=2*c*t*pick([1,-1]); return { q:`<b>kx² ${b<0?"−":"+"} ${Math.abs(b)}x + ${c} = 0</b> has equal roots. Find <b>k</b>.`, ans:c*t*t, unit:"", steps:[`Δ = (${mn(b)})² − 4(k)(${c}) = 0`,`${b*b} = ${4*c}k`,`k = ${c*t*t}`] }; }
+      const b=2*nz(-6,6); return { q:`<b>x² ${b<0?"−":"+"} ${Math.abs(b)}x + k = 0</b> has real roots. Find the <b>largest</b> value of k.`, ans:b*b/4, unit:"", steps:[`Real roots: Δ = ${b*b} − 4k ≥ 0`,`4k ≤ ${b*b}`,`k ≤ ${b*b/4}, so the largest is ${b*b/4}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["Squaring both sides of an equation can create answers that don't work.",1,"So always check surd equation answers."],
+  ["√(x + 4) = −2 has the solution x = 0.",0,"A square root is never negative: no solution."],
+  ["Dividing both sides of an inequality by −3 keeps the sign the same.",0,"It flips the sign."],
+  ["x ≥ 2 is shown with a filled dot at 2.",1,"Filled means included."],
+  ["x² < 9 means x < 3.",0,"It means −3 < x < 3."],
+  ["(x + 1)² ≥ 0 for every real x.",1,"A square is never negative."],
+  ["|x − 5| is the distance between x and 5.",1,"That's what the modulus measures."],
+  ["|x| < −1 has solutions.",0,"A modulus can't be negative."],
+  ["For positive a and b, a + b ≥ 2√(ab).",1,"AM ≥ GM, doubled."],
+  ["If b² − 4ac < 0 the graph crosses the x-axis twice.",0,"It doesn't meet the x-axis."],
+  ["A quadratic with equal roots touches the x-axis at one point.",1,"Δ = 0."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Surds and modulus", intro:"Show all your working.",
+    parts:[["a","Solve √(2x + 3) = x, verifying your answer.",10,"Square: 2x + 3 = x² (3); x² − 2x − 3 = 0, (x − 3)(x + 1) = 0 (3); x = −1: √1 = 1 ≠ −1, reject (2); x = 3 (2)."],
+      ["b","Solve |2x − 3| < 5, and show the solution on a number line.",8,"−5 < 2x − 3 < 5 (3); −2 < 2x < 8 (2); −1 < x < 4 (2); hollow dots at −1 and 4 (1)."],
+      ["c","Solve |x − 1| ≥ |x + 3|.",10,"Square both sides (3): x² − 2x + 1 ≥ x² + 6x + 9 (3); −8x ≥ 8 (2); x ≤ −1 (2)."]] },
+  { title:"Inequalities", intro:"",
+    parts:[["a","Solve 3(x − 2) ≤ 5x + 4.",6,"3x − 6 ≤ 5x + 4 (2); −2x ≤ 10 (2); x ≥ −5, sign flipped (2)."],
+      ["b","Solve x² − x − 12 > 0.",8,"(x − 4)(x + 3) = 0: roots 4, −3 (3); ∪-shape above the axis outside the roots (2); x < −3 or x > 4 (3)."],
+      ["c","Solve (2x − 1) ÷ (x + 2) < 1, x ≠ −2.",12,"× (x + 2)²: (2x − 1)(x + 2) < (x + 2)² (4); (x + 2)[(2x − 1) − (x + 2)] < 0 (3); (x + 2)(x − 3) < 0 (2); −2 < x < 3 (3)."]] },
+  { title:"Proofs and discriminants", intro:"",
+    parts:[["a","Prove that a² + b² ≥ 2ab for all real a and b.",6,"(a − b)² ≥ 0 (2); a² − 2ab + b² ≥ 0 (2); a² + b² ≥ 2ab (2)."],
+      ["b","Hence, or otherwise, prove that a/b + b/a ≥ 2 for a, b > 0.",6,"Multiply both sides by ab > 0, so the sign stays (2): a² + b² ≥ 2ab (2), true by (a) (2)."],
+      ["c","Find the values of k for which x² + kx + k + 3 = 0 has equal roots.",8,"Δ = k² − 4(k + 3) = 0 (3); k² − 4k − 12 = 0 (2); (k − 6)(k + 2) = 0, k = 6 or k = −2 (3)."],
+      ["d","Show that x² + px + p − 2 = 0 has real, distinct roots for all real p.",8,"Δ = p² − 4(p − 2) = p² − 4p + 8 (3); = (p − 2)² + 4 (3); ≥ 4 > 0 for all p (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Solve surd equations","Reject extraneous roots","Solve linear inequalities","Show solutions on a number line","Solve quadratic inequalities","Solve rational inequalities","Solve modulus equations and inequalities","Prove a² + b² ≥ 2ab and AM ≥ GM","Use the discriminant to find k","Show roots are real for all values of a parameter"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Check your roots","Substitute surd equation answers into the original.","Real or fake root? lab"],["Watch the sign","Flip the inequality when you × or ÷ by a negative.","Flip the sign lab"],["Sketch first","Draw the graph before reading off a quadratic inequality.","Above or below the axis lab"],["Explain each step","In proofs, say why each step keeps the inequality true.","AM ≥ GM lab"],["Write Δ in k","Form b² − 4ac carefully, brackets and all.","Find k lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const opGroup = (id, obj, upd) => $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; obj.op=b.dataset.o; pressGroup([...$(id).querySelectorAll("button")],b); upd(); });
+// Surd
+const sd = {a:2,b:3,c:0};
+function sdUpd(){ [["sdAo",sd.a],["sdBo",sd.b],["sdCo",sd.c]].forEach(([id,v])=>$(id).textContent=mn(v)); const S=sdSolve(sd);
+  const chk = S.roots.length? S.roots.map(r=>`x = ${dn(r.x)}: √(${dn(sd.a*r.x+sd.b)}) = ${dn(Math.sqrt(Math.max(0,sd.a*r.x+sd.b)))}, right side ${dn(r.x+sd.c)} ${r.ok?"✓":"✗ reject"}`).join(" · ") : "no real roots: the line misses the curve";
+  setReadout($("sdOut"),[["Equation",`√(${poly([sd.a,sd.b])}) = ${poly([1,sd.c])}`],["Square both sides",`${poly([sd.a,sd.b])} = ${poly([1,2*sd.c,sd.c*sd.c])}`],["Quadratic",`${poly([1,S.B,S.C])} = 0`],["Check each root",chk],["Solution",S.roots.filter(r=>r.ok).map(r=>"x = "+dn(r.x)).join(" or ")||"no solution"]]); if(sdC) sdC.redraw(); }
+[["sdA","a"],["sdB","b"],["sdCc","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ sd[k]=+e.target.value; sdUpd(); }));
+// Linear inequality
+const li = {a:-2,b:0,c:6,op:">"};
+function liUpd(){ [["liAo",li.a],["liBo",li.b],["liCo",li.c]].forEach(([id,v])=>$(id).textContent=mn(v)); const r=li.c-li.b, op2=li.a<0?FLIP[li.op]:li.op;
+  setReadout($("liOut"),[["Inequality",`${poly([li.a,li.b])} ${li.op} ${mn(li.c)}`],[li.b?`Subtract ${mn(li.b)} from both sides`:"Already in the form ax ? c",`${poly([li.a,0])} ${li.op} ${mn(r)}`],["Divide by a",li.a===0?"a = 0: no x left, so it's true for all x or for none":`÷ ${mn(li.a)}${li.a<0?" (negative: flip!)":""} → x ${op2} ${frac(r,li.a)}`],["Solution",segText(liSegs(li))]]); if(liC) liC.redraw(); }
+[["liA","a"],["liB","b"],["liCc","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ li[k]=+e.target.value; liUpd(); }));
+opGroup("liOp",li,liUpd);
+// Quadratic / rational inequality
+const qi = {mode:"quad",s1:1,s2:-1,s3:-12,op:">"};
+const QIM = {quad:[["a",-3,3,1],["b",-10,10,-1],["c",-15,15,-12]], rat:[["p",-6,6,-1],["q",-6,6,2],["k",-3,3,2]]};
+function qiUpd(){ if(qi.mode==="quad"&&qi.s1===0){ qi.s1=1; $("qiS1").value=1; } ["s1","s2","s3"].forEach((k,i)=>$("qiS"+(i+1)+"o").textContent=mn(qi[k])); const S=qiSolve(qi); let rows;
+  if(qi.mode==="quad"){ const {s1:a,s2:b,s3:c}=qi; rows=[["Inequality",`${poly([a,b,c])} ${qi.op} 0`],["Roots",S.crit.length? S.crit.map(dn).join(" and ") : "none (b² − 4ac < 0)"],["Graph",`${a>0?"∪":"∩"}-shaped; ${qi.op[0]==="<"?"below":"above"} the axis`],["Solution",segText(S.segs)]]; }
+  else { const {s1:p,s2:q,s3:k}=qi; rows=[["Inequality",`${br(p)} ÷ ${br(q)} ${qi.op} ${mn(k)}`],["× (x + q)², which is positive",`${br(q)}${br(p)} ${qi.op} ${k===1?"":mn(k)}${br(q)}²`],["Factorise",`${br(q)}(${poly([1-k,p-k*q])}) ${qi.op} 0`],["Critical values",S.crit.map(dn).join(" and ")+` (x ≠ ${mn(-q)})`],["Solution",segText(S.segs)]]; }
+  setReadout($("qiOut"),rows); if(qiC) qiC.redraw(); }
+$("qiMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; qi.mode=b.dataset.m; pressGroup([...$("qiMode").querySelectorAll("button")],b);
+  QIM[qi.mode].forEach(([l,mi,ma,v],i)=>{ $("qiL"+(i+1)).textContent=l; Object.assign($("qiS"+(i+1)),{min:mi,max:ma,value:v}); qi["s"+(i+1)]=v; });
+  if(qi.mode==="rat"){ qi.op="<"; pressGroup([...$("qiOp").querySelectorAll("button")],$("qiOp").querySelector('[data-o="<"]')); } qiUpd(); });
+["s1","s2","s3"].forEach((k,i)=>$("qiS"+(i+1)).addEventListener("input",e=>{ qi[k]=+e.target.value; qiUpd(); }));
+opGroup("qiOp",qi,qiUpd);
+// Modulus
+const md = {a:2,b:-3,c:5,op:"<"};
+function mdUpd(){ [["mdAo",md.a],["mdBo",md.b],["mdCo",md.c]].forEach(([id,v])=>$(id).textContent=mn(v)); const A=poly([md.a,md.b]), lt=md.op[0]==="<", eqs=md.op.length>1?"≤":"<", gts=md.op.length>1?"≥":">";
+  const rm = md.c<0? (lt?"a modulus is never negative: no x":"a modulus is always > a negative number: every x") : lt? `${mn(-md.c)} ${eqs} ${A} ${eqs} ${md.c}` : `${A} ${eqs} ${mn(-md.c)} or ${A} ${gts} ${md.c}`;
+  setReadout($("mdOut"),[["Inequality",`|${A}| ${md.op} ${mn(md.c)}`],["Remove the modulus",rm],["Corner of the V",`x = ${frac(-md.b,md.a)}`],["Solution",segText(mdSegs(md))]]); if(mdC) mdC.redraw(); }
+[["mdA","a"],["mdB","b"],["mdCc","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ md[k]=+e.target.value; mdUpd(); }));
+opGroup("mdOp",md,mdUpd);
+// Proof (AM-GM)
+const pf = {a:9,b:4};
+function pfUpd(){ $("pfAo").textContent=dn(pf.a); $("pfBo").textContent=dn(pf.b); const am=(pf.a+pf.b)/2, gm=Math.sqrt(pf.a*pf.b);
+  setReadout($("pfOut"),[["Arithmetic mean (a + b) ÷ 2",dn(am,3)],["Geometric mean √(ab)",dn(gm,3)],["AM − GM = (√a − √b)² ÷ 2",`${dn(am-gm,3)} ≥ 0${pf.a===pf.b?" (equal: a = b)":""}`],["Also a² + b² vs 2ab",`${dn(pf.a**2+pf.b**2)} ≥ ${dn(2*pf.a*pf.b)}`]]); if(pfC) pfC.redraw(); }
+[["pfA","a"],["pfB","b"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ pf[k]=+e.target.value; pfUpd(); }));
+// Discriminant
+const dc = {fam:0,k:6};
+$("dcFam").innerHTML = FAMS.map((f,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${f.name} = 0</button>`).join("");
+$("dcFam").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; dc.fam=+b.dataset.i; pressGroup([...$("dcFam").querySelectorAll("button")],b); dcUpd(); });
+function dcUpd(){ $("dcKo").textContent=dn(dc.k); const F_=FAMS[dc.fam], k=dc.k, A=F_.A(k), B=F_.B(k), Cc=F_.C(k), D=famD(F_,k);
+  const nat = A===0? "k = 0: not a quadratic (linear, one root)" : D>1e-9? "two distinct real roots" : Math.abs(D)<=1e-9? `equal roots: x = ${dn(-B/(2*A))}` : "no real roots";
+  setReadout($("dcOut"),[["Equation for this k",`${qcoef(A,B,Cc)} = 0`],["Δ in terms of k",F_.Dt],["Δ at this k",dn(D)],["Roots",nat],["Real roots when",F_.real],["Equal roots when",F_.equal]]); if(dcC) dcC.redraw(); }
+function qcoef(A,B,Cc){ let s=""; [[A,"x²"],[B,"x"],[Cc,""]].forEach(([c,v])=>{ if(Math.abs(c)<1e-12) return; const num=dn(Math.abs(c)), body=(num==="1"&&v?"":num)+v; s+= s?(c<0?" − ":" + ")+body:(c<0?"−":"")+body; }); return s||"0"; }
+$("dcK").addEventListener("input",e=>{ dc.k=+e.target.value; dcUpd(); });
+
+/* ================= CREATE CANVASES ================= */
+let sdC=null, liC=null, qiC=null, mdC=null, pfC=null, dcC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const t=reduce?0.6:heroT*0.5; drawQI(s.ctx,s.w,s.h,{mode:"quad",s1:1,s2:Math.sin(t*0.7)*2,s3:-6+4*Math.sin(t),op:"<"}); }, 440);
+sdC = makeCanvas($("sdC"), 0.55, 260, s => drawSurd(s.ctx,s.w,s.h,sd), 460);
+liC = makeCanvas($("liC"), 0.32, 180, s => drawNL(s.ctx,s.w,s.h,li), 280);
+qiC = makeCanvas($("qiC"), 0.55, 260, s => drawQI(s.ctx,s.w,s.h,qi), 460);
+mdC = makeCanvas($("mdC"), 0.55, 260, s => drawMod(s.ctx,s.w,s.h,md), 460);
+pfC = makeCanvas($("pfC"), 0.5, 240, s => drawAM(s.ctx,s.w,s.h,pf), 420);
+dcC = makeCanvas($("dcC"), 0.45, 240, s => drawDisc(s.ctx,s.w,s.h,dc), 420);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  surd:(s,o)=>drawSurd(s.ctx,s.w,s.h,{...o,compact:true}),
+  numline:(s,o)=>drawNL(s.ctx,s.w,s.h,{...o,compact:true}),
+  qi:(s,o)=>drawQI(s.ctx,s.w,s.h,{...o,compact:true}),
+  mod:(s,o)=>drawMod(s.ctx,s.w,s.h,{...o,compact:true}),
+  am:(s,o)=>drawAM(s.ctx,s.w,s.h,{...o,compact:true}),
+  disc:(s,o)=>drawDisc(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["qi",{mode:"quad",s1:1,s2:0,s3:-4,op:"<"}], n2:["qi",{mode:"quad",s1:1,s2:0,s3:-4,op:">"}], n3:["mod",{a:1,b:-1,c:2,op:"<"}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+sdUpd(); liUpd(); qiUpd(); mdUpd(); pfUpd(); dcUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

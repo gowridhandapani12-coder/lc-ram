@@ -9,7 +9,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 |----|-------|------|--------|
 | 1 | Algebra I (6 sections) | `ch1-algebra-i.html` | Done (2026-12-06) |
 | 2 | Algebra II (9) | `ch2-algebra-ii.html` | Done (2026-12-06) |
-| 3 | Algebra III (6) | `ch3-algebra-iii.html` | Not started |
+| 3 | Algebra III (6) | `ch3-algebra-iii.html` | Done (2026-12-06) |
 | 4 | Length, Area and Volume (4) | `ch4-length-area-and-volume.html` | Not started |
 | 5 | Real Numbers (6) | `ch5-real-numbers.html` | Not started |
 | 6 | Functions (11) | `ch6-functions.html` | Not started |
@@ -43,9 +43,19 @@ divisors) · Change the subject (6 formulas stepped, numeric check) · Match the
 turning point) · From words to x (rectangle from perimeter and area). 9 goals, 27 flashcards, 18 quiz questions,
 36 glossary terms, 6 trainer types (each sampled 1500×, 0 wrong), true/false drill, 3 long questions.
 
+## Chapter 3 contents
+
+Sections: surd equations · linear inequalities · quadratic and rational inequalities · absolute value (modulus) ·
+inequalities: proofs · discriminants. Labs: Real or fake root? (√ curve, mirrored −√ dashed, line; fake roots in red) ·
+Flip the sign (number line, filled/hollow ends) · Above or below the axis (quadratic, or rational × denominator²) ·
+Distance from zero (V-graph vs y = c) · AM ≥ GM by picture (semicircle) · Find k (parabola for k beside Δ(k)).
+Shared helpers: solveSet (sign test between critical values) and segText. 6 goals, 21 flashcards, 12 quiz questions,
+28 glossary terms, 5 trainer types (each sampled 1500×, 0 wrong), true/false drill, 3 long questions.
+
 ## Run log
 
 | Date | Built | Usage |
 |------|-------|-------|
 | 2026-12-06 | Subject set up (15-chapter hub); Chapter 1 Algebra I | weekly 27% → 29%; 5-hour window 44% → 59% |
 | 2026-12-06 | Chapter 2 Algebra II | (same session as Chapter 1) |
+| 2026-12-06 | Chapter 3 Algebra III | (same session) |

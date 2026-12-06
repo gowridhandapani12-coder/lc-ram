@@ -408,6 +408,14 @@ input:focus{outline:none;border-color:var(--terra)}
 </style>
 
 <!-- ================= TOP BAR ================= -->
+<!--subj-nav--><style id="subj-css">
+.subj{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0;margin-right:auto}
+.subj::-webkit-scrollbar{display:none}
+.subj a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
+.subj a:hover{color:var(--ink);background:var(--surface-2)}
+.subj a.on{color:var(--ink);background:color-mix(in srgb,var(--terra) 16%,transparent);border-color:color-mix(in srgb,var(--terra) 40%,transparent)}
+@media (max-width:1180px){.subj{order:3;flex-basis:100%;margin-right:0}}
+</style><!--/subj-nav-->
 <header class="top">
   <div class="gut">
     <div class="brandrow" style="max-width:1360px;margin:0 auto">
@@ -419,6 +427,7 @@ input:focus{outline:none;border-color:var(--terra)}
       
       
       
+      <!--subj-nav--><nav class="subj" aria-label="Subjects"><a href="../index.html">Home</a><a href="../physics/index.html">Physics</a><a href="../maths/index.html" class="on" aria-current="page">Maths</a><a href="../applied-maths/index.html">Applied Maths</a></nav><!--/subj-nav-->
       <div class="tools">
         <label for="fontSel">Font</label>
         <select id="fontSel">
@@ -458,7 +467,7 @@ input:focus{outline:none;border-color:var(--terra)}
       <h4>Chapters</h4>
       <details><summary>1 · Algebra I</summary><ol><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.1</span>Expressions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.2</span>Factorising</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.3</span>Algebraic Fractions I: Addition and Subtraction</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.4</span>Algebraic Fractions II: Multiplication and Division</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.5</span>Binomial Expansions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.6</span>Long Division in Algebra</a></li></ol></details>
       <details open><summary>2 · Algebra II</summary><ol><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.1</span>Solving Linear Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.2</span>Solving Simultaneous Linear Equations in Two Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.3</span>Solving Simultaneous Equations in Three Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.4</span>Solving Quadratic Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.5</span>Simultaneous Equations: One Linear and One Non-Linear</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.6</span>The Factor Theorem</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.7</span>Manipulation of Formulae</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.8</span>Unknown Coefficients</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.9</span>Problem Solving Using Algebra</a></li></ol></details>
-      <details><summary>3 · Algebra III</summary><ol><li><span class="mono">3.1</span>Surd Equations</li><li><span class="mono">3.2</span>Linear Inequalities</li><li><span class="mono">3.3</span>Quadratic and Rational Inequalities</li><li><span class="mono">3.4</span>Absolute Value (Modulus)</li><li><span class="mono">3.5</span>Inequalities: Proofs</li><li><span class="mono">3.6</span>Discriminants</li></ol></details>
+      <details><summary>3 · Algebra III</summary><ol><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.1</span>Surd Equations</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.2</span>Linear Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.3</span>Quadratic and Rational Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.4</span>Absolute Value (Modulus)</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.5</span>Inequalities: Proofs</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.6</span>Discriminants</a></li></ol></details>
       <details><summary>4 · Length, Area and Volume</summary><ol><li><span class="mono">4.1</span>Two-Dimensional (2D) Shapes</li><li><span class="mono">4.2</span>Rectangular Solids and Prisms</li><li><span class="mono">4.3</span>Cylinders, Cones, Spheres and Hemispheres</li><li><span class="mono">4.4</span>Trapezoidal Rule</li></ol></details>
       <details><summary>5 · Real Numbers</summary><ol><li><span class="mono">5.1</span>Introduction</li><li><span class="mono">5.2</span>Factors, Multiples and Prime Factors</li><li><span class="mono">5.3</span>Integers and Rational Numbers</li><li><span class="mono">5.4</span>Irrational Numbers</li><li><span class="mono">5.5</span>Rounding and Significant Figures</li><li><span class="mono">5.6</span>Orders of Magnitude and Scientific Notation</li></ol></details>
       <details><summary>6 · Functions</summary><ol><li><span class="mono">6.1</span>Introduction</li><li><span class="mono">6.2</span>Functions as Mappings from One Set to Another</li><li><span class="mono">6.3</span>Composite Functions</li><li><span class="mono">6.4</span>Linear and Quadratic Functions</li><li><span class="mono">6.5</span>Expressing Quadratic Functions in Completed Square Form (Vertex Form)</li><li><span class="mono">6.6</span>Cubic Functions</li><li><span class="mono">6.7</span>Exponential Functions</li><li><span class="mono">6.8</span>Graphing Logarithmic Functions</li><li><span class="mono">6.9</span>Injective, Surjective and Bijective Functions</li><li><span class="mono">6.10</span>Inverse Functions</li><li><span class="mono">6.11</span>Graphs of Functions and their Inverses</li></ol></details>

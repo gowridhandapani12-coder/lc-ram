@@ -1,0 +1,1515 @@
+<title>Integral Calculus · LC Ram</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Lexend:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a study app. Sticky top bar (brand + view tabs), course sidebar on the left (strands, then this chapter's topics),
+   one view visible at a time. Palette: terracotta, blush, apricot, cream, sage, olive. */
+:root{
+  --bg:#f7efe5; --surface:#fffaf4; --surface-2:#f2e3d2; --ink:#3b2b21; --muted:#7a6555; --line:#e4d3c0; --grid:#efe2d3;
+  --terra:#b4673f; --terra-ink:#9a5130; --blush:#dfc0aa; --apricot:#d4956a; --cream:#f2e3d2; --sage:#cacbbc; --olive:#9d9a80; --olive-ink:#6b6850;
+  --accent:var(--terra); --on-accent:#fffaf4;
+  --ray:#b4532b; --ray2:#5f6f3a; --ray3:#c9832f; --img:#946a84;
+  --glass:rgba(157,154,128,.2); --glass-edge:#8f8b6c;
+  --good:#5d7a35; --bad:#b0442a; --warn:#c08022;
+  --f-display:"Fredoka", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#211b16; --surface:#2a231d; --surface-2:#342b23; --ink:#f2e3d2; --muted:#bca996; --line:#463a30; --grid:#382e26;
+  --terra:#de8a5e; --terra-ink:#e9a079; --blush:#dfc0aa; --apricot:#e3a77c; --cream:#f2e3d2; --sage:#cacbbc; --olive:#b5b297; --olive-ink:#cacbbc;
+  --on-accent:#211b16;
+  --ray:#ec8a5c; --ray2:#b8c287; --ray3:#ebb673; --img:#d6a6c2;
+  --glass:rgba(202,203,188,.13); --glass-edge:#a9a68a;
+  --good:#a9c27a; --bad:#ef8d70; --warn:#ebb673; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#211b16; --surface:#2a231d; --surface-2:#342b23; --ink:#f2e3d2; --muted:#bca996; --line:#463a30; --grid:#382e26;
+  --terra:#de8a5e; --terra-ink:#e9a079; --blush:#dfc0aa; --apricot:#e3a77c; --cream:#f2e3d2; --sage:#cacbbc; --olive:#b5b297; --olive-ink:#cacbbc;
+  --on-accent:#211b16;
+  --ray:#ec8a5c; --ray2:#b8c287; --ray3:#ebb673; --img:#d6a6c2;
+  --glass:rgba(202,203,188,.13); --glass-edge:#a9a68a;
+  --good:#a9c27a; --bad:#ef8d70; --warn:#ebb673; color-scheme:dark;
+}
+/* Font pairings (switchable in the top bar) */
+:root[data-font="easy"]{ --f-display:"Lexend", system-ui, sans-serif; --f-body:"Lexend", system-ui, sans-serif; }
+:root[data-font="clear"]{ --f-display:"Bricolage Grotesque", system-ui, sans-serif; --f-body:"Atkinson Hyperlegible", system-ui, sans-serif; }
+:root[data-font="notebook"]{ --f-display:"Caveat", "Segoe Print", cursive; --f-body:"Nunito", system-ui, sans-serif; }
+:root[data-font="notebook"] h1, :root[data-font="notebook"] h2{ letter-spacing:0; font-size:calc(var(--hs,1)*1.25em) }
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h2{font-size:clamp(1.45rem,2.6vw,1.95rem)}
+h3{font-size:1.12rem}
+p{margin:0}
+a{color:var(--terra-ink)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2.5px solid var(--terra);outline-offset:2px;border-radius:6px}
+button,select{font:inherit}
+button{font-size:.9rem;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
+button:hover{border-color:var(--terra)}
+button.primary{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+button.ghost{background:transparent}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font-size:.9rem;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--terra)}
+[hidden]{display:none!important}
+
+/* ---------- Top bar ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--terra);display:grid;place-items:center;color:var(--on-accent);flex:none}
+.brand b{font-family:var(--f-display);font-size:1.15rem;display:block;line-height:1.1}
+.brand span{font-size:.78rem;color:var(--muted);display:block}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools label{font-size:.78rem;color:var(--muted)}
+#menuBtn{display:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tabs a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:999px}
+.tabs a svg{width:18px;height:18px}
+.tabs a:hover{color:var(--ink);background:var(--surface-2)}
+.tabs a.on{background:var(--terra);color:var(--on-accent)}
+
+/* ---------- Shell ---------- */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1360px;margin:0 auto;padding-block:22px 60px}
+.side{position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;display:grid;gap:18px;padding-right:4px}
+.side h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.topiclist{display:grid;gap:3px}
+.topiclist button{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:12px;padding:8px 10px;background:transparent;font-weight:700;font-size:.92rem;color:var(--ink)}
+.topiclist button svg{width:22px;height:22px;flex:none;color:var(--terra)}
+.topiclist button:hover{background:var(--surface-2)}
+.topiclist button.on{background:var(--blush);color:#3b2b21}
+.topiclist button.on svg{color:#9a5130}
+.course details{border-radius:12px}
+.course summary{cursor:pointer;font-weight:800;font-size:.88rem;padding:6px 8px;border-radius:10px;list-style:none;display:flex;justify-content:space-between;gap:6px}
+.course summary::-webkit-details-marker{display:none}
+.course summary::after{content:"+";color:var(--muted)}
+.course details[open] summary::after{content:"–"}
+.course summary:hover{background:var(--surface-2)}
+.course ol{list-style:none;margin:2px 0 8px;padding:0 0 0 8px;display:grid;gap:1px}
+.course li{font-size:.83rem;color:var(--muted);padding:3px 8px;border-radius:8px;display:flex;gap:8px}
+.course li .mono{font-size:.72rem;min-width:2.1em;padding-top:2px}
+.course li.here{background:var(--terra);color:var(--on-accent);font-weight:800}
+.course li.here .mono{color:var(--on-accent)}
+.soon{font-size:.72rem;color:var(--muted);padding:0 8px}
+.course li a{display:flex;gap:8px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.course li.link{color:var(--ink);font-weight:700}
+.course li.link:hover{background:var(--surface-2)}
+.scrim{display:none}
+
+/* ---------- Generic blocks ---------- */
+.view{display:grid;gap:28px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.pad{padding:20px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
+.head p{color:var(--muted);max-width:60ch}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--sage);color:#3b2b21}
+.pill.t{background:var(--blush)} .pill.a{background:var(--apricot);color:#3b2b21}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;font-weight:800;padding:3px 11px;border-radius:999px;border:1.5px solid currentColor}
+.chip.real{color:var(--good)} .chip.virtual{color:var(--img)} .chip.neutral{color:var(--muted)} .chip.alert{color:var(--bad)}
+.formula{font-family:var(--f-mono);font-size:1rem;background:var(--surface-2);border-radius:12px;padding:10px 14px;display:inline-block}
+canvas{display:block;width:100%;touch-action:none}
+
+/* ---------- Overview ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero .lede{font-size:1.1rem;color:var(--muted);margin-top:12px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.herobox{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{padding:16px 18px;display:grid;gap:6px}
+.stat b{font-family:var(--f-display);font-size:2rem;line-height:1}
+.stat span{font-size:.85rem;color:var(--muted)}
+.prog{height:8px;border-radius:999px;background:var(--grid);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--terra);border-radius:999px;transition:width .3s}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcard{padding:18px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.tcard .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#3b2b21}
+.tcard .ico svg{width:28px;height:28px}
+.tcard p{color:var(--muted);font-size:.93rem}
+.tcard .row{display:flex;gap:6px;flex-wrap:wrap}
+.tcard button{font-size:.82rem;padding:6px 12px}
+.lo-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lo-list label{display:grid;grid-template-columns:22px 3.3em minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.lo-list input{width:19px;height:19px;margin-top:3px;accent-color:var(--good)}
+.lo-list .mono{font-size:.78rem;color:var(--terra-ink);padding-top:3px}
+
+/* ---------- Learn ---------- */
+.learn{display:grid;gap:20px}
+.lcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;overflow:hidden;scroll-margin-top:130px}
+.lcard .vis{background:var(--surface-2);display:grid;gap:8px;padding:14px;align-content:center}
+.lcard .vis canvas{border-radius:12px;background:var(--surface)}
+.lcard .vis .cap{font-size:.8rem;color:var(--muted);text-align:center}
+.lcard .txt{padding:20px 22px;display:grid;gap:14px;align-content:start}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.keys li i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:var(--f-display);color:#3b2b21}
+.mistake{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.mistake b{color:var(--bad)}
+.vis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vis2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* ---------- Labs ---------- */
+.labtabs{display:flex;gap:6px;flex-wrap:wrap}
+.labtabs button{display:flex;align-items:center;gap:8px}
+.labtabs button svg{width:18px;height:18px}
+.labtabs button.on{background:var(--terra);color:var(--on-accent);border-color:var(--terra)}
+.lab{display:grid;gap:14px}
+.labhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.labhead .goal{font-size:.98rem;color:var(--muted);max-width:70ch}
+.sim{overflow:hidden}
+.sim canvas{cursor:crosshair}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px;padding:16px;border-top:1px solid var(--line);background:var(--surface-2)}
+.ctl{display:grid;gap:5px;min-width:0}
+.ctl label,.ctl .lbl{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ctl output{font-family:var(--f-mono);color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{font-size:.83rem;padding:6px 12px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.readout div{background:var(--surface);padding:10px 14px;display:grid;gap:2px}
+.readout span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.readout b{font-family:var(--f-mono);font-size:1.04rem;font-weight:600}
+.simchips{padding:12px 16px;border-top:1px solid var(--line)}
+.working{font-family:var(--f-mono);font-size:.86rem;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);overflow-x:auto;white-space:nowrap}
+.working b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+.legend button{display:flex;align-items:center;gap:7px;font-size:.8rem;padding:4px 11px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.legend button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.legend button[aria-pressed=false]{opacity:.45}
+.tries{display:flex;flex-wrap:wrap;gap:8px}
+.try{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px dashed var(--olive);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.try b{font-family:var(--f-display);color:var(--terra-ink)}
+.exp-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px}
+.screen-view{border-left:1px solid var(--line);display:grid;align-content:start;gap:8px;padding:12px;background:var(--surface-2)}
+.screen-view canvas{border-radius:10px;cursor:default}
+.meter{height:9px;border-radius:999px;background:var(--grid);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .15s}
+.datapanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.tablewrap{overflow:auto;max-height:260px;border-right:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:6px 10px;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-family:var(--f-body);font-weight:800;color:var(--muted);font-size:.75rem;position:sticky;top:0;background:var(--surface)}
+td button{padding:1px 8px;font-size:.75rem}
+.empty{padding:20px 16px;color:var(--muted);font-size:.9rem}
+.graphbox{padding:10px;display:grid;gap:6px}
+.graphbox canvas{cursor:default}
+.result{font-size:.88rem;color:var(--muted)}
+.result b{color:var(--ink);font-family:var(--f-mono)}
+
+/* ---------- Mind map ---------- */
+.mmwrap{overflow-x:auto}
+#mm{width:100%;min-width:760px;display:block}
+#mm .link{fill:none;stroke-width:3;stroke-linecap:round}
+#mm .node{cursor:pointer}
+#mm .node rect{stroke-width:1.5}
+#mm .node text{font-family:var(--f-body);fill:var(--ink);font-size:14px;font-weight:700}
+#mm .branch text{font-family:var(--f-display);font-size:17px;fill:#3b2b21}
+#mm .center text{font-family:var(--f-display);font-size:22px;fill:var(--on-accent)}
+#mm .node:hover rect,#mm .node:focus rect{stroke:var(--ink)}
+#mm .node.sel rect{stroke:var(--ink);stroke-width:2.5}
+.mmdetail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.mmdetail .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#3b2b21}
+.mmdetail .ico svg{width:26px;height:26px}
+
+/* ---------- Infographics ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.case{padding:12px;display:grid;gap:8px;align-content:start}
+.case canvas{border-radius:10px;background:var(--surface-2);cursor:default}
+.case h3{font-size:1rem}
+.case .use{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.case .use svg{width:22px;height:22px;color:var(--terra)}
+.boundary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boundary .case p{font-size:.9rem;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:.9rem}
+.barrow .track{height:22px;background:var(--grid);border-radius:8px;overflow:hidden}
+.barrow .track i{display:block;height:100%;border-radius:8px;background:var(--apricot)}
+.barrow .v{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);text-align:right}
+.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.around .panel{padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.around .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#3b2b21}
+.around .ico svg{width:30px;height:30px}
+.around p{font-size:.88rem;color:var(--muted)}
+.around .chips{margin-top:6px}
+.around .chip{font-size:.72rem;padding:2px 8px}
+
+/* ---------- Flashcards ---------- */
+.fc-wrap{display:grid;gap:16px;justify-items:center}
+.fc-filter{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fc-filter button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.deck{perspective:1400px;width:min(560px,100%);aspect-ratio:3/2;max-width:100%}
+.card3d{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card3d.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px;display:grid;align-content:center;gap:12px;text-align:center;border:1px solid var(--line);box-shadow:0 10px 30px rgba(59,43,33,.12)}
+.face.front{background:var(--surface)}
+.face.back{background:var(--blush);color:#3b2b21;transform:rotateY(180deg)}
+.face .tag{justify-self:center}
+.face h3{font-size:clamp(1.3rem,3.2vw,1.9rem)}
+.face .ans{font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.45}
+.face .hint{font-size:.78rem;color:var(--muted);position:absolute;bottom:14px;left:0;right:0}
+.face.back .hint{color:#6b5545}
+.fc-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fc-meta{font-size:.9rem;color:var(--muted);text-align:center}
+button.got{background:var(--good);border-color:var(--good);color:var(--on-accent)}
+button.again{border-color:var(--bad);color:var(--bad)}
+
+/* ---------- Quiz ---------- */
+.qz{max-width:760px;width:100%;margin:0 auto;display:grid;gap:16px}
+.qz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--grid);display:block}
+.dots i.cur{background:var(--ink)} .dots i.ok{background:var(--good)} .dots i.no{background:var(--bad)}
+.qcard{padding:24px;display:grid;gap:14px}
+.qcard h3{font-size:1.3rem}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border-radius:14px;padding:12px 14px;font-weight:700;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.opts button span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);font-family:var(--f-display)}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.why{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.final{padding:28px;display:grid;gap:14px;justify-items:center;text-align:center}
+.ring{width:150px;height:150px}
+.review{width:100%;display:grid;gap:8px;text-align:left}
+.review div{background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:.92rem}
+
+/* ---------- Formulae ---------- */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fcell{padding:18px;display:grid;gap:10px;align-content:start}
+.fcell .big{font-family:var(--f-mono);font-size:1.35rem;font-weight:600}
+.fcell dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:.88rem}
+.fcell dt{font-family:var(--f-mono);font-weight:600;color:var(--terra-ink)}
+.fcell dd{margin:0;color:var(--muted)}
+.fcell .ex{font-size:.86rem;background:var(--surface-2);border-radius:10px;padding:8px 10px;font-family:var(--f-mono)}
+footer{color:var(--muted);font-size:.84rem;display:grid;gap:4px;padding-top:10px}
+
+/* ---------- Glossary ---------- */
+.glbar{display:grid;gap:12px}
+input[type=search],input[type=text]{font:inherit;font-size:1rem;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;min-width:0}
+input:focus{outline:none;border-color:var(--terra)}
+#glTopics button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters button{width:32px;height:32px;padding:0;border-radius:9px;font-size:.85rem}
+.letters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.letters button:disabled{opacity:.3;cursor:default}
+.gllist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gl-item{padding:16px 18px;display:grid;gap:8px;align-content:start;scroll-margin-top:130px}
+.gl-item header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.gl-item h3{font-size:1.2rem}
+.gl-item .aka{font-family:var(--f-mono);font-size:.78rem;color:var(--terra-ink)}
+.gl-item p{font-size:.95rem}
+.gl-item .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gl-item .foot button{font-size:.78rem;padding:4px 10px}
+.gl-item.flash{outline:3px solid var(--apricot)}
+.gl{all:unset;cursor:help;border-bottom:2px dotted var(--terra);font-weight:800;color:inherit}
+.gl:focus-visible{outline:2px solid var(--terra)}
+#glPop{position:absolute;z-index:50;max-width:min(340px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.25);display:grid;gap:6px}
+#glPop b{font-family:var(--f-display);font-size:1.05rem}
+#glPop button{justify-self:start;font-size:.78rem;padding:3px 10px;background:transparent;color:var(--bg);border-color:var(--bg)}
+
+/* ---------- Exam prep ---------- */
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.donutbox{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.donut{width:150px;height:150px}
+.dn1{font:700 24px var(--f-display);fill:var(--ink)} .dn2{font:600 11px var(--f-body);fill:var(--muted)}
+.splits{display:grid;gap:12px}
+.splits>div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.splits i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.splits p{font-size:.88rem;color:var(--muted)}
+.tips{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:.94rem}
+.cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmd{background:var(--surface-2);border-radius:14px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.cmd b{font-family:var(--f-display);font-size:1.1rem;color:var(--terra-ink)}
+.cmd p{font-size:.88rem}
+.cmd em{font-style:normal;font-size:.82rem;color:var(--muted)}
+.practice,.predict{display:grid;gap:12px}
+#prType button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.pq{font-size:1.08rem;background:var(--surface-2);border-radius:14px;padding:14px 16px;min-height:72px}
+.pa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pa input{flex:1 1 140px;width:auto}
+.fb{border-radius:12px;padding:12px 14px;font-size:.94rem;display:grid;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,var(--surface))}
+.fb.no{background:color-mix(in srgb,var(--bad) 13%,var(--surface))}
+.fb .steps{font-family:var(--f-mono);font-size:.86rem;display:grid;gap:2px;overflow-x:auto}
+.predict canvas{border-radius:12px;background:var(--surface-2);cursor:default}
+.predopts{display:grid;gap:8px}
+.predopts button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.longqs{display:grid;gap:14px}
+.lq{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lq>header{background:var(--surface-2);padding:14px 16px;display:grid;gap:6px}
+.lq table{font-size:.86rem;width:auto}
+.lq .parts{display:grid}
+.lq .part{padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.lq .part .q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.lq .part .q b{font-family:var(--f-display)}
+.lq .marks{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.lq details summary{font-size:.86rem;font-weight:800;color:var(--terra-ink);cursor:pointer}
+.lq .ms{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:6px;display:grid;gap:4px}
+.rag,.skills{display:grid;gap:6px}
+.ragrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+.ragrow .btns button{width:30px;height:30px;padding:0;border-radius:50%}
+.ragrow button[data-c="r"]{border-color:var(--bad)} .ragrow button[data-c="a"]{border-color:var(--warn)} .ragrow button[data-c="g"]{border-color:var(--good)}
+.ragrow button.r{background:var(--bad);border-color:var(--bad)} .ragrow button.a{background:var(--warn);border-color:var(--warn)} .ragrow button.g{background:var(--good);border-color:var(--good)}
+.skills label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.92rem;cursor:pointer}
+.skills input{width:18px;height:18px;margin-top:2px;accent-color:var(--good)}
+.skills small{display:block;color:var(--muted);font-size:.82rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){ .topics,.cases,.around,.cmds{grid-template-columns:repeat(2,minmax(0,1fr))} .exgrid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:680px){ .gllist,.cmds{grid-template-columns:minmax(0,1fr)} .donutbox{grid-template-columns:minmax(0,1fr);justify-items:center} }
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  #menuBtn{display:inline-flex}
+  .side{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);max-height:none;z-index:40;background:var(--surface);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 24px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s}
+  body.menu .side{transform:none}
+  body.menu .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(33,27,22,.4)}
+  .hero,.lcard{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .topics,.cases,.around,.boundary,.stats{grid-template-columns:minmax(0,1fr)}
+  .exp-grid{grid-template-columns:minmax(0,1fr)}
+  .screen-view{border-left:0;border-top:1px solid var(--line);grid-template-columns:110px minmax(0,1fr);align-items:center}
+  .datapanel{grid-template-columns:minmax(0,1fr)}
+  .tablewrap{border-right:0;border-bottom:1px solid var(--line)}
+  .barrow{grid-template-columns:90px minmax(0,1fr);}
+  .barrow .v{grid-column:2;text-align:left;margin-top:-6px}
+  .mmdetail{grid-template-columns:auto minmax(0,1fr)}
+  .mmdetail button{grid-column:1/-1}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.course li a{display:flex;gap:8px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.course li.link{color:var(--ink);font-weight:700}
+.course li.link:hover{background:var(--surface-2)}
+.sh-card{display:grid;gap:8px;padding:16px;align-content:start}
+.sh-card .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#3b2b21}
+.sh-card .ico svg{width:24px;height:24px}
+.sh-card p{font-size:.9rem;margin:0}
+.sh-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;gap:3px}
+.fbbox{padding:0 16px 14px}
+.predopts .btns button{min-width:100px}
+.ctl button[disabled]{opacity:.5}
+</style>
+
+<!-- ================= TOP BAR ================= -->
+<!--subj-nav--><style id="subj-css">
+.subj{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0;margin-right:auto}
+.subj::-webkit-scrollbar{display:none}
+.subj a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
+.subj a:hover{color:var(--ink);background:var(--surface-2)}
+.subj a.on{color:var(--ink);background:color-mix(in srgb,var(--terra) 16%,transparent);border-color:color-mix(in srgb,var(--terra) 40%,transparent)}
+@media (max-width:1180px){.subj{order:3;flex-basis:100%;margin-right:0}}
+</style><!--/subj-nav-->
+<header class="top">
+  <div class="gut">
+    <div class="brandrow" style="max-width:1360px;margin:0 auto">
+      <div class="brand">
+        <button id="menuBtn" class="ghost" aria-label="Open course menu" style="padding:6px 10px">☰</button>
+        <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 01-14.3 4.9M4 12a8 8 0 0114.3-4.9"/><path d="M18 3v4.5h-4.5M6 21v-4.5h4.5"/></svg></div>
+        <div style="min-width:0"><b>Integral Calculus</b><span>LC Ram Maths · Chapter 15</span></div>
+      </div>
+      
+      
+      
+      <!--subj-nav--><nav class="subj" aria-label="Subjects"><a href="../index.html">Home</a><a href="../physics/index.html">Physics</a><a href="../maths/index.html" class="on" aria-current="page">Maths</a><a href="../applied-maths/index.html">Applied Maths</a></nav><!--/subj-nav-->
+      <div class="tools">
+        <label for="fontSel">Font</label>
+        <select id="fontSel">
+          <option value="playful">Playful: Fredoka + Nunito</option>
+          <option value="easy">Easy-read: Lexend</option>
+          <option value="clear">Clear: Bricolage + Atkinson</option>
+          <option value="notebook">Notebook: Caveat + Nunito</option>
+        </select>
+        <button id="themeBtn" class="ghost" aria-label="Change colour theme" title="Theme">◐ <span id="themeLbl">Auto</span></button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Views" style="max-width:1360px;margin:0 auto">
+      <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Overview</a>
+      <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Learn</a>
+      <a href="#labs" data-v="labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4 19a1 1 0 001 2h14a1 1 0 001-2l-6-10V3"/></svg>Labs</a>
+      <a href="#mindmap" data-v="mindmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>Mind map</a>
+      <a href="#infographics" data-v="infographics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Infographics</a>
+      <a href="#flashcards" data-v="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/></svg>Flashcards</a>
+      <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Quiz</a>
+      <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 13l2 2 4-4"/></svg>Exam prep</a>
+      <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h6M8 13h4"/></svg>Glossary</a>
+      <a href="#formulae" data-v="formulae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Formulae</a>
+    </nav>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="gut">
+<div class="shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+      <details><summary>1 · Algebra I</summary><ol><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.1</span>Expressions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.2</span>Factorising</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.3</span>Algebraic Fractions I: Addition and Subtraction</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.4</span>Algebraic Fractions II: Multiplication and Division</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.5</span>Binomial Expansions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.6</span>Long Division in Algebra</a></li></ol></details>
+      <details><summary>2 · Algebra II</summary><ol><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.1</span>Solving Linear Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.2</span>Solving Simultaneous Linear Equations in Two Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.3</span>Solving Simultaneous Equations in Three Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.4</span>Solving Quadratic Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.5</span>Simultaneous Equations: One Linear and One Non-Linear</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.6</span>The Factor Theorem</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.7</span>Manipulation of Formulae</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.8</span>Unknown Coefficients</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.9</span>Problem Solving Using Algebra</a></li></ol></details>
+      <details><summary>3 · Algebra III</summary><ol><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.1</span>Surd Equations</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.2</span>Linear Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.3</span>Quadratic and Rational Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.4</span>Absolute Value (Modulus)</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.5</span>Inequalities: Proofs</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.6</span>Discriminants</a></li></ol></details>
+      <details><summary>4 · Length, Area and Volume</summary><ol><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.1</span>Two-Dimensional (2D) Shapes</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.2</span>Rectangular Solids and Prisms</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.3</span>Cylinders, Cones, Spheres and Hemispheres</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.4</span>Trapezoidal Rule</a></li></ol></details>
+      <details><summary>5 · Real Numbers</summary><ol><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.1</span>Introduction</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.2</span>Factors, Multiples and Prime Factors</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.3</span>Integers and Rational Numbers</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.4</span>Irrational Numbers</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.5</span>Rounding and Significant Figures</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.6</span>Orders of Magnitude and Scientific Notation</a></li></ol></details>
+      <details><summary>6 · Functions</summary><ol><li class="link"><a href="ch6-functions.html"><span class="mono">6.1</span>Introduction</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.2</span>Functions as Mappings from One Set to Another</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.3</span>Composite Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.4</span>Linear and Quadratic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.5</span>Expressing Quadratic Functions in Completed Square Form (Vertex Form)</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.6</span>Cubic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.7</span>Exponential Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.8</span>Graphing Logarithmic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.9</span>Injective, Surjective and Bijective Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.10</span>Inverse Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.11</span>Graphs of Functions and their Inverses</a></li></ol></details>
+      <details><summary>7 · Indices and Logarithms</summary><ol><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.1</span>Indices (Exponents)</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.2</span>Laws of Indices (Exponents)</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.3</span>Equations with x as an Index</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.4</span>Surds</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.5</span>Logarithms</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.6</span>Using Logarithms to Solve Practical Problems</a></li></ol></details>
+      <details><summary>8 · Number Patterns, Sequences and Series</summary><ol><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.1</span>Patterns</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.2</span>Arithmetic Sequences</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.3</span>Arithmetic Series</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.4</span>Some Non-Linear Sequences</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.5</span>Geometric Sequences and Series</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.6</span>Infinite Series</a></li></ol></details>
+      <details><summary>9 · Arithmetic</summary><ol><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.1</span>Approximation, Percentage Error and Tolerance</a></li><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.2</span>Costing: Materials, Labour and Wastage</a></li><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.3</span>Income Tax</a></li><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.4</span>VAT: Value-Added Tax</a></li></ol></details>
+      <details><summary>10 · Financial Mathematics</summary><ol><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.1</span>Present Value</a></li><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.2</span>Compound Interest: Loans and Investments</a></li><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.3</span>Depreciation (Reducing-Balance Method)</a></li><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.4</span>Applications and Problems Involving Geometric Series</a></li></ol></details>
+      <details><summary>11 · Proof by Induction</summary><ol><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.1</span>Introduction</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.2</span>Summations</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.3</span>Proof by Induction</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.4</span>Proofs Involving Series</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.5</span>Proofs Involving Divisibility</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.6</span>Inequalities</a></li></ol></details>
+      <details><summary>12 · Complex Numbers</summary><ol><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.1</span>Introduction</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.2</span>The Argand Diagram and the Modulus of a Complex Number</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.3</span>Addition and Subtraction of Complex Numbers; Multiplication by a Real Number</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.4</span>Multiplication of Complex Numbers</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.5</span>Division of Complex Numbers</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.6</span>Quadratic Equations with Complex Roots</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.7</span>Polynomials with Complex Roots</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.8</span>Polar Form of a Complex Number</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.9</span>De Moivre’s Theorem and Applications</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.10</span>De Moivre’s Theorem for n∈Q</a></li></ol></details>
+      <details><summary>13 · Differential Calculus I</summary><ol><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.1</span>Calculus</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.2</span>Limits and Continuity</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.3</span>Differentiation from First Principles</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.4</span>Differentiating Polynomial Functions and Functions with Rational Powers</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.5</span>The Chain Rule</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.6</span>The Product Rule and Quotient Rule</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.7</span>Trigonometric Functions</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.8</span>Differentiation of Inverse Trigonometric Functions</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.9</span>The Exponential Function and the Natural Logarithm Function</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.10</span>Implicit Differentiation</a></li></ol></details>
+      <details><summary>14 · Differential Calculus II</summary><ol><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.1</span>The Second Derivative</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.2</span>Increasing and Decreasing Functions</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.3</span>Turning Points and Points of Inflection</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.4</span>Maximum and Minimum Problems</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.5</span>Rates of Change</a></li></ol></details>
+      <details open><summary>15 · Integral Calculus</summary><ol><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.1</span>Antiderivatives and the Indefinite Integral</a></li><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.2</span>Integrating Sums, Differences and Constant Multiples of Functions of the Form xᵃ Where a∈Q</a></li><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.3</span>Integrating Exponential and Trigonometric Functions</a></li><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.4</span>Definite Integrals</a></li><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.5</span>Area Under a Graph</a></li><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.6</span>Intersecting Curves and the Trapezoidal Rule</a></li><li class="link"><a href="ch15-integral-calculus.html"><span class="mono">15.7</span>Average Value of a Function</a></li></ol></details>
+      <p class="soon">Chapters and sections follow Active Maths 4, Book 1 (2nd edition). Each chapter is one page.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 15</span>
+          <h1 style="margin-top:12px">Integration.<br>Undo the derivative,<br><em>measure the area.</em></h1>
+          <p class="lede">Integration runs differentiation backwards, and the same idea measures the area under a curve. Antiderivatives, the rules for powers, exponentials and trig, definite integrals, areas (including between two curves), the trapezoidal rule, and the average value of a function.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated shaded area under a curve growing and shrinking"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/7</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Seven sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 15 (Integral Calculus) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 14 Differential Calculus II. This is the last chapter of Book 1.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Move the sliders and watch the antiderivative, the shaded area and the numbers.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="anti">
+        <div class="labhead"><span class="pill t">Antiderivatives</span><p class="goal">An antiderivative F of f is a function whose derivative is f. There's a whole family of them, F(x) + C, one for each constant C: they're the same curve shifted up or down, so at any x they all have the same slope f(x).</p></div>
+        <div class="panel sim">
+          <canvas id="anC" aria-label="A family of antiderivative curves, all with parallel tangents at the chosen x"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="anPick"></div></div>
+            <div class="ctl"><label for="anC2">Constant C <output id="anCo">0</output></label><input type="range" id="anC2" min="-3" max="3" step="0.5" value="0"></div>
+            <div class="ctl"><label for="anX">x <output id="anXo">1</output></label><input type="range" id="anX" min="-2" max="2" step="0.05" value="1"></div>
+          </div>
+          <div class="readout" id="anOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Change C. Does the slope at x change?</div><div class="try"><b>2</b>Why do we always write + C?</div><div class="try"><b>3</b>Which C makes the curve pass through (0, 2)?</div></div>
+      </div>
+
+      <div class="lab" data-lab="power" hidden>
+        <div class="labhead"><span class="pill t">Integrating powers</span><p class="goal">∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, for any rational n except −1: add 1 to the power and divide by the new power. Integrate a sum term by term; constants multiply through. Rewrite roots and fractions as powers first.</p></div>
+        <div class="panel sim">
+          <canvas id="pwC" aria-label="The function and its antiderivative, with the slope of the antiderivative matching the height of the function"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="pwPick"></div></div>
+            <div class="ctl"><label for="pwX">x <output id="pwXo">1</output></label><input type="range" id="pwX" min="-2" max="2" step="0.05" value="1"></div>
+          </div>
+          <div class="readout" id="pwOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Check: is the slope of F equal to the height of f?</div><div class="try"><b>2</b>Integrate 1/x² by writing it as x⁻².</div><div class="try"><b>3</b>Differentiate your answer to check it.</div></div>
+      </div>
+
+      <div class="lab" data-lab="expt" hidden>
+        <div class="labhead"><span class="pill t">Exponentials and trig</span><p class="goal">∫ eˣ dx = eˣ + C and ∫ e^(kx) dx = (1/k)e^(kx) + C. ∫ sin kx dx = −(1/k) cos kx + C and ∫ cos kx dx = (1/k) sin kx + C. ∫ 1/x dx = ln x + C. Divide by k, don't multiply.</p></div>
+        <div class="panel sim">
+          <canvas id="etC" aria-label="An exponential or trig function with its antiderivative"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="etPick"></div></div>
+            <div class="ctl"><label for="etX">x <output id="etXo">1</output></label><input type="range" id="etX" min="-2" max="2" step="0.05" value="1"></div>
+          </div>
+          <div class="readout" id="etOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Why is ∫ sin x dx negative cos x?</div><div class="try"><b>2</b>Where does the ½ in ∫ e^(2x) dx come from?</div><div class="try"><b>3</b>Check one slope with the readout.</div></div>
+      </div>
+
+      <div class="lab" data-lab="defint" hidden>
+        <div class="labhead"><span class="pill t">Definite integrals</span><p class="goal">∫ₐᵇ f(x) dx = F(b) − F(a): integrate, then subtract the value at the bottom limit from the value at the top. No + C needed (it cancels). Parts of the graph above the x-axis count positive, parts below count negative.</p></div>
+        <div class="panel sim">
+          <canvas id="diC" aria-label="Signed area between the curve and the x-axis from a to b"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="diPick"></div></div>
+            <div class="ctl"><label for="diA">Lower limit a <output id="diAo">0</output></label><input type="range" id="diA" min="-3" max="3" step="0.05" value="0"></div>
+            <div class="ctl"><label for="diB">Upper limit b <output id="diBo">2</output></label><input type="range" id="diB" min="-3" max="3" step="0.05" value="2"></div>
+          </div>
+          <div class="readout" id="diOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make ∫ (x³ − 4x) dx equal 0. Why does it?</div><div class="try"><b>2</b>Swap a and b. What happens to the answer?</div><div class="try"><b>3</b>Work out ∫₀³ x² dx by hand.</div></div>
+      </div>
+
+      <div class="lab" data-lab="area" hidden>
+        <div class="labhead"><span class="pill t">Area under a graph</span><p class="goal">The definite integral gives signed area. To find the actual area, split at the x-axis crossings, integrate each piece, and add the sizes. Turn on rectangles: their total heads to the integral as they get thinner.</p></div>
+        <div class="panel sim">
+          <canvas id="arC" aria-label="Area between the curve and the x-axis, with optional approximating rectangles"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="arPick"></div></div>
+            <div class="ctl"><label for="arN">Rectangles <output id="arNo">0</output></label><input type="range" id="arN" min="0" max="40" step="1" value="0"></div>
+          </div>
+          <div class="readout" id="arOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>For x³ − 4x, why is the integral 0 but the area 8?</div><div class="try"><b>2</b>How many rectangles get within 0.1 of the answer?</div><div class="try"><b>3</b>Find where x² − 2x crosses the x-axis.</div></div>
+      </div>
+
+      <div class="lab" data-lab="between" hidden>
+        <div class="labhead"><span class="pill t">Between curves; trapezoidal rule</span><p class="goal">Area between two curves = ∫ (top − bottom) dx between the points where they meet. When you can't integrate, the trapezoidal rule estimates the area with strips: (h/2)[first + last + 2(the rest)].</p></div>
+        <div class="panel sim">
+          <canvas id="btC" aria-label="Region between two curves, or trapezoidal strips under a curve"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Region</span><div class="btns" id="btPick"></div></div>
+            <div class="ctl"><label for="btN">Strips <output id="btNo">4</output></label><input type="range" id="btN" min="1" max="12" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="btOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Solve x² = x + 2 to find where the curves meet.</div><div class="try"><b>2</b>Why does the trapezoidal rule overestimate eˣ?</div><div class="try"><b>3</b>Double the strips. Roughly how much smaller is the error?</div></div>
+      </div>
+
+      <div class="lab" data-lab="average" hidden>
+        <div class="labhead"><span class="pill t">Average value</span><p class="goal">The average value of f from a to b is 1/(b − a) × ∫ₐᵇ f(x) dx. It's the height of the rectangle on [a, b] that has the same area as the region under the curve.</p></div>
+        <div class="panel sim">
+          <canvas id="avC" aria-label="Area under a curve and a rectangle of the same area whose height is the average value"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="avPick"></div></div>
+            <div class="ctl"><label for="avA">a <output id="avAo">0</output></label><input type="range" id="avA" min="-2" max="4" step="0.05" value="0"></div>
+            <div class="ctl"><label for="avB">b <output id="avBo">3</output></label><input type="range" id="avB" min="-2" max="4" step="0.05" value="3"></div>
+          </div>
+          <div class="readout" id="avOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find the average of x² from 0 to 3 by hand.</div><div class="try"><b>2</b>Why is the average of sin x over [0, 2π] zero?</div><div class="try"><b>3</b>Is the average value always between the min and max of f?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Integral Calculus"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Integration at a glance</h2></div><p>The standard results and the area recipe.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Three pictures</p><h2>Integrals are areas</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Signed area</h3><p>Below the axis is negative.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>Between curves</h3><p>Top minus bottom.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Trapezoidal rule</h3><p>Strips of trapezia.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">∫₀² eˣ dx = e² − 1 ≈ 6.389</p><h2>More strips, better estimate</h2></div><p>Trapezoidal rule.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Integrals around you</p><h2>Where they're used</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+<!-- ================= FLASHCARDS ================= -->
+    <section class="view" data-view="flashcards" hidden>
+      <div class="head"><div><p class="eyebrow">Spaced practice</p><h2>Flashcards</h2></div><p>Tap the card (or press Space) to flip it. Mark it "Got it" or "Again". Cards you know are saved.</p></div>
+      <div class="fc-wrap">
+        <div class="fc-filter" id="fcFilter"></div>
+        <div class="deck"><div class="card3d" id="fcCard" tabindex="0" role="button" aria-label="Flashcard, press to flip">
+          <div class="face front"><span class="pill tag" id="fcTag"></span><h3 id="fcQ"></h3><span class="hint">Tap to flip</span></div>
+          <div class="face back"><span class="pill tag a" id="fcTag2"></span><p class="ans" id="fcA"></p><span class="hint">Did you get it?</span></div>
+        </div></div>
+        <div class="fc-controls"><button id="fcPrev" aria-label="Previous card">←</button><button class="again" id="fcAgain">Again</button><button class="got" id="fcGot">Got it</button><button id="fcNext" aria-label="Next card">→</button></div>
+        <p class="fc-meta" id="fcMeta"></p>
+        <div class="fc-controls"><button class="ghost" id="fcShuffle">Shuffle</button><button class="ghost" id="fcUnknown">Only cards I don't know</button><button class="ghost" id="fcReset">Reset progress</button></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="view" data-view="quiz" hidden>
+      <div class="qz" id="qz"></div>
+    </section>
+
+    <!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Integration</h3>
+          <ol class="tips">
+            <li>Indefinite integrals always get + C. Definite integrals never need it.</li>
+            <li>Rewrite roots and fractions as powers first: 4/√x = 4x^(−½).</li>
+            <li>Use square brackets: [F(x)]ₐᵇ = F(b) − F(a). Watch the minus signs with negative limits.</li>
+            <li>∫ e^(kx) dx = (1/k)e^(kx): divide by k. ∫ sin kx dx = −(1/k) cos kx.</li>
+            <li>Trig integrals need radians.</li>
+            <li>Area: sketch first. Split the integral where the graph crosses the x-axis; area is never negative.</li>
+            <li>Between curves: solve the two equations together for the limits, then ∫ (top − bottom).</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in integration questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+<div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions in exam style (not official SEC papers)</p><h2>Long questions with marking guides</h2></div><p>Try each part on paper first, then open the marking guide and mark yourself.</p></div>
+        <div class="longqs" id="longqs"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad">
+          <div class="head" style="margin-bottom:12px"><div><p class="eyebrow">Self-check</p><h2>Revision checklist</h2></div></div>
+          <p class="result" style="margin-bottom:10px">Rate yourself on each one: red = not yet, amber = nearly, green = confident. Saved on this device.</p>
+          <div class="rag" id="rag"></div>
+        </div>
+        <div class="panel pad">
+          <div class="head" style="margin-bottom:12px"><div><p class="eyebrow">Habits that earn marks</p><h2>Exam skills</h2></div></div>
+          <p class="result" style="margin-bottom:10px">What examiners reward in Higher Level answers. Tick them off as you practise.</p>
+          <div class="skills" id="skills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section class="view" data-view="glossary" hidden>
+      <div class="head"><div><p class="eyebrow">Key words</p><h2>Glossary</h2></div><p>Every term and symbol in this chapter. Precise words earn marks in "define" and "explain" questions.</p></div>
+      <div class="panel pad glbar">
+        <input id="glSearch" type="search" placeholder="Search: integral, area, trapezoidal…" aria-label="Search the glossary" autocomplete="off">
+        <div class="btns" id="glTopics"></div>
+        <div class="letters" id="glLetters"></div>
+      </div>
+      <p class="result" id="glCount"></p>
+      <div class="gllist" id="glList"></div>
+    </section>
+
+    <!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Integration on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Powers</span><span class="big">∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, n ≠ −1</span></div>
+        <div class="panel fcell"><span class="pill">1/x</span><span class="big">∫ (1/x) dx = ln x + C</span></div>
+        <div class="panel fcell"><span class="pill">Exponential</span><span class="big">∫ e^(kx) dx = (1/k)e^(kx) + C</span></div>
+        <div class="panel fcell"><span class="pill">Trig</span><span class="big">∫ sin kx dx = −(1/k) cos kx + C; ∫ cos kx dx = (1/k) sin kx + C</span></div>
+        <div class="panel fcell"><span class="pill">Definite</span><span class="big">∫ₐᵇ f(x) dx = F(b) − F(a)</span></div>
+        <div class="panel fcell"><span class="pill">Area</span><span class="big">A = ∫ₐᵇ |f(x)| dx (split at the roots)</span></div>
+        <div class="panel fcell"><span class="pill">Between curves</span><span class="big">A = ∫ₐᵇ (top − bottom) dx</span></div>
+        <div class="panel fcell"><span class="pill a">Trapezoidal rule</span><span class="big">A ≈ (h/2)[y₁ + yₙ + 2(y₂ + … + yₙ₋₁)]</span></div>
+        <div class="panel fcell"><span class="pill a">Average value</span><span class="big">1/(b − a) × ∫ₐᵇ f(x) dx</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 15 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} } };
+
+/* ---------- theme + font ---------- */
+const root = document.documentElement;
+const C = {};
+function readColors(){
+  const cs = getComputedStyle(root);
+  ["--bg","--surface","--surface-2","--ink","--muted","--line","--grid","--terra","--terra-ink","--blush","--apricot","--sage","--olive","--olive-ink","--ray","--ray2","--ray3","--img","--glass","--glass-edge","--good","--bad","--warn","--on-accent"].forEach(k=>C[k.slice(2)]=cs.getPropertyValue(k).trim());
+  C.fb = cs.getPropertyValue("--f-body").trim(); C.fd = cs.getPropertyValue("--f-display").trim(); C.fm = cs.getPropertyValue("--f-mono").trim();
+}
+const F = (size,w=700) => `${w} ${size}px ${C.fb}`;
+const M = size => `${size}px ${C.fm}`;
+let theme = store.get("lr-theme","auto"), font = store.get("lr-font","playful");
+function applyTheme(){ if(theme==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",theme); $("themeLbl").textContent = theme==="auto"?"Auto":theme==="light"?"Light":"Dark"; }
+function applyFont(){ if(font==="playful") root.removeAttribute("data-font"); else root.setAttribute("data-font",font); $("fontSel").value=font; }
+applyTheme(); applyFont(); readColors();
+$("themeBtn").addEventListener("click",()=>{ theme = theme==="auto"?"light":theme==="light"?"dark":"auto"; store.set("lr-theme",theme); applyTheme(); });
+$("fontSel").addEventListener("change",e=>{ font=e.target.value; store.set("lr-font",font); applyFont(); });
+
+/* ---------- icons + topics ---------- */
+const ICON = {
+  anti:'<path d="M3 16q6-10 18-8"/><path d="M3 12q6-10 18-8"/><path d="M3 20q6-10 18-8"/>',
+  power:'<path d="M8 4q-3 0-3 4v8q0 4-3 4"/><path d="M12 18l4-8M16 18l-4-8"/><path d="M19 8v-4"/>',
+  expt:'<path d="M3 20q10 0 18-16"/><path d="M3 12q3-6 6 0t6 0"/>',
+  defint:'<path d="M3 20h18"/><path d="M6 20V11q6-8 12-3v12"/>',
+  area:'<path d="M3 12h18"/><path d="M4 12q4-9 8 0t8 0"/>',
+  between:'<path d="M3 18q9-16 18 0"/><path d="M3 14q9 6 18-6"/>',
+  average:'<path d="M3 20h18"/><path d="M5 20q5-14 14-4"/><path d="M5 13h14" stroke-dasharray="3 3"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"anti", name:"Antiderivatives", short:"Undo differentiation; a family F(x) + C.", tint:"var(--blush)"},
+  {id:"power", name:"Integrating powers", short:"Add 1 to the power, divide by the new power.", tint:"var(--apricot)"},
+  {id:"expt", name:"Exponential and trig", short:"e^(kx), sin kx, cos kx and 1/x.", tint:"var(--sage)"},
+  {id:"defint", name:"Definite integrals", short:"F(b) − F(a): a number, no + C.", tint:"var(--cream)"},
+  {id:"area", name:"Area under a graph", short:"Split at the x-axis; area is never negative.", tint:"var(--blush)"},
+  {id:"between", name:"Between curves; trapezoidal rule", short:"∫ (top − bottom); estimate with strips.", tint:"var(--apricot)"},
+  {id:"average", name:"Average value", short:"1/(b − a) × the integral.", tint:"var(--sage)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["anti","find antiderivatives and explain the constant of integration"],
+  ["power","integrate sums and multiples of xⁿ, including roots and negative powers"],
+  ["expt","integrate exponential and trigonometric functions, and 1/x"],
+  ["defint","evaluate definite integrals"],
+  ["area","find the area between a curve and the x-axis"],
+  ["between","find the area between two curves, and estimate areas with the trapezoidal rule"],
+  ["average","find the average value of a function on an interval"],
+];
+const LO_HEAD = {anti:"15.1",power:"15.2",expt:"15.3",defint:"15.4",area:"15.5",between:"15.6",average:"15.7"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Antiderivative","F(x)","A function whose derivative is f(x).","anti"],
+  ["Indefinite integral","∫ f(x) dx","The family of all antiderivatives, F(x) + C.","anti"],
+  ["Constant of integration","C","The unknown constant added to every indefinite integral.","anti"],
+  ["Integrand","","The function being integrated.","power"],
+  ["Power rule for integrals","","∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, n ≠ −1.","power"],
+  ["Natural logarithm","ln x","∫ (1/x) dx = ln x + C.","expt"],
+  ["Definite integral","∫ₐᵇ f(x) dx","F(b) − F(a): a single number.","defint"],
+  ["Limits of integration","a, b","The bottom and top values in a definite integral.","defint"],
+  ["Signed area","","Area above the x-axis counts positive, below counts negative.","area"],
+  ["Trapezoidal rule","","An estimate of area using strips shaped like trapezia.","between"],
+  ["Strip width","h","The width of each strip: (b − a)/n.","between"],
+  ["Average value","","1/(b − a) × ∫ₐᵇ f(x) dx: the mean height of the graph.","average"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["antiderivative","Antiderivative"],["definite integral","Definite integral"],["trapezoidal rule","Trapezoidal rule"],["average value","Average value"]];
+function autoLink(str){
+  const tokens=[];
+  GL_LINKS.forEach(([pat,key,cs])=>{ if(!glossBy(key)) return;
+    const re=new RegExp(`(^|[^\\w\\u0000])(${pat.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})(?![\\w])`, cs?"":"i");
+    str=str.replace(re,(m,pre,word)=>{ tokens.push(`<button class="gl" data-g="${key}">${word}</button>`); return pre+"\u0000"+(tokens.length-1)+"\u0000"; });
+  });
+  return str.replace(/\u0000(\d+)\u0000/g,(m,i)=>tokens[+i]);
+}
+
+/* ---------- canvas helpers ---------- */
+const sims = [];
+function makeCanvas(el, ratio, minH, draw, maxH=10000){
+  const ctx = el.getContext("2d");
+  const s = { el, ctx, w:0, h:0, draw };
+  const fit = () => {
+    const w = el.clientWidth || el.parentElement.clientWidth;
+    if(w<20) return;
+    const h = Math.min(maxH, Math.max(minH, Math.round(w*ratio)));
+    const dpr = Math.min(window.devicePixelRatio||1, 2.5);
+    el.style.height = h+"px"; el.width = Math.round(w*dpr); el.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); s.w=w; s.h=h; draw(s);
+  };
+  s.fit = fit; s.redraw = () => { if(s.w<20) return fit(); ctx.save(); draw(s); ctx.restore(); };
+  new ResizeObserver(fit).observe(el.parentElement);
+  sims.push(s); fit(); return s;
+}
+function line(ctx,x1,y1,x2,y2,color,w=2,dash){ ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore(); }
+function text(ctx,t,x,y,color,font,align="left",base="alphabetic"){ ctx.save(); ctx.fillStyle=color; ctx.font=font||M(12); ctx.textAlign=align; ctx.textBaseline=base; ctx.fillText(t,x,y); ctx.restore(); }
+function bg(ctx,w,h,col){ ctx.clearRect(0,0,w,h); ctx.fillStyle=col||C.surface; ctx.fillRect(0,0,w,h); }
+function circle(ctx,x,y,r,fill,stroke,lw=2){ ctx.beginPath(); ctx.arc(x,y,r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } }
+function rr(ctx,x,y,w,h,r){ if(w<0){ x+=w; w=-w; } if(h<0){ y+=h; h=-h; } r=Math.max(0,Math.min(r,h/2,w/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function arrowHead(ctx,x,y,dx,dy,col,s=8){ ctx.save(); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x+dx*s,y+dy*s); ctx.lineTo(x-dx*s*0.6-dy*s*0.7,y-dy*s*0.6+dx*s*0.7); ctx.lineTo(x-dx*s*0.6+dy*s*0.7,y-dy*s*0.6-dx*s*0.7); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function setReadout(el, items){ el.innerHTML = items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join(""); }
+function pressGroup(btns, active){ btns.forEach(b=>b.setAttribute("aria-pressed", b===active?"true":"false")); }
+const chipsHTML = list => list.map(([t,c])=>`<span class="chip ${c}">${t}</span>`).join("");
+const nf = (x,d=0) => { const s=(Math.round(x*10**d)/10**d).toFixed(d); const [i,f]=s.split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g," ")+(f?"."+f:""); };
+const eur = x => "€"+nf(x, Math.abs(x-Math.round(x))>0.004?2:0);
+const niceStep = (range,n) => { const r=range/Math.max(1,n), p=10**Math.floor(Math.log10(r)), m=r/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; };
+const tick = v => String(+v.toFixed(6));
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+// Axes: returns mapping functions. o: x0,x1,y0,y1,xl,yl,compact
+function frame(ctx,w,h,o){
+  const cp=o.compact, L=cp?36:50, R=12, T=cp?12:16, B=cp?24:34, fs=cp?9:11;
+  const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(w-L-R), Y=v=>h-B-(v-o.y0)/(o.y1-o.y0)*(h-B-T);
+  const xs=o.xt||niceStep(o.x1-o.x0, Math.max(3,Math.floor((w-L)/70))), ys=o.yt||niceStep(o.y1-o.y0, Math.max(3,Math.floor((h-B)/45)));
+  for(let v=Math.ceil(o.x0/xs)*xs; v<=o.x1+1e-9; v+=xs){ line(ctx,X(v),T,X(v),h-B,C.grid,1); text(ctx,tick(v),X(v),h-B+(cp?11:14),C.muted,M(fs),"center"); }
+  for(let v=Math.ceil(o.y0/ys)*ys; v<=o.y1+1e-9; v+=ys){ line(ctx,L,Y(v),w-R,Y(v),C.grid,1); text(ctx,tick(v),L-5,Y(v)+3,C.muted,M(fs),"right"); }
+  const y0=Y(Math.max(o.y0,Math.min(o.y1,0)));
+  line(ctx,L,y0,w-R,y0,C.ink,1.5); line(ctx,L,T,L,h-B,C.ink,1.5);
+  if(o.xl) text(ctx,o.xl,w-R,h-B+(cp?22:30),C.muted,F(cp?10:12),"right");
+  if(o.yl) text(ctx,o.yl,L+6,T+(cp?10:12),C.muted,F(cp?10:12),"left");
+  return {X,Y,L,R,T,B};
+}
+function curve(ctx,f,x0,x1,X,Y,col,lw=2.5,dash,clip){ ctx.save(); if(clip){ ctx.beginPath(); ctx.rect(clip[0],clip[1],clip[2],clip[3]); ctx.clip(); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.lineJoin="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath(); const n=120; for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n, y=f(x); if(i) ctx.lineTo(X(x),Y(y)); else ctx.moveTo(X(x),Y(y)); } ctx.stroke(); ctx.restore(); }
+
+/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹", spw = n => String(n).split("").map(c=>c==="-"?"⁻":SUPD[+c]).join("");
+function gplot(ctx,w,h,o){ if(!o.noBg) bg(ctx,w,h,o.bgc); const cp=o.compact||w<440; let {x0,x1,y0,y1}=o;
+  const fr=frame(ctx,w,h,{x0,x1,y0,y1,xl:o.xl||"x",yl:o.yl||"y",compact:cp,xt:o.xt,yt:o.yt}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B]; fr.clip=clip;
+  (o.fns||[]).forEach(G=>curve(ctx,G.f,G.a??x0,G.b??x1,fr.X,fr.Y,G.col,(G.lw||3)*(cp?0.7:1),G.dash,clip));
+  return fr; }
+const PI=Math.PI, E=Math.E;
+// shade between y=top(x) and y=bot(x) from a to b, coloured by sign of top-bot (or one colour)
+function shade(ctx,fr,top,bot,a,b,colP,colN,alpha=0.35){ if(b<a) [a,b]=[b,a]; const n=200, xs=Array.from({length:n+1},(_,k)=>a+(b-a)*k/n), pos=k=>{ const m=(xs[k]+xs[k+1])/2; return top(m)-bot(m)>=0; };
+  ctx.save(); ctx.beginPath(); ctx.rect(...fr.clip); ctx.clip(); ctx.globalAlpha=alpha; let k=0;
+  while(k<n){ const sg=pos(k); let j=k; while(j<n&&pos(j)===sg) j++; ctx.beginPath(); for(let i=k;i<=j;i++) ctx.lineTo(fr.X(xs[i]),fr.Y(top(xs[i]))); for(let i=j;i>=k;i--) ctx.lineTo(fr.X(xs[i]),fr.Y(bot(xs[i]))); ctx.closePath(); ctx.fillStyle=sg?colP:colN; ctx.fill(); k=j; }
+  ctx.restore(); }
+const zero = () => 0;
+const simpson = (f,a,b,n=400) => { const h=(b-a)/n; let s=f(a)+f(b); for(let k=1;k<n;k++) s+=f(a+k*h)*(k%2?4:2); return s*h/3; };
+// Integral viewer lists: t, f, F (antiderivative, C = 0), Fs, how, xa/xb slider, da drawing start, v view
+const IL = {
+  an:[
+    {t:"2x", f:x=>2*x, F:x=>x*x, Fs:"x² + C", how:"x² differentiates to 2x", xa:-2.5, xb:2.5, v:[-3,3,-5,10]},
+    {t:"3x²", f:x=>3*x*x, F:x=>x**3, Fs:"x³ + C", how:"x³ differentiates to 3x²", xa:-1.8, xb:1.8, v:[-2.2,2.2,-9,9]},
+    {t:"x² − 1", f:x=>x*x-1, F:x=>x**3/3-x, Fs:"x³/3 − x + C", how:"x³/3 differentiates to x²; −x to −1", xa:-2.3, xb:2.3, v:[-2.6,2.6,-5.5,5.5]},
+    {t:"cos x", f:Math.cos, F:Math.sin, Fs:"sin x + C", how:"sin x differentiates to cos x", xa:-6, xb:6, v:[-6.5,6.5,-4.5,4.5]},
+  ],
+  pw:[
+    {t:"x²", f:x=>x*x, F:x=>x**3/3, Fs:"x³/3 + C", how:"power 2 → 3, divide by 3", xa:-2, xb:2, v:[-2.3,2.3,-3.5,4.8]},
+    {t:"4x³ − 2x", f:x=>4*x**3-2*x, F:x=>x**4-x*x, Fs:"x⁴ − x² + C", how:"4x⁴/4 − 2x²/2", xa:-1.5, xb:1.5, v:[-1.7,1.7,-4,4]},
+    {t:"6x² + 2x − 5", f:x=>6*x*x+2*x-5, F:x=>2*x**3+x*x-5*x, Fs:"2x³ + x² − 5x + C", how:"term by term; ∫ 5 dx = 5x", xa:-2, xb:1.8, v:[-2.2,2,-10,14]},
+    {t:"√x = x^½", f:Math.sqrt, F:x=>2/3*x**1.5, Fs:"(2/3)x^(3/2) + C", how:"½ + 1 = 3/2; dividing by 3/2 is × 2/3", xa:0, xb:4, da:0, v:[-0.3,4.3,-0.5,5.8]},
+    {t:"1/x² = x⁻²", f:x=>1/(x*x), F:x=>-1/x, Fs:"−x⁻¹ + C = −1/x + C", how:"−2 + 1 = −1; divide by −1", xa:0.4, xb:4, da:0.35, v:[-0.2,4.2,-3,6.5]},
+  ],
+  et:[
+    {t:"eˣ", f:Math.exp, F:Math.exp, Fs:"eˣ + C", how:"eˣ is its own integral", xa:-2.5, xb:1.8, v:[-2.7,2,-1,6.5]},
+    {t:"e²ˣ", f:x=>Math.exp(2*x), F:x=>Math.exp(2*x)/2, Fs:"½e²ˣ + C", how:"divide by k = 2", xa:-2, xb:0.9, v:[-2.2,1.1,-0.8,6.5]},
+    {t:"sin x", f:Math.sin, F:x=>-Math.cos(x), Fs:"−cos x + C", how:"−cos x differentiates to sin x", xa:-6, xb:6, v:[-6.5,6.5,-1.7,1.7]},
+    {t:"cos 2x", f:x=>Math.cos(2*x), F:x=>Math.sin(2*x)/2, Fs:"½ sin 2x + C", how:"divide by k = 2", xa:-3.1, xb:3.1, v:[-3.3,3.3,-1.5,1.5]},
+    {t:"1/x", f:x=>1/x, F:Math.log, Fs:"ln x + C", how:"the one power the power rule can't do (n = −1)", xa:0.25, xb:5, da:0.15, v:[-0.3,5.3,-2.5,5]},
+  ],
+};
+function drawIV(ctx,w,h,o){ const Q=IL[o.L][o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, x=o.x, da=Q.da??x0, lw=cp?2:3, c0=o.C||0;
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[]}), X=fr.X, Y=fr.Y, m=Q.f(x);
+  if(o.family){ ctx.save(); ctx.globalAlpha=0.4; for(let c=-3;c<=3;c++){ if(c===c0) continue; curve(ctx,u=>Q.F(u)+c,da,x1,X,Y,C.muted,cp?0.8:1.2,null,fr.clip); const yy=Q.F(x)+c, s=(x1-x0)*0.06/Math.sqrt(1+(m*(x1-x0)/(y1-y0))**2); curve(ctx,u=>yy+m*(u-x),x-s,x+s,X,Y,C.ink,cp?1:1.6,null,fr.clip); } ctx.restore();
+    curve(ctx,Q.f,da,x1,X,Y,C.terra,lw*0.6,[6,5],fr.clip); }
+  else { curve(ctx,Q.f,da,x1,X,Y,C.terra,lw,null,fr.clip); if(m>=y0&&m<=y1){ line(ctx,X(x),Y(0),X(x),Y(m),C.terra,1.5,[3,3]); circle(ctx,X(x),Y(m),cp?3:5,C.terra,C.ink,1); } }
+  const yF=Q.F(x)+c0, s=(x1-x0)*0.12/Math.sqrt(1+(m*(x1-x0)/(y1-y0))**2);
+  curve(ctx,u=>Q.F(u)+c0,da,x1,X,Y,C.olive,lw,null,fr.clip);
+  curve(ctx,u=>yF+m*(u-x),x-s,x+s,X,Y,C.ink,cp?1.5:2.4,null,fr.clip); circle(ctx,X(x),Y(yF),cp?3:6,C.olive,C.ink,1.2);
+  if(!cp){ const s1=`f(x) = ${Q.t}${o.family?" (dashed)":""}`, s2=`F(x) = ${o.family? Q.Fs.replace("+ C", c0? (c0<0?"− ":"+ ")+Math.abs(c0) : "").trim() : Q.Fs.replace(" + C","")}`;
+    text(ctx,s1,fr.L+24,fr.T+18,C.terra,F(fitF(s1,15,w*0.55),800),"left"); text(ctx,s2,fr.L+24,fr.T+38,C.olive,F(fitF(s2,15,w*0.55),800),"left"); text(ctx,`slope of F at x = ${dn(x)}: ${dn(m)} = f(${dn(x)})`,fr.L+24,fr.T+58,C.ink,F(13,800),"left"); } }
+// Definite integrals
+const DI = [
+  {t:"x²", f:x=>x*x, F:x=>x**3/3, Fs:"x³/3", a:0, b:3, xa:-3, xb:3, v:[-3.2,3.2,-1.5,9.8]},
+  {t:"x³ − 4x", f:x=>x**3-4*x, F:x=>x**4/4-2*x*x, Fs:"x⁴/4 − 2x²", a:0, b:2, xa:-2.5, xb:2.5, v:[-2.7,2.7,-6,6]},
+  {t:"sin x", f:Math.sin, F:x=>-Math.cos(x), Fs:"−cos x", a:0, b:3.15, xa:-6.25, xb:6.25, v:[-6.6,6.6,-1.6,1.6]},
+  {t:"eˣ", f:Math.exp, F:Math.exp, Fs:"eˣ", a:0, b:1, xa:-2, xb:2, v:[-2.2,2.2,-0.8,7.8]},
+  {t:"1/x", f:x=>1/x, F:Math.log, Fs:"ln x", a:1, b:2.7, xa:0.2, xb:5, da:0.15, v:[-0.3,5.3,-0.6,5.5]},
+];
+function drawDI(ctx,w,h,o){ const Q=DI[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, a=o.a, b=o.b;
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[]});
+  shade(ctx,fr,Q.f,zero,a,b,C.good,C.bad);
+  curve(ctx,Q.f,Q.da??x0,x1,fr.X,fr.Y,C.terra,cp?2:3,null,fr.clip);
+  [a,b].forEach(u=>line(ctx,fr.X(u),fr.T,fr.X(u),h-fr.B,C.muted,1.2,[4,4]));
+  if(!cp){ text(ctx,"a",fr.X(a),h-fr.B-6,C.ink,F(13,800),"center"); text(ctx,"b",fr.X(b),h-fr.B-6,C.ink,F(13,800),"center");
+    const s1=`∫ ${Q.t} dx from ${dn(a)} to ${dn(b)}`; text(ctx,s1,fr.L+24,fr.T+18,C.terra,F(fitF(s1,15,w*0.6),800),"left"); text(ctx,`= ${dn(Q.F(b)-Q.F(a),4)}`,fr.L+24,fr.T+40,C.ink,F(15,800),"left"); } }
+// Area under a graph
+const AR = [
+  {t:"4 − x²", f:x=>4-x*x, F:x=>4*x-x**3/3, Fs:"4x − x³/3", a:-2, b:2, roots:[], v:[-2.6,2.6,-1.5,4.8]},
+  {t:"x³ − 4x", f:x=>x**3-4*x, F:x=>x**4/4-2*x*x, Fs:"x⁴/4 − 2x²", a:-2, b:2, roots:[0], v:[-2.6,2.6,-3.6,3.6]},
+  {t:"x² − 2x", f:x=>x*x-2*x, F:x=>x**3/3-x*x, Fs:"x³/3 − x²", a:0, b:3, roots:[2], v:[-0.4,3.4,-1.6,3.6]},
+  {t:"sin x", f:Math.sin, F:x=>-Math.cos(x), Fs:"−cos x", a:0, b:2*PI, roots:[PI], v:[-0.4,6.7,-1.5,1.5], lab:["0","2π","π"]},
+];
+const arParts = Q => { const pts=[Q.a,...Q.roots,Q.b]; return pts.slice(1).map((u,k)=>[pts[k],u,Q.F(u)-Q.F(pts[k])]); };
+const midSum = (f,a,b,n) => { const hh=(b-a)/n; let s=0; for(let k=0;k<n;k++) s+=f(a+(k+0.5)*hh); return s*hh; };
+function drawAR(ctx,w,h,o){ const Q=AR[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, n=o.n||0;
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[]});
+  shade(ctx,fr,Q.f,zero,Q.a,Q.b,C.good,C.bad,n?0.18:0.35);
+  if(n){ const hh=(Q.b-Q.a)/n; for(let k=0;k<n;k++){ const u=Q.a+k*hh, ym=Q.f(u+hh/2); ctx.fillStyle=ym>=0?C.good:C.bad; ctx.globalAlpha=0.35; ctx.fillRect(fr.X(u),Math.min(fr.Y(0),fr.Y(ym)),fr.X(u+hh)-fr.X(u),Math.abs(fr.Y(ym)-fr.Y(0))); ctx.globalAlpha=1; ctx.strokeStyle=C.ink; ctx.lineWidth=cp?0.6:1; ctx.strokeRect(fr.X(u),Math.min(fr.Y(0),fr.Y(ym)),fr.X(u+hh)-fr.X(u),Math.abs(fr.Y(ym)-fr.Y(0))); } }
+  curve(ctx,Q.f,x0,x1,fr.X,fr.Y,C.terra,cp?2:3,null,fr.clip);
+  Q.roots.forEach(r=>circle(ctx,fr.X(r),fr.Y(0),cp?2.5:5,C.surface,C.ink,1.5));
+  if(!cp){ const parts=arParts(Q), net=Q.F(Q.b)-Q.F(Q.a), tot=parts.reduce((s,p)=>s+Math.abs(p[2]),0);
+    text(ctx,`y = ${Q.t}`,fr.L+24,fr.T+18,C.terra,F(15,800),"left"); text(ctx,`area ${dn(tot,3)}, integral ${dn(net,3)}`,fr.L+24,fr.T+40,C.ink,F(14,800),"left");
+    if(n) text(ctx,`${n} rectangles: ${dn(midSum(Q.f,Q.a,Q.b,n),3)}`,fr.L+24,fr.T+60,C.muted,F(13,800),"left"); } }
+// Between curves and trapezoidal rule
+const BT = [
+  {type:"bw", t:"x + 2 and x²", f:x=>x+2, g:x=>x*x, fs:"x + 2", gs:"x²", a:-1, b:2, A:4.5, meet:"x² = x + 2 ⇒ (x − 2)(x + 1) = 0 ⇒ x = −1, 2", work:"∫ (x + 2 − x²) dx = [x²/2 + 2x − x³/3] from −1 to 2 = 10/3 − (−7/6) = 9/2", v:[-2,3,-1,5.5]},
+  {type:"bw", t:"4x − x² and x²", f:x=>4*x-x*x, g:x=>x*x, fs:"4x − x²", gs:"x²", a:0, b:2, A:8/3, meet:"4x − x² = x² ⇒ 2x(x − 2) = 0 ⇒ x = 0, 2", work:"∫ (4x − 2x²) dx = [2x² − 2x³/3] from 0 to 2 = 8 − 16/3 = 8/3", v:[-0.6,3,-1,4.8]},
+  {type:"bw", t:"√x and x²", f:Math.sqrt, g:x=>x*x, fs:"√x", gs:"x²", a:0, b:1, A:1/3, meet:"√x = x² ⇒ x = x⁴ ⇒ x = 0, 1", work:"∫ (x^½ − x²) dx = [(2/3)x^(3/2) − x³/3] from 0 to 1 = 1/3", v:[-0.2,1.5,-0.2,1.5], fda:0},
+  {type:"tr", t:"Trapezoidal: eˣ", f:Math.exp, fs:"eˣ", a:0, b:2, exact:E*E-1, es:"e² − 1", v:[-0.3,2.3,-0.5,8]},
+  {type:"tr", t:"Trapezoidal: 1/(1 + x²)", f:x=>1/(1+x*x), fs:"1/(1 + x²)", a:0, b:2, exact:Math.atan(2), es:"tan⁻¹2", v:[-0.2,2.2,-0.1,1.2]},
+];
+const trap = (f,a,b,n) => { const hh=(b-a)/n; let s=f(a)+f(b); for(let k=1;k<n;k++) s+=2*f(a+k*hh); return s*hh/2; };
+function drawBT(ctx,w,h,o){ const Q=BT[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, n=o.n||4;
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[]}), X=fr.X, Y=fr.Y;
+  if(Q.type==="bw"){ shade(ctx,fr,Q.f,Q.g,Q.a,Q.b,C.sage,C.sage,0.3);
+    const hh=(Q.b-Q.a)/n; ctx.strokeStyle=C.ink; ctx.lineWidth=cp?0.6:1; for(let k=0;k<n;k++){ const u=Q.a+k*hh, m=u+hh/2; ctx.strokeRect(X(u),Y(Q.f(m)),X(u+hh)-X(u),Y(Q.g(m))-Y(Q.f(m))); }
+    curve(ctx,Q.g,x0,x1,X,Y,C.olive,cp?2:3,null,fr.clip); curve(ctx,Q.f,Q.fda??x0,x1,X,Y,C.terra,cp?2:3,null,fr.clip);
+    [Q.a,Q.b].forEach(u=>circle(ctx,X(u),Y(Q.f(u)),cp?3:6,C.surface,C.ink,1.5));
+    if(!cp){ text(ctx,`top: y = ${Q.fs}`,fr.L+24,fr.T+18,C.terra,F(14,800),"left"); text(ctx,`bottom: y = ${Q.gs}`,fr.L+24,fr.T+38,C.olive,F(14,800),"left"); text(ctx,`area = ${dn(Q.A,4)}; ${n} strips: ${dn(midSum(u=>Q.f(u)-Q.g(u),Q.a,Q.b,n),4)}`,fr.L+24,fr.T+58,C.ink,F(13,800),"left"); } }
+  else { const hh=(Q.b-Q.a)/n; ctx.save(); ctx.beginPath(); ctx.rect(...fr.clip); ctx.clip();
+    for(let k=0;k<n;k++){ const u=Q.a+k*hh, v=u+hh; ctx.beginPath(); ctx.moveTo(X(u),Y(0)); ctx.lineTo(X(u),Y(Q.f(u))); ctx.lineTo(X(v),Y(Q.f(v))); ctx.lineTo(X(v),Y(0)); ctx.closePath(); ctx.fillStyle=C.apricot; ctx.globalAlpha=0.55; ctx.fill(); ctx.globalAlpha=1; ctx.strokeStyle=C.ink; ctx.lineWidth=cp?0.7:1.2; ctx.stroke(); }
+    ctx.restore(); curve(ctx,Q.f,x0,x1,X,Y,C.terra,cp?2:3,null,fr.clip);
+    for(let k=0;k<=n;k++){ const u=Q.a+k*hh; circle(ctx,X(u),Y(Q.f(u)),cp?2:4,C.terra,C.ink,1); }
+    if(!cp){ const est=trap(Q.f,Q.a,Q.b,n); text(ctx,`y = ${Q.fs}, ${n} strip${n>1?"s":""}, h = ${dn(hh,3)}`,fr.L+24,fr.T+18,C.terra,F(14,800),"left"); text(ctx,`estimate ${dn(est,4)}, exact ${dn(Q.exact,4)}`,fr.L+24,fr.T+38,C.ink,F(14,800),"left"); } } }
+// Average value
+const AV = [
+  {t:"x²", f:x=>x*x, F:x=>x**3/3, a:0, b:3, xa:-2, xb:4, v:[-2.2,4.2,-1.5,16.5]},
+  {t:"sin x", f:Math.sin, F:x=>-Math.cos(x), a:0, b:3.15, xa:-3.1, xb:6.3, v:[-3.4,6.6,-1.5,1.5]},
+  {t:"6x − x²", f:x=>6*x-x*x, F:x=>3*x*x-x**3/3, a:0, b:6, xa:-1, xb:7, v:[-1.2,7.2,-8,10]},
+  {t:"eˣ", f:Math.exp, F:Math.exp, a:0, b:1, xa:-1, xb:2.2, v:[-1.2,2.4,-0.5,9.5]},
+];
+function drawAV(ctx,w,h,o){ const Q=AV[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, lo=Math.min(o.a,o.b), hi=Math.max(o.a,o.b);
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[]}), X=fr.X, Y=fr.Y;
+  if(hi-lo>0.04){ const avg=(Q.F(hi)-Q.F(lo))/(hi-lo); shade(ctx,fr,Q.f,zero,lo,hi,C.sage,C.sage,0.3);
+    ctx.fillStyle=C.apricot; ctx.globalAlpha=0.3; ctx.fillRect(X(lo),Math.min(Y(0),Y(avg)),X(hi)-X(lo),Math.abs(Y(avg)-Y(0))); ctx.globalAlpha=1;
+    ctx.strokeStyle=C.warn; ctx.lineWidth=cp?1.5:2.5; ctx.setLineDash([7,5]); ctx.strokeRect(X(lo),Math.min(Y(0),Y(avg)),X(hi)-X(lo),Math.abs(Y(avg)-Y(0))); ctx.setLineDash([]);
+    if(!cp) text(ctx,`average ${dn(avg,3)}`,X(hi)+6,Y(avg)+4,C.warn,F(13,800),X(hi)>w-120?"right":"left"); }
+  curve(ctx,Q.f,x0,x1,X,Y,C.terra,cp?2:3,null,fr.clip);
+  if(!cp) text(ctx,`y = ${Q.t} on [${dn(lo)}, ${dn(hi)}]`,fr.L+24,fr.T+18,C.terra,F(15,800),"left"); }
+
+/* ================= ROUTER ================= */
+const VIEWS = ["overview","learn","labs","mindmap","infographics","flashcards","quiz","exam","glossary","formulae"];
+let view = "overview", lab = "anti", curTopic = null;
+function show(v, opts={}){
+  if(!VIEWS.includes(v)) v="overview";
+  view=v;
+  document.querySelectorAll(".view").forEach(s=>s.hidden = s.dataset.view!==v);
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on", a.dataset.v===v));
+  const on=document.querySelector("#tabs a.on"); if(on) on.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!opts.keepScroll) window.scrollTo(0,0);
+  if(v==="labs") showLab(lab);
+  if(v==="mindmap") drawMindMap();
+  if(v==="overview") refreshStats();
+  fitVisible();
+  markTopics();
+  document.body.classList.remove("menu");
+}
+function showLab(id){
+  lab=id; curTopic=id;
+  document.querySelectorAll(".lab").forEach(l=>l.hidden = l.dataset.lab!==id);
+  document.querySelectorAll("#labTabs button").forEach(b=>b.classList.toggle("on", b.dataset.lab===id));
+  fitVisible();
+  markTopics();
+}
+function fitVisible(){ sims.forEach(s=>{ if(s.el.offsetParent) s.fit(); }); }
+function goTopic(id){
+  curTopic=id;
+  if(view==="labs") showLab(id);
+  else if(view==="flashcards") fcSetFilter(id);
+  else if(view==="quiz") qzStart(id);
+  else { if(view!=="learn") show("learn"); const el=$("l-"+id); if(el) el.scrollIntoView({behavior: reduce?"auto":"smooth"}); }
+  markTopics(); document.body.classList.remove("menu");
+}
+function markTopics(){ document.querySelectorAll("#topicList button").forEach(b=>b.classList.toggle("on", b.dataset.t===curTopic && ["labs","learn","flashcards","quiz"].includes(view))); }
+$("topicList").innerHTML = TOPICS.map(t=>`<button data-t="${t.id}">${svg(t.id)}${t.name}</button>`).join("");
+$("topicList").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) goTopic(b.dataset.t); });
+$("labTabs").innerHTML = TOPICS.map(t=>`<button data-lab="${t.id}">${svg(t.id)}${t.name}</button>`).join("");
+$("labTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) showLab(b.dataset.lab); });
+$("tabs").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; e.preventDefault(); history.replaceState(null,"","#"+a.dataset.v); show(a.dataset.v); });
+document.addEventListener("click",e=>{ const g=e.target.closest("[data-go]"); if(!g) return; const v=g.dataset.go; if(g.dataset.lab){ lab=g.dataset.lab; } if(g.dataset.topic){ curTopic=g.dataset.topic; } history.replaceState(null,"","#"+v); show(v); if(v==="learn"&&g.dataset.topic){ const el=$("l-"+g.dataset.topic); if(el) setTimeout(()=>el.scrollIntoView(),30); } if(v==="flashcards"&&g.dataset.topic) fcSetFilter(g.dataset.topic); });
+$("menuBtn").addEventListener("click",()=>document.body.classList.toggle("menu"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("menu"));
+
+/* ================= OVERVIEW ================= */
+$("topicCards").innerHTML = TOPICS.map(t=>`<div class="panel tcard"><div class="ico" style="background:${t.tint}">${svg(t.id)}</div><h3>${t.name}</h3><p>${t.short}</p><div class="row"><button data-go="learn" data-topic="${t.id}">Learn</button><button data-go="labs" data-lab="${t.id}">Lab</button><button data-go="flashcards" data-topic="${t.id}">Cards</button></div></div>`).join("");
+$("loList").innerHTML = LO.map(([t,s],i)=>`<li><label><input type="checkbox" id="lo${i}"><span class="mono">${i+1}</span><span>${s} <small style="color:var(--muted)">· ${LO_HEAD[t]}</small></span></label></li>`).join("");
+const loState=store.get("lrm15-lo",{});
+LO.forEach((x,i)=>{ const id="lo"+i; $(id).checked=!!loState[id]; $(id).addEventListener("change",()=>{ loState[id]=$(id).checked; store.set("lrm15-lo",loState); refreshStats(); }); });
+function refreshStats(){
+  const lo=LO.filter((x,i)=>$("lo"+i).checked).length; $("stLO").textContent=`${lo}/${LO.length}`; $("stLOb").style.width=(lo/LO.length*100)+"%";
+  const kn=Object.keys(fcKnown).length; $("stFC").textContent=`${kn}/${CARDS.length}`; $("stFCb").style.width=(kn/CARDS.length*100)+"%";
+  const best=store.get("lrm15-best",null); $("stQZ").textContent= best==null? "–" : best+"%"; $("stQZb").style.width=(best||0)+"%";
+}
+let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  anti:{ vis:[["iv",{L:"an",i:0,x:1,C:0,family:true}]], cap:"x² + C for C = −3 … 3: all parallel, all with slope 2x.",
+    keys:[["undo","Integration undoes differentiation."],["+ C","Any constant differentiates to 0, so add + C."],["check","Differentiate your answer: you should get f back."]],
+    f:"∫ f(x) dx = F(x) + C", mistake:"Forgetting + C on an indefinite integral." },
+  power:{ vis:[["iv",{L:"pw",i:0,x:1.2}]], cap:"x² (orange) and x³/3 (green): the slope of the green curve is the height of the orange one.",
+    keys:[["+1, ÷","Add 1 to the power, divide by the new power."],["term by term","Integrate sums one term at a time."],["powers first","√x = x^½, 1/x² = x⁻²."]],
+    f:"∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C", mistake:"Multiplying by the new power instead of dividing." },
+  expt:{ vis:[["iv",{L:"et",i:2,x:1}]], cap:"∫ sin x dx = −cos x + C: the green curve's slope is sin x.",
+    keys:[["e^(kx)","÷ k: ∫ e^(kx) dx = (1/k)e^(kx) + C."],["sin, cos","∫ sin = −cos, ∫ cos = sin (÷ k)."],["1/x","∫ (1/x) dx = ln x + C."]],
+    f:"∫ e^(kx) dx = (1/k)e^(kx) + C", mistake:"Writing ∫ e^(3x) dx = 3e^(3x): it's (1/3)e^(3x)." },
+  defint:{ vis:[["di",{i:1,a:-2,b:2}]], cap:"∫ (x³ − 4x) dx from −2 to 2 is 0: the red part below cancels the green part above.",
+    keys:[["[F]","Integrate, put in square brackets with the limits."],["top − bottom","F(b) − F(a)."],["no + C","It cancels in the subtraction."]],
+    f:"∫ₐᵇ f(x) dx = F(b) − F(a)", mistake:"Doing F(a) − F(b), which flips the sign." },
+  area:{ vis:[["ar",{i:2,n:0}]], cap:"x² − 2x from 0 to 3: integral 0, but area 4/3 + 4/3 = 8/3.",
+    keys:[["sketch","Find where the graph crosses the x-axis."],["split","Integrate each piece separately."],["add sizes","Take the size of each piece and add."]],
+    f:"area = Σ |∫ each piece|", mistake:"Integrating straight across a root, so the pieces cancel." },
+  between:{ vis:[["bt",{i:0,n:6}]], cap:"Between y = x + 2 and y = x²: they meet at −1 and 2; area 4.5.",
+    keys:[["meet","Solve the two equations together for the limits."],["top − bottom","∫ (upper − lower) dx."],["trapezoidal","(h/2)[first + last + 2(rest)]."]],
+    f:"A = ∫ₐᵇ (top − bottom) dx", mistake:"Using top − bottom the wrong way round, giving a negative area." },
+  average:{ vis:[["av",{i:0,a:0,b:3}]], cap:"x² on [0, 3]: area 9, width 3, so the average height is 3.",
+    keys:[["area ÷ width","Average = integral ÷ (b − a)."],["rectangle","Same area as the region under the curve."],["between","It lies between the smallest and largest values."]],
+    f:"avg = 1/(b − a) ∫ₐᵇ f(x) dx", mistake:"Averaging f(a) and f(b) instead of integrating." },
+};
+$("learnList").innerHTML = TOPICS.map(t=>{ const L=LEARN[t.id];
+  const vis = L.vis.map((v,k)=>`<canvas class="mini" data-learn="${t.id}" data-k="${k}"></canvas>`).join("");
+  return `<article class="panel lcard" id="l-${t.id}">
+    <div class="vis"><div style="display:grid;gap:8px">${vis}</div><p class="cap">${L.cap}</p></div>
+    <div class="txt"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:${t.tint};color:#3b2b21">${svg(t.id,'width="24" height="24"')}</div><h2 style="font-size:1.5rem">${t.name}</h2></div>
+      <ul class="keys">${L.keys.map(([k,s])=>`<li><i style="background:${t.tint}">${k}</i><span>${autoLink(s)}</span></li>`).join("")}</ul>
+      <div><span class="formula">${L.f}</span></div>
+      <div class="mistake"><b>✕</b><span><b style="color:var(--bad)">Common mistake:</b> ${autoLink(L.mistake)}</span></div>
+      <div class="btns"><button class="primary" data-go="labs" data-lab="${t.id}">Open the lab</button><button data-go="flashcards" data-topic="${t.id}">Flashcards</button></div>
+    </div></article>`; }).join("");
+
+/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["power","Standard integrals","var(--sage)",["xⁿ → xⁿ⁺¹/(n + 1)  (n ≠ −1)","1/x → ln x","e^(kx) → (1/k)e^(kx)","sin kx → −(1/k) cos kx","cos kx → (1/k) sin kx"]],
+  ["area","Area recipe","var(--apricot)",["Sketch the graph(s)","Find where they cross (the limits)","Integrate each piece: top − bottom","Area is the size of each piece, added","Trapezoidal rule when you can't integrate"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,4,8,16].map(n=>{ const v=trap(Math.exp,0,2,n); return `<div class="barrow"><span><b>${n} strip${n>1?"s":""}</b></span><div class="track"><i style="width:${(v/8.4*100).toFixed(1)}%;background:var(--${n===16?"terra":"sage"})"></i></div><span class="v">${dn(v,3)} (error ${dn(v-(E*E-1),3)})</span></div>`; }).join("") + `<p class="result">The curve bends upwards, so the straight tops of the trapezia sit above it and the estimate is too big. Doubling the strips cuts the error to about a quarter.</p>`;
+const AROUND = [
+  ["phone","Distance from speed","Integrate velocity to get distance travelled: a car's trip computer does this.",[["Physics","real"]],"var(--blush)"],
+  ["bridge","Engineering","Areas, volumes and the total load on a beam are all integrals.",[["Areas","neutral"]],"var(--apricot)"],
+  ["chart","Economics","Total cost from marginal cost; consumer surplus is an area between curves.",[["Between curves","neutral"]],"var(--sage)"],
+  ["pin","Medicine","The total dose a patient receives is the area under the concentration graph.",[["Area","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"anti",label:"Antiderivatives",col:"var(--blush)",leaves:[["Undo","f′ backwards."],["+ C","A family."]]},
+  {id:"power",label:"Powers",col:"var(--apricot)",leaves:[["+1, ÷","New power."],["x^½","Roots."]]},
+  {id:"expt",label:"e and trig",col:"var(--sage)",leaves:[["÷ k","e^(kx)."],["−cos","∫ sin."]]},
+  {id:"defint",label:"Definite integrals",col:"var(--cream)",leaves:[["F(b) − F(a)","A number."],["No C","Cancels."]]},
+  {id:"area",label:"Area",col:"var(--blush)",leaves:[["Split","At roots."],["Size","Never negative."]]},
+  {id:"between",label:"Between, trapezia",col:"var(--apricot)",leaves:[["Top − bottom","Meet points."],["h/2","Strips."]]},
+  {id:"average",label:"Average value",col:"var(--sage)",leaves:[["÷ (b − a)","Area ÷ width."],["Rectangle","Same area."]]},
+];
+let mmSel = {b:0,l:-1};
+function drawMindMap(){
+  const S=$("mm"), cx=550, cy=390, R1=200; let out="";
+  const nodes=[];
+  MM.forEach((b,k)=>{
+    const a=-Math.PI/2 + k*(2*Math.PI/MM.length);
+    const bx=cx+Math.cos(a)*R1*1.3, by=cy+Math.sin(a)*R1*0.85;
+    out+=`<path class="link" d="M${cx},${cy} Q${(cx+bx)/2+Math.sin(a)*30},${(cy+by)/2-Math.cos(a)*30} ${bx},${by}" stroke="${b.col}"/>`;
+    const n=b.leaves.length, side=Math.abs(Math.cos(a))>0.3;
+    b.leaves.forEach((lf,j)=>{
+      const off=j-(n-1)/2;
+      const lx = side? bx+Math.sign(Math.cos(a))*200 : bx+off*150;
+      const ly = side? by+off*40+Math.sin(a)*34 :by+Math.sign(Math.sin(a))*(78+(j%2)*40);
+      out+=`<path class="link" d="M${bx},${by} L${lx},${ly}" stroke="${b.col}" stroke-width="2" opacity=".85"/>`;
+      nodes.push({x:lx,y:ly,t:lf[0],b:k,l:j,cls:""});
+    });
+    nodes.push({x:bx,y:by,t:b.label,b:k,l:-1,cls:"branch",col:b.col});
+  });
+  nodes.forEach(nd=>{
+    const fs = nd.cls==="branch"?17:14, wdt = Math.max(60, nd.t.length*(fs*0.56)+24), ht = nd.cls==="branch"?42:32;
+    const x=Math.max(wdt/2+4,Math.min(1100-wdt/2-4,nd.x)), y=Math.max(ht/2+4,Math.min(776-ht/2,nd.y));
+    const sel = mmSel.b===nd.b && mmSel.l===nd.l;
+    const fill = nd.cls==="branch"? nd.col : "var(--surface)";
+    const stroke = nd.cls==="branch"? nd.col : MM[nd.b].col;
+    out+=`<g class="node ${nd.cls}${sel?" sel":""}" tabindex="0" role="button" data-b="${nd.b}" data-l="${nd.l}"><rect x="${x-wdt/2}" y="${y-ht/2}" width="${wdt}" height="${ht}" rx="${ht/2}" fill="${fill}" stroke="${stroke}"/><text x="${x}" y="${y+5}" text-anchor="middle">${nd.t}</text></g>`;
+  });
+  out+=`<g class="node center"><circle cx="${cx}" cy="${cy}" r="78" fill="var(--terra)"/><text x="${cx}" y="${cy-4}" text-anchor="middle">Integral</text><text x="${cx}" y="${cy+22}" text-anchor="middle">calculus</text></g>`;
+  S.innerHTML=out; mmDetail();
+}
+function mmDetail(){
+  const b=MM[mmSel.b], t=TOPICS.find(x=>x.id===b.id);
+  const title = mmSel.l<0? b.label : b.leaves[mmSel.l][0];
+  const body = mmSel.l<0? t.short + " Tap a smaller bubble for detail." : b.leaves[mmSel.l][1];
+  $("mmDetail").innerHTML = `<div class="ico" style="background:${b.col}">${svg(b.id)}</div><div><p class="eyebrow">${b.label}</p><h3 style="font-size:1.25rem">${title}</h3><p style="color:var(--muted)">${body}</p></div><button class="primary" data-go="labs" data-lab="${b.id}">Try the lab</button>`;
+}
+$("mm").addEventListener("click",e=>{ const g=e.target.closest(".node[data-b]"); if(!g) return; mmSel={b:+g.dataset.b,l:+g.dataset.l}; drawMindMap(); });
+$("mm").addEventListener("keydown",e=>{ if(e.key!=="Enter"&&e.key!==" ") return; const g=e.target.closest(".node[data-b]"); if(!g) return; e.preventDefault(); mmSel={b:+g.dataset.b,l:+g.dataset.l}; drawMindMap(); });
+
+/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["anti","Why add + C?","Any constant differentiates to 0, so there's a whole family of antiderivatives."],
+  ["anti","f′(x) = 2x and f(0) = 3. f(x)?","x² + 3."],
+  ["power","∫ x⁴ dx?","x⁵/5 + C."],
+  ["power","∫ 6x² dx?","2x³ + C."],
+  ["power","∫ √x dx?","(2/3)x^(3/2) + C."],
+  ["power","∫ 1/x³ dx?","−1/(2x²) + C."],
+  ["expt","∫ e^(4x) dx?","(1/4)e^(4x) + C."],
+  ["expt","∫ cos 3x dx?","(1/3) sin 3x + C."],
+  ["expt","∫ sin x dx?","−cos x + C."],
+  ["expt","∫ (1/x) dx?","ln x + C."],
+  ["defint","∫₀² 3x² dx?","[x³]₀² = 8."],
+  ["defint","∫₀^π sin x dx?","[−cos x]₀^π = 1 + 1 = 2."],
+  ["area","Area between y = x² − 1 and the x-axis from −1 to 1?","|∫| = 4/3."],
+  ["between","Area between curves formula?","∫ (top − bottom) dx between the meeting points."],
+  ["between","Trapezoidal rule?","(h/2)[first + last + 2(the rest)]."],
+  ["average","Average of x² on [0, 3]?","9 ÷ 3 = 3."],
+];
+let fcKnown = store.get("lrm15-fc",{}), fcFilter="all", fcOnlyUnknown=false, fcOrder=[], fcIdx=0;
+$("fcFilter").innerHTML = `<button data-f="all">All topics</button>` + TOPICS.map(t=>`<button data-f="${t.id}">${t.name}</button>`).join("");
+$("fcFilter").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) fcSetFilter(b.dataset.f); });
+function fcSetFilter(f){ fcFilter=f; curTopic = f==="all"? null : f; fcBuild(); markTopics(); }
+function fcBuild(){
+  fcOrder = CARDS.map((c,k)=>k).filter(k=>(fcFilter==="all"||CARDS[k][0]===fcFilter) && (!fcOnlyUnknown || !fcKnown[k]));
+  fcIdx=0; document.querySelectorAll("#fcFilter button").forEach(b=>b.classList.toggle("on", b.dataset.f===fcFilter));
+  $("fcUnknown").setAttribute("aria-pressed", fcOnlyUnknown); fcRender();
+}
+function fcRender(){
+  $("fcCard").classList.remove("flip");
+  if(!fcOrder.length){ $("fcTag").textContent="Done"; $("fcQ").textContent="You know every card in this set."; $("fcA").textContent="Reset progress or pick another topic."; $("fcTag2").textContent="Done"; $("fcMeta").textContent=""; return; }
+  const k=fcOrder[fcIdx], [t,q,a]=CARDS[k];
+  setTimeout(()=>{ $("fcA").textContent=a; $("fcTag2").textContent=tname(t); }, reduce?0:200);
+  $("fcTag").textContent=tname(t); $("fcQ").textContent=q;
+  const inSet=CARDS.filter(c=>fcFilter==="all"||c[0]===fcFilter), known=inSet.filter(c=>fcKnown[CARDS.indexOf(c)]).length;
+  $("fcMeta").textContent = `Card ${fcIdx+1} of ${fcOrder.length} · you know ${known} of ${inSet.length} in this set${fcKnown[k]?" · ✓ known":""}`;
+}
+function fcFlip(){ $("fcCard").classList.toggle("flip"); }
+function fcMove(d){ if(!fcOrder.length) return; fcIdx=(fcIdx+d+fcOrder.length)%fcOrder.length; fcRender(); }
+$("fcCard").addEventListener("click",fcFlip);
+$("fcCard").addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); fcFlip(); } });
+document.addEventListener("keydown",e=>{ if(view!=="flashcards"||e.target.tagName==="SELECT") return; if(e.key==="ArrowRight") fcMove(1); if(e.key==="ArrowLeft") fcMove(-1); if(e.key===" "&&e.target===document.body){ e.preventDefault(); fcFlip(); } });
+$("fcPrev").addEventListener("click",()=>fcMove(-1)); $("fcNext").addEventListener("click",()=>fcMove(1));
+$("fcGot").addEventListener("click",()=>{ if(!fcOrder.length) return; fcKnown[fcOrder[fcIdx]]=1; store.set("lrm15-fc",fcKnown); if(fcOnlyUnknown){ fcOrder.splice(fcIdx,1); if(fcIdx>=fcOrder.length) fcIdx=0; fcRender(); } else fcMove(1); });
+$("fcAgain").addEventListener("click",()=>{ if(!fcOrder.length) return; delete fcKnown[fcOrder[fcIdx]]; store.set("lrm15-fc",fcKnown); const k=fcOrder.splice(fcIdx,1)[0]; fcOrder.splice(Math.min(fcOrder.length, fcIdx+3),0,k); fcRender(); });
+$("fcShuffle").addEventListener("click",()=>{ for(let i=fcOrder.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]]; } fcIdx=0; fcRender(); });
+$("fcUnknown").addEventListener("click",()=>{ fcOnlyUnknown=!fcOnlyUnknown; fcBuild(); });
+$("fcReset").addEventListener("click",()=>{ fcKnown={}; store.set("lrm15-fc",fcKnown); fcBuild(); });
+fcBuild();
+
+/* ================= QUIZ ================= */
+const QUIZ = [
+  ["anti","An antiderivative of 4x³ is:",["12x²","x⁴","4x⁴","x⁴/4"],1,"x⁴ differentiates to 4x³."],
+  ["power","∫ (3x² − 4x) dx =",["x³ − 2x² + C","6x − 4 + C","3x³ − 4x² + C","x³ − 4x² + C"],0,"Term by term."],
+  ["power","∫ x^(−½) dx =",["2x^½ + C","−½x^(−3/2) + C","½x^½ + C","x^½ + C"],0,"−½ + 1 = ½; ÷ ½ = × 2."],
+  ["expt","∫ e^(2x) dx =",["2e^(2x) + C","½e^(2x) + C","e^(2x) + C","e^(2x)/x + C"],1,"÷ 2."],
+  ["expt","∫ sin 2x dx =",["−½ cos 2x + C","½ cos 2x + C","−2 cos 2x + C","cos 2x + C"],0,"−cos, ÷ 2."],
+  ["defint","∫₁³ 2x dx =",["8","9","4","6"],0,"[x²]₁³ = 9 − 1."],
+  ["defint","∫₀^(π/2) cos x dx =",["0","1","−1","π/2"],1,"[sin x] = 1 − 0."],
+  ["area","The integral of x³ − 4x from −2 to 2 is:",["8","0","−8","4"],1,"The parts cancel; the area is 8."],
+  ["between","y = x² and y = 4 meet at x =",["±2","0, 4","±4","2 only"],0,"x² = 4."],
+  ["between","The trapezoidal rule on eˣ gives an estimate that is:",["too small","too big","exact","negative"],1,"eˣ bends upwards."],
+  ["average","The average value of 2x on [0, 4] is:",["4","8","16","2"],0,"∫ = 16; ÷ 4."],
+];
+let qz = { set:[], idx:0, ans:[], topic:"all" };
+function qzStart(topic="all"){
+  qz.topic=topic; curTopic = topic==="all"? null : topic;
+  qz.set = QUIZ.map((q,k)=>k).filter(k=>topic==="all"||QUIZ[k][0]===topic);
+  for(let i=qz.set.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [qz.set[i],qz.set[j]]=[qz.set[j],qz.set[i]]; }
+  qz.idx=0; qz.ans=[]; qzRender(); markTopics();
+}
+function qzRender(){
+  const el=$("qz"), n=qz.set.length;
+  const sel = `<select id="qzTopic" aria-label="Quiz topic"><option value="all">All topics (${QUIZ.length})</option>${TOPICS.map(t=>`<option value="${t.id}" ${qz.topic===t.id?"selected":""}>${t.name}</option>`).join("")}</select>`;
+  const dots = qz.set.map((k,i)=>`<i class="${i<qz.ans.length?(qz.ans[i]?"ok":"no"):i===qz.idx?"cur":""}"></i>`).join("");
+  if(qz.idx>=n){
+    const r=qz.ans.filter(Boolean).length, pct=Math.round(r/n*100);
+    if(qz.topic==="all"){ const best=store.get("lrm15-best",null); if(best==null||pct>best) store.set("lrm15-best",pct); }
+    const circ=2*Math.PI*62;
+    el.innerHTML = `<div class="qz-top"><h2>Quiz</h2>${sel}</div><div class="panel final">
+      <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--grid)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${pct>=70?"var(--good)":pct>=40?"var(--apricot)":"var(--bad)"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${circ*pct/100} ${circ}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" style="font:700 30px ${C.fd};fill:var(--ink)">${pct}%</text></svg>
+      <h3 style="font-size:1.5rem">${r} out of ${n} correct</h3><p style="color:var(--muted)">${pct>=80?"Excellent work. You're ready for exam questions.":pct>=50?"Good start. Review the ones you missed, then try again.":"Have another look at the Learn cards and labs, then try again."}</p>
+      <div class="btns"><button class="primary" id="qzAgain">Try again</button><button data-go="flashcards">Practise with flashcards</button></div>
+      <div class="review">${qz.set.map((k,i)=>qz.ans[i]?"":`<div><b>${QUIZ[k][1]}</b><br><span style="color:var(--good)">✓ ${QUIZ[k][2][QUIZ[k][3]]}</span> · ${QUIZ[k][4]}</div>`).join("")}</div></div>`;
+    $("qzAgain").addEventListener("click",()=>qzStart(qz.topic));
+  } else {
+    const k=qz.set[qz.idx], [t,q,opts]=QUIZ[k];
+    el.innerHTML = `<div class="qz-top"><div><p class="eyebrow">Question ${qz.idx+1} of ${n}</p><h2>Quiz</h2></div>${sel}</div><div class="dots">${dots}</div>
+      <div class="panel qcard"><span class="pill t" style="justify-self:start">${tname(t)}</span><h3>${q}</h3><div class="opts">${opts.map((o,j)=>`<button data-o="${j}"><span>${"ABCD"[j]}</span>${o}</button>`).join("")}</div><div id="qzWhy"></div></div>`;
+    el.querySelector(".opts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||qz.ans.length>qz.idx) return; const j=+b.dataset.o, right=QUIZ[k][3];
+      qz.ans.push(j===right);
+      el.querySelectorAll(".opts button").forEach((x,i)=>{ if(i===right) x.classList.add("right"); else if(i===j) x.classList.add("wrong"); x.disabled=true; });
+      $("qzWhy").innerHTML = `<div class="why"><b style="color:${j===right?"var(--good)":"var(--bad)"}">${j===right?"Correct!":"Not quite."}</b> ${QUIZ[k][4]}</div><div class="btns" style="margin-top:12px"><button class="primary" id="qzNext">${qz.idx+1<n?"Next question →":"See my score"}</button><button data-go="labs" data-lab="${t}">Open the lab</button></div>`;
+      el.querySelectorAll(".dots i")[qz.idx].className = j===right?"ok":"no";
+      $("qzNext").addEventListener("click",()=>{ qz.idx++; qzRender(); }); $("qzNext").focus(); });
+  }
+  $("qzTopic").addEventListener("change",e=>qzStart(e.target.value));
+}
+qzStart("all");
+
+/* ================= GLOSSARY ================= */
+let glTopic="all", glLetter=null;
+const glFirst = g => { const c=g.t[0].normalize("NFD")[0]; return /[A-Za-z]/.test(c) ? c.toUpperCase() : "#"; };
+GLOSS.sort((a,b)=>a.t.localeCompare(b.t));
+$("glTopics").innerHTML = `<button data-t="all">All</button>` + TOPICS.map(t=>`<button data-t="${t.id}">${t.name}</button>`).join("");
+$("glTopics").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; glTopic=b.dataset.t; glLetter=null; glRender(); });
+$("glLetters").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.disabled) return; glLetter = glLetter===b.dataset.l? null : b.dataset.l; glRender(); });
+$("glSearch").addEventListener("input",()=>{ glLetter=null; glRender(); });
+function glRender(){
+  const q=$("glSearch").value.trim().toLowerCase();
+  const base=GLOSS.filter(g=>(glTopic==="all"||g.topic===glTopic) && (!q || (g.t+" "+g.aka+" "+g.d+" "+(g.f||"")).toLowerCase().includes(q)));
+  const have=new Set(base.map(glFirst));
+  $("glLetters").innerHTML = ["#",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(l=>`<button data-l="${l}" ${have.has(l)?"":"disabled"} class="${glLetter===l?"on":""}">${l}</button>`).join("");
+  document.querySelectorAll("#glTopics button").forEach(b=>b.classList.toggle("on",b.dataset.t===glTopic));
+  const list=base.filter(g=>!glLetter||glFirst(g)===glLetter);
+  $("glCount").textContent = `${list.length} term${list.length===1?"":"s"}`;
+  $("glList").innerHTML = list.length? list.map(g=>`<article class="panel gl-item" id="${g.id}"><header><h3>${g.t}</h3>${g.aka?`<span class="aka">${g.aka}</span>`:""}</header><p>${g.d}</p>${g.f?`<div><span class="formula">${g.f}</span></div>`:""}<div class="foot"><span class="pill t">${tname(g.topic)}</span><button data-go="labs" data-lab="${g.topic}">Open the lab</button></div></article>`).join("")
+    : `<div class="panel pad empty">No terms match "${$("glSearch").value.replace(/</g,"&lt;")}". Try a shorter word or pick "All".</div>`;
+}
+glRender();
+function glJump(term){
+  const g=glossBy(term); if(!g) return;
+  $("glSearch").value=""; glTopic="all"; glLetter=null; glRender();
+  history.replaceState(null,"","#glossary"); show("glossary");
+  const el=$(g.id); if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1600); }
+}
+const glPop=document.createElement("div"); glPop.id="glPop"; glPop.hidden=true; glPop.setAttribute("role","dialog"); document.body.appendChild(glPop);
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".gl");
+  if(t){ e.preventDefault(); const g=glossBy(t.dataset.g); if(!g) return;
+    glPop.innerHTML=`<b>${g.t}${g.aka?` <span style="font:500 .8rem ${C.fm};opacity:.75">(${g.aka})</span>`:""}</b><span>${g.d}</span>${g.f?`<span class="mono">${g.f}</span>`:""}<button data-gj="${g.t}">Open in glossary</button>`;
+    glPop.hidden=false; const r=t.getBoundingClientRect(), pw=glPop.offsetWidth;
+    glPop.style.left=Math.max(16,Math.min(innerWidth-pw-16,r.left))+scrollX+"px"; glPop.style.top=r.bottom+scrollY+8+"px"; return; }
+  const j=e.target.closest("[data-gj]"); if(j){ glPop.hidden=true; glJump(j.dataset.gj); return; }
+  if(!e.target.closest("#glPop")) glPop.hidden=true;
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") glPop.hidden=true; });
+
+/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Find ∫ … dx","Indefinite: integrate and add + C.","Find ∫ (4x³ − 3/x²) dx."],
+  ["Evaluate ∫ₐᵇ","Definite: a number. Use F(b) − F(a).","Evaluate ∫₀¹ e^(2x) dx."],
+  ["Find the area of the region","Sketch, find limits, integrate; split at the x-axis.","Find the area enclosed by y = x² − 4 and the x-axis."],
+  ["Find the area between the curves","Solve together for the limits; ∫ (top − bottom).","Find the area between y = x² and y = 2x."],
+  ["Use the trapezoidal rule to estimate","Set up the table of y values, h, then the formula.","Estimate the area using five strips."],
+  ["Find the average value","1/(b − a) times the integral.","Find the average value of sin x on [0, π]."],
+];
+$("cmds").innerHTML = CMDS.map(([w,m,e])=>`<div class="cmd"><b>${w}</b><p>${m}</p><em>e.g. "${e}"</em></div>`).join("");
+
+// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const polyS = terms => { let s=""; terms.filter(([c])=>c!==0).forEach(([c,p],k)=>{ const a=Math.abs(c), body=(a===1&&p>0?"":String(a))+(p===0?"":p===1?"x":"x"+spw(p)); s += k? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; };
+// terms [coef, power, denominator] → "2x³/3 − x² + 5x"
+const fracS = terms => { let s=""; terms.filter(([c])=>c!==0).forEach(([c,p,d],k)=>{ const a=Math.abs(c), g=(x,y)=>y?g(y,x%y):x, gg=g(a,d), num=a/gg, den=d/gg, body=(num===1&&p>0?"":String(num))+(p===0?"":p===1?"x":"x"+spw(p))+(den>1?"/"+den:""); s += k? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; };
+const ANG = [[PI/6,"π/6"],[PI/4,"π/4"],[PI/3,"π/3"],[PI/2,"π/2"],[PI,"π"]];
+const PTYPES = {
+  indq:{ name:"Find f from f′", gen(){ const a=3*nz(-2,2), b=2*nz(-3,3), c=rnd(-6,6), d=rnd(-9,9), k=nz(-3,3), f=x=>a/3*x**3+b/2*x*x+c*x+d, ans=f(k);
+      return { q:`f′(x) = <b>${polyS([[a,2],[b,1],[c,0]])}</b> and <b>f(0) = ${mn(d)}</b>. Find <b>f(${mn(k)})</b>.`, ans, tol:0.4, unit:"", steps:[`f(x) = ∫ (${polyS([[a,2],[b,1],[c,0]])}) dx = ${polyS([[a/3,3],[b/2,2],[c,1]])} + C`,`f(0) = C = ${mn(d)}`,`f(${mn(k)}) = ${mn(ans)}`], _df:x=>a*x*x+b*x+c, _c:d, _x:k }; } },
+  defq:{ name:"Definite integral", gen(){ const p=nz(-4,4), q=rnd(-5,5), r=rnd(-6,6); let a, b; do{ a=rnd(-2,2); b=rnd(-1,4); }while(b<=a); const Fx=x=>p*x**3/3+q*x*x/2+r*x, ans=Fx(b)-Fx(a);
+      return { q:`Evaluate <b>∫ (${polyS([[p,2],[q,1],[r,0]])}) dx</b> from <b>x = ${mn(a)}</b> to <b>x = ${mn(b)}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`F(x) = ${fracS([[p,3,3],[q,2,2],[r,1,1]])}`,`F(${mn(b)}) = ${dn(Fx(b),4)}, F(${mn(a)}) = ${dn(Fx(a),4)}`,`F(${mn(b)}) − F(${mn(a)}) = ${dn(ans,4)}`], _f:x=>p*x*x+q*x+r, _a:a, _b:b }; } },
+  etq:{ name:"e and trig", gen(){ const kind=pick(["e","sin","cos"]);
+      if(kind==="e"){ const m=pick([1,2,3,-1,-2]), k=pick([0.5,1,2]), ans=(Math.exp(m*k)-1)/m, es=m===1?"eˣ":m===-1?"e⁻ˣ":"e"+spw(m)+"ˣ";
+        return { q:`Evaluate <b>∫ ${es} dx</b> from <b>0</b> to <b>${k}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`∫ ${es} dx = ${m===1?"":"(1/"+mn(m)+")"}${es}`.replace("(1/−1)","−"),`= ${m===1?"":"(1/"+mn(m)+")"}(e^${dn(m*k)} − 1)`.replace("(1/−1)","−"),`= ${dn(ans,4)}`], _f:x=>Math.exp(m*x), _a:0, _b:k }; }
+      const m=rnd(1,3), [th,ts]=pick(ANG), sn=kind==="sin", ans= sn? (1-Math.cos(m*th))/m : Math.sin(m*th)/m, ms=m===1?"":m;
+      return { q:`Evaluate <b>∫ ${kind} ${ms}x dx</b> from <b>0</b> to <b>${ts}</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[sn?`∫ sin ${ms}x dx = −${m===1?"":"(1/"+m+") "}cos ${ms}x`:`∫ cos ${ms}x dx = ${m===1?"":"(1/"+m+") "}sin ${ms}x`, sn?`= ${m===1?"":"(1/"+m+")"}[−cos(${m===1?"":m}${ts}) + cos 0]`:`= ${m===1?"":"(1/"+m+")"}[sin(${m===1?"":m}${ts}) − sin 0]`,`= ${dn(ans,4)}`], _f:x=>sn?Math.sin(m*x):Math.cos(m*x), _a:0, _b:th }; } },
+  areaq:{ name:"Area", gen(){ if(Math.random()<0.5){ const m=rnd(1,6), ans=m**3/6;
+        return { q:`Find the area enclosed between <b>y = x²</b> and <b>y = ${m===1?"":m}x</b>, to two decimal places.`, ans, tol:0.006, unit:"units²", steps:[`x² = ${m===1?"":m}x ⇒ x(x − ${m}) = 0 ⇒ x = 0, ${m}`,`Area = ∫ (${m===1?"":m}x − x²) dx from 0 to ${m} = [${fracS([[m,2,2]])} − x³/3]`,`= ${dn(m**3/2,4)} − ${dn(m**3/3,4)} = ${dn(ans,4)}`], _top:x=>m*x, _bot:x=>x*x, _a:0, _b:m }; }
+      let p, q; do{ p=rnd(-3,2); q=rnd(p+1,5); }while(q-p>6); const ans=(q-p)**3/6, cs=polyS([[-1,2],[p+q,1],[-p*q,0]]);
+      return { q:`Find the area between <b>y = ${cs}</b> and the x-axis, to two decimal places.`, ans, tol:0.006, unit:"units²", steps:[`${cs} = −(x ${p<0?"+":"−"} ${Math.abs(p)})(x ${q<0?"+":"−"} ${Math.abs(q)}) = 0 ⇒ x = ${mn(p)}, ${mn(q)}`.replace(/\(x − 0\)/g,"x").replace(/\(x \+ 0\)/g,"x"),`Area = ∫ (${cs}) dx from ${mn(p)} to ${mn(q)} (above the axis between the roots)`,`= ${dn(ans,4)}`], _top:x=>-x*x+(p+q)*x-p*q, _bot:()=>0, _a:p, _b:q }; } },
+  trapq:{ name:"Trapezoidal rule", gen(){ const n=pick([4,5,6]), hh=pick([0.5,1,2]), x0=rnd(0,2), ys=Array.from({length:n+1},()=>rnd(1,15)), mid=ys.slice(1,-1).reduce((s,y)=>s+y,0), ans=hh/2*(ys[0]+ys[n]+2*mid);
+      const xs=ys.map((_,k)=>dn(x0+k*hh));
+      return { q:`Use the trapezoidal rule to estimate the area under the curve from these values:<br><span class="mono">x: ${xs.join(", ")}<br>y: ${ys.join(", ")}</span>`, ans, tol:0.006, unit:"units²", steps:[`h = ${hh}, ${n} strips`,`(h/2)[first + last + 2(rest)] = (${hh}/2)[${ys[0]} + ${ys[n]} + 2(${ys.slice(1,-1).join(" + ")})]`,`= ${hh/2} × ${ys[0]+ys[n]+2*mid} = ${dn(ans,4)}`], _ys:ys, _h:hh }; } },
+  avgq:{ name:"Average value", gen(){ const a=nz(-3,3), b=rnd(-6,6), c=rnd(-5,5), k=rnd(1,6), ans=a*k*k/3+b*k/2+c;
+      return { q:`Find the <b>average value</b> of <b>f(x) = ${polyS([[a,2],[b,1],[c,0]])}</b> on <b>[0, ${k}]</b>, to two decimal places.`, ans, tol:0.006, unit:"", steps:[`∫ f dx from 0 to ${k} = [${fracS([[a,3,3],[b,2,2],[c,1,1]])}] = ${dn(ans*k,4)}`,`Average = ${dn(ans*k,4)} ÷ ${k}`,`= ${dn(ans,4)}`], _f:x=>a*x*x+b*x+c, _a:0, _b:k }; } },
+};
+let pType="indq", pCur=null, pRight=0, pTried=0, pDone=false;
+$("prType").innerHTML = Object.entries(PTYPES).map(([k,v])=>`<button data-k="${k}">${v.name}</button>`).join("");
+$("prType").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; pType=b.dataset.k; pNew(); });
+function pNew(){ pCur=PTYPES[pType].gen(); pDone=false; $("pq").innerHTML=pCur.q; $("paUnit").textContent=pCur.unit; $("paIn").value=""; $("paFb").innerHTML="";
+  document.querySelectorAll("#prType button").forEach(b=>b.classList.toggle("on",b.dataset.k===pType)); }
+function pSteps(){ return `<div class="steps">${pCur.steps.map(s=>`<span>${s}</span>`).join("")}</div>`; }
+$("paCheck").addEventListener("click",()=>{
+  const raw=$("paIn").value.replace(/[^\d.,\-]/g,"").replace(/,(?=\d{3}(\D|$))/g,"").replace(",",".");
+  const x=parseFloat(raw);
+  if(!Number.isFinite(x)){ $("paFb").innerHTML=`<div class="fb no">Type a number first, for example 12.5 or 66.</div>`; return; }
+  const ok=Math.abs(x-pCur.ans) <= (pCur.tol!=null? pCur.tol : Math.max(0.051, Math.abs(pCur.ans)*0.005));
+  if(!pDone){ pTried++; if(ok) pRight++; pDone=true; }
+  $("paFb").innerHTML = ok? `<div class="fb ok"><b style="color:var(--good)">Correct!</b>${pSteps()}</div>`
+    : `<div class="fb no"><b style="color:var(--bad)">Not quite.</b> Add 1 to the power and divide by the new power, then use F(b) − F(a). Areas below the x-axis come out negative. Try again or show the solution.</div>`;
+  $("paScore").textContent=`This session: ${pRight} correct out of ${pTried}.`;
+});
+$("paIn").addEventListener("keydown",e=>{ if(e.key==="Enter") $("paCheck").click(); });
+$("paShow").addEventListener("click",()=>{ if(!pDone){ pTried++; pDone=true; $("paScore").textContent=`This session: ${pRight} correct out of ${pTried}.`; } $("paFb").innerHTML=`<div class="fb"><b>Worked solution</b>${pSteps()}</div>`; });
+$("paNext").addEventListener("click",pNew);
+pNew();
+
+// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["∫ x² dx = x³/3 + C.",1,"Power 3, divide by 3."],
+  ["∫ (1/x) dx = x⁰/0 + C.",0,"The power rule fails for n = −1: it's ln x + C."],
+  ["A definite integral needs + C.",0,"The C cancels in F(b) − F(a)."],
+  ["∫ e^(3x) dx = 3e^(3x) + C.",0,"Divide by 3: (1/3)e^(3x) + C."],
+  ["∫ cos x dx = sin x + C.",1,"sin x differentiates to cos x."],
+  ["A definite integral can be negative.",1,"When more of the area is below the x-axis."],
+  ["The area between a curve and the x-axis can be negative.",0,"Area is never negative; take the size of each piece."],
+  ["Swapping the limits changes the sign of a definite integral.",1,"F(a) − F(b) = −(F(b) − F(a))."],
+  ["The trapezoidal rule is always exact for straight lines.",1,"Each strip is exactly a trapezium."],
+  ["The average value of f on [a, b] is (f(a) + f(b))/2.",0,"It's 1/(b − a) × the integral."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Integrating", intro:"",
+    parts:[["a","Find ∫ (6x² − 4/x³ + 3√x) dx.",6,"2x³ (2) + 2/x² (2) + 2x^(3/2) + C (2)."],
+      ["b","Find ∫ (e^(2x) + sin 3x) dx.",5,"½e^(2x) (2) − (1/3) cos 3x + C (3)."],
+      ["c","The slope of a curve is f′(x) = 3x² − 2 and the curve passes through (1, 4). Find f(x).",6,"f = x³ − 2x + C (3); 1 − 2 + C = 4, C = 5 (2); f = x³ − 2x + 5 (1)."],
+      ["d","Evaluate ∫₀^(π/2) (cos x + 2x) dx.",5,"[sin x + x²] (2); 1 + π²/4 (2) ≈ 3.47 (1)."]] },
+  { title:"Areas", intro:"f(x) = x² − 4x and g(x) = x.",
+    parts:[["a","Find where the graph of f crosses the x-axis.",3,"x(x − 4) = 0: x = 0, 4 (3)."],
+      ["b","Find the area enclosed by f and the x-axis.",6,"∫₀⁴ (x² − 4x) dx = [x³/3 − 2x²] = −32/3 (4); area 32/3 (2)."],
+      ["c","Find where f and g meet.",4,"x² − 4x = x ⇒ x(x − 5) = 0: x = 0, 5 (4)."],
+      ["d","Find the area enclosed between f and g.",7,"∫₀⁵ (x − x² + 4x) dx (3) = [5x²/2 − x³/3]₀⁵ (2) = 125/6 (2)."]] },
+  { title:"Estimating and averaging", intro:"",
+    parts:[["a","Use the trapezoidal rule with 4 strips to estimate ∫₀² √(1 + x²) dx.",8,"h = 0.5 (1); y: 1, 1.118, 1.414, 1.803, 2.236 (3); 0.25[1 + 2.236 + 2(4.335)] = 2.98 (4)."],
+      ["b","Find the average value of f(x) = 6x − x² on [0, 6].",6,"∫₀⁶ = [3x² − x³/3] = 36 (4); ÷ 6 = 6 (2)."],
+      ["c","Find the average value of sin x on [0, π].",5,"∫ = 2 (3); 2/π ≈ 0.64 (2)."],
+      ["d","Explain why the trapezoidal estimate in (a) is too big.",3,"The curve bends upwards (concave up), so the straight tops lie above it (3)."]] },
+];
+$("longqs").innerHTML = LONGQ.map((L,i)=>`<article class="lq"><header><p class="eyebrow">Question ${i+1} · ${L.parts.reduce((a,p)=>a+p[2],0)} marks</p><h3>${L.title}</h3><p>${L.intro}</p></header>
+  <div class="parts">${L.parts.map(([l,q,m,ms])=>`<div class="part"><div class="q"><b>(${l})</b><span>${q}</span><span class="marks">${m} marks</span></div><details><summary>Show marking guide</summary><div class="ms">${ms}</div></details></div>`).join("")}</div></article>`).join("");
+
+// Revision checklist (red / amber / green)
+const RAG = ["Antiderivatives and + C","Integrating powers","Exponentials and trig","Definite integrals","Area under a graph","Between curves and the trapezoidal rule","Average value"];
+const ragState=store.get("lrm15-rag",{});
+function ragRender(){ $("rag").innerHTML = RAG.map((s,i)=>`<div class="ragrow"><span>${s}</span><div class="btns">${["r","a","g"].map(c=>`<button data-i="${i}" data-c="${c}" class="${ragState[i]===c?c:""}" aria-label="${{r:"Not yet",a:"Nearly",g:"Confident"}[c]}" aria-pressed="${ragState[i]===c}"></button>`).join("")}</div></div>`).join(""); }
+$("rag").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const i=b.dataset.i; ragState[i] = ragState[i]===b.dataset.c? undefined : b.dataset.c; store.set("lrm15-rag",ragState); ragRender(); });
+ragRender();
+const SKILLS = [["+1, ÷ new power","For every power of x.","Integrating powers lab"],["÷ k","For e^(kx), sin kx, cos kx.","Exponentials and trig lab"],["F(b) − F(a)","Top limit first.","Definite integrals lab"],["Split at roots","Area is never negative.","Area under a graph lab"],["Top − bottom","Between curves.","Between curves lab"]];
+const skState=store.get("lrm15-skills",{});
+$("skills").innerHTML = SKILLS.map(([t,d,w],i)=>`<label><input type="checkbox" data-i="${i}" ${skState[i]?"checked":""}><span><b>${t}</b><small>${d} Practise in: ${w}.</small></span></label>`).join("");
+$("skills").addEventListener("change",e=>{ skState[e.target.dataset.i]=e.target.checked; store.set("lrm15-skills",skState); });
+
+/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+const setRange = (id, a, b, st, key, v) => { const s=$(id); s.min=a; s.max=b; st[key]=Math.min(b,Math.max(a,v??st[key])); s.value=st[key]; };
+const CV = {};
+// integral viewers (anti, power, expt)
+const IV = {};
+function ivLab(p, key, x, family){ const st={L:key,i:0,x,C:0,family}; IV[p]=st;
+  const upd = () => { const Q=IL[key][st.i]; $(p+"Xo").textContent=dn(st.x); if(family) $(p+"Co").textContent=dn(st.C);
+    const rows=[["f(x)",Q.t],["∫ f(x) dx",Q.Fs],["How",Q.how],[`At x = ${dn(st.x)}`,`f = ${dn(Q.f(st.x),3)} = slope of F`],["Check","differentiate F to get f back"]];
+    if(family) rows.splice(3,0,["This curve",`C = ${dn(st.C)}: F(0) = ${dn(Q.F(0)+st.C,3)}`]);
+    setReadout($(p+"Out"),rows); if(CV[p]) CV[p].redraw(); };
+  btnPick(p+"Pick", IL[key].map(Q=>Q.t), st, "i", ()=>{ setRange(p+"X",IL[key][st.i].xa,IL[key][st.i].xb,st,"x"); upd(); });
+  slide([[p+"X","x"]].concat(family?[[p+"C2","C"]]:[]), st, upd);
+  setRange(p+"X",IL[key][0].xa,IL[key][0].xb,st,"x"); return upd; }
+const IUPD = [ivLab("an","an",1,true), ivLab("pw","pw",1,false), ivLab("et","et",1,false)];
+// definite integrals
+const di = {i:0,a:0,b:3};
+btnPick("diPick", DI.map(Q=>Q.t), di, "i", ()=>{ const Q=DI[di.i]; setRange("diA",Q.xa,Q.xb,di,"a",Q.a); setRange("diB",Q.xa,Q.xb,di,"b",Q.b); diUpd(); });
+function diUpd(){ const Q=DI[di.i], a=di.a, b=di.b, v=Q.F(b)-Q.F(a); $("diAo").textContent=dn(a); $("diBo").textContent=dn(b);
+  setReadout($("diOut"),[["Integral",`∫ ${Q.t} dx from ${dn(a)} to ${dn(b)}`],["Antiderivative",`F(x) = ${Q.Fs}`],["F(b) − F(a)",`${dn(Q.F(b),4)} − ${dn(Q.F(a),4)}`],["Value",dn(v,4)],["Sign",Math.abs(v)<0.001?"zero: the parts above and below cancel":v>0?"positive: more area above the x-axis":"negative: more area below the x-axis"+(b<a?" (or b < a)":"")]]); if(CV.di) CV.di.redraw(); }
+slide([["diA","a"],["diB","b"]], di, diUpd);
+setRange("diA",DI[0].xa,DI[0].xb,di,"a",DI[0].a); setRange("diB",DI[0].xa,DI[0].xb,di,"b",DI[0].b);
+// area
+const ar = {i:0,n:0};
+btnPick("arPick", AR.map(Q=>Q.t), ar, "i", ()=>arUpd());
+function arUpd(){ const Q=AR[ar.i], parts=arParts(Q), net=Q.F(Q.b)-Q.F(Q.a), tot=parts.reduce((s,p)=>s+Math.abs(p[2]),0); $("arNo").textContent=ar.n;
+  const lim=x=>Q.lab? Q.lab[[Q.a,Q.b,...Q.roots].indexOf(x)]??dn(x) : dn(x);
+  setReadout($("arOut"),[["y",Q.t],["Crosses the x-axis at",Q.roots.length? Q.roots.map(r=>"x = "+lim(r)).join(", ") : "no crossing between the limits"],...parts.map(([u,v,s])=>[`∫ from ${lim(u)} to ${lim(v)}`,`${dn(s,4)} (${s>=0?"above":"below"})`]),["Integral (net)",dn(net,4)],["Area (add sizes)",dn(tot,4)],["Rectangles",ar.n?`${ar.n}: ${dn(midSum(Q.f,Q.a,Q.b,ar.n),4)} (signed)`:"off: slide to add"]]); if(CV.ar) CV.ar.redraw(); }
+slide([["arN","n"]], ar, arUpd);
+// between curves / trapezoidal
+const bt = {i:0,n:4};
+btnPick("btPick", BT.map(Q=>Q.t), bt, "i", ()=>btUpd());
+function btUpd(){ const Q=BT[bt.i], n=bt.n; $("btNo").textContent=n;
+  if(Q.type==="bw") setReadout($("btOut"),[["Curves",`y = ${Q.fs} (top), y = ${Q.gs} (bottom)`],["They meet",Q.meet],["Area",Q.work],["Value",dn(Q.A,4)],[`${n} strips (midpoints)`,dn(midSum(u=>Q.f(u)-Q.g(u),Q.a,Q.b,n),4)]]);
+  else { const hh=(Q.b-Q.a)/n, ys=Array.from({length:n+1},(_,k)=>Q.f(Q.a+k*hh)), est=trap(Q.f,Q.a,Q.b,n);
+    setReadout($("btOut"),[["Curve",`y = ${Q.fs} from ${Q.a} to ${Q.b}`],["h",`(${Q.b} − ${Q.a}) ÷ ${n} = ${dn(hh,4)}`],["y values",ys.map(y=>dn(y,3)).join(", ")],["Estimate",`(h/2)[first + last + 2(rest)] = ${dn(est,4)}`],["Exact",`${Q.es} = ${dn(Q.exact,4)}`],["Error",`${dn(est-Q.exact,4)} (${dn(Math.abs(est-Q.exact)/Q.exact*100,2)}%)`]]); }
+  if(CV.bt) CV.bt.redraw(); }
+slide([["btN","n"]], bt, btUpd);
+// average value
+const av = {i:0,a:0,b:3};
+btnPick("avPick", AV.map(Q=>Q.t), av, "i", ()=>{ const Q=AV[av.i]; setRange("avA",Q.xa,Q.xb,av,"a",Q.a); setRange("avB",Q.xa,Q.xb,av,"b",Q.b); avUpd(); });
+function avUpd(){ const Q=AV[av.i], lo=Math.min(av.a,av.b), hi=Math.max(av.a,av.b); $("avAo").textContent=dn(av.a); $("avBo").textContent=dn(av.b);
+  if(hi-lo<0.04){ setReadout($("avOut"),[["y",Q.t],["Interval","make b different from a"]]); if(CV.av) CV.av.redraw(); return; }
+  const I=Q.F(hi)-Q.F(lo);
+  setReadout($("avOut"),[["y",Q.t],["Interval",`[${dn(lo)}, ${dn(hi)}], width ${dn(hi-lo)}`],["∫ f(x) dx",dn(I,4)],["Average value",`${dn(I,4)} ÷ ${dn(hi-lo)} = ${dn(I/(hi-lo),4)}`],["Picture","the dashed rectangle has the same area as the shaded region"]]); if(CV.av) CV.av.redraw(); }
+slide([["avA","a"],["avB","b"]], av, avUpd);
+setRange("avA",AV[0].xa,AV[0].xb,av,"a",AV[0].a); setRange("avB",AV[0].xa,AV[0].xb,av,"b",AV[0].b);
+
+/* ================= CREATE CANVASES ================= */
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const b=reduce?2:1.7+1.2*Math.sin(heroT*0.5); drawDI(s.ctx,s.w,s.h,{i:1,a:-2,b,compact:true}); }, 440);
+["an","pw","et"].forEach(p=>{ CV[p] = makeCanvas($(p+"C"), 0.58, 260, s => drawIV(s.ctx,s.w,s.h,IV[p]), 460); });
+CV.di = makeCanvas($("diC"), 0.58, 260, s => drawDI(s.ctx,s.w,s.h,di), 460);
+CV.ar = makeCanvas($("arC"), 0.58, 260, s => drawAR(s.ctx,s.w,s.h,ar), 460);
+CV.bt = makeCanvas($("btC"), 0.58, 260, s => drawBT(s.ctx,s.w,s.h,bt), 460);
+CV.av = makeCanvas($("avC"), 0.58, 260, s => drawAV(s.ctx,s.w,s.h,av), 460);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  iv:(s,o)=>drawIV(s.ctx,s.w,s.h,{...o,compact:true}), di:(s,o)=>drawDI(s.ctx,s.w,s.h,{...o,compact:true}), ar:(s,o)=>drawAR(s.ctx,s.w,s.h,{...o,compact:true}),
+  bt:(s,o)=>drawBT(s.ctx,s.w,s.h,{...o,compact:true}), av:(s,o)=>drawAV(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["di",{i:1,a:-2,b:1.5}], n2:["bt",{i:0,n:6}], n3:["bt",{i:3,n:4}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+IUPD.forEach(u=>u()); diUpd(); arUpd(); btUpd(); avUpd();
+
+/* ================= LOOP / THEME / START ================= */
+if(!reduce){ (function loop(t){ heroT=t/1000; if(view==="overview" && hero.el.offsetParent) hero.redraw(); requestAnimationFrame(loop); })(0); }
+const rerender=()=>{ readColors(); sims.forEach(s=>{ if(s.el.offsetParent) s.redraw(); else s.w=0; }); if(view==="mindmap") drawMindMap(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",rerender);
+new MutationObserver(rerender).observe(root,{attributes:true,attributeFilter:["data-theme","data-font"]});
+if(document.fonts) document.fonts.ready.then(rerender);
+const startHash = (location.hash||"").slice(1);
+show(VIEWS.includes(startHash)? startHash : "overview", {keepScroll:true});
+})();
+</script>
+

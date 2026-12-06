@@ -21,7 +21,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Done (2026-12-06) |
 | 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Done (2026-12-06) |
 | 14 | Differential Calculus II (5) | `ch14-differential-calculus-ii.html` | Done (2026-12-06) |
-| 15 | Integral Calculus (7) | `ch15-integral-calculus.html` | Not started |
+| 15 | Integral Calculus (7) | `ch15-integral-calculus.html` | Done (2026-12-06) |
 
 ## Chapter 1 contents
 
@@ -107,6 +107,10 @@ Labs: slope traced along a curve, limits closing in from both sides (holes, a ju
 
 Labs: second derivative with f′ and f″ graphs and concavity, increasing/decreasing (curve coloured by the sign of f′), turning points and points of inflection with the second derivative test, max/min problems (open box, fence by a wall, can of soup) with a live picture beside the graph, and rates of change (ripple, balloon, particle with velocity and acceleration). Trainer: second derivative, turning points, point of inflection, max/min problems, rates of change.
 
+## Chapter 15 contents
+
+Labs: antiderivative family F(x) + C with parallel tangents, integrating powers and exponential/trig/1/x functions (slope of F matches height of f), definite integrals with signed shading and movable limits, area under a graph (split at roots, net vs total area, midpoint rectangles), area between curves and the trapezoidal rule with adjustable strips and error, and average value as an equal-area rectangle. Trainer: find f from f′, definite integral, e and trig, area, trapezoidal rule, average value.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -125,3 +129,4 @@ Labs: second derivative with f′ and f″ graphs and concavity, increasing/decr
 | 2026-12-06 | Chapter 12 Complex Numbers | (same session) |
 | 2026-12-06 | Chapter 13 Differential Calculus I | (same session) |
 | 2026-12-06 | Chapter 14 Differential Calculus II | (same session) |
+| 2026-12-06 | Chapter 15 Integral Calculus | (same session) |

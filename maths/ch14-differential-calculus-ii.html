@@ -1,0 +1,1449 @@
+<title>Differential Calculus II · LC Ram</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Lexend:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a study app. Sticky top bar (brand + view tabs), course sidebar on the left (strands, then this chapter's topics),
+   one view visible at a time. Palette: terracotta, blush, apricot, cream, sage, olive. */
+:root{
+  --bg:#f7efe5; --surface:#fffaf4; --surface-2:#f2e3d2; --ink:#3b2b21; --muted:#7a6555; --line:#e4d3c0; --grid:#efe2d3;
+  --terra:#b4673f; --terra-ink:#9a5130; --blush:#dfc0aa; --apricot:#d4956a; --cream:#f2e3d2; --sage:#cacbbc; --olive:#9d9a80; --olive-ink:#6b6850;
+  --accent:var(--terra); --on-accent:#fffaf4;
+  --ray:#b4532b; --ray2:#5f6f3a; --ray3:#c9832f; --img:#946a84;
+  --glass:rgba(157,154,128,.2); --glass-edge:#8f8b6c;
+  --good:#5d7a35; --bad:#b0442a; --warn:#c08022;
+  --f-display:"Fredoka", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#211b16; --surface:#2a231d; --surface-2:#342b23; --ink:#f2e3d2; --muted:#bca996; --line:#463a30; --grid:#382e26;
+  --terra:#de8a5e; --terra-ink:#e9a079; --blush:#dfc0aa; --apricot:#e3a77c; --cream:#f2e3d2; --sage:#cacbbc; --olive:#b5b297; --olive-ink:#cacbbc;
+  --on-accent:#211b16;
+  --ray:#ec8a5c; --ray2:#b8c287; --ray3:#ebb673; --img:#d6a6c2;
+  --glass:rgba(202,203,188,.13); --glass-edge:#a9a68a;
+  --good:#a9c27a; --bad:#ef8d70; --warn:#ebb673; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#211b16; --surface:#2a231d; --surface-2:#342b23; --ink:#f2e3d2; --muted:#bca996; --line:#463a30; --grid:#382e26;
+  --terra:#de8a5e; --terra-ink:#e9a079; --blush:#dfc0aa; --apricot:#e3a77c; --cream:#f2e3d2; --sage:#cacbbc; --olive:#b5b297; --olive-ink:#cacbbc;
+  --on-accent:#211b16;
+  --ray:#ec8a5c; --ray2:#b8c287; --ray3:#ebb673; --img:#d6a6c2;
+  --glass:rgba(202,203,188,.13); --glass-edge:#a9a68a;
+  --good:#a9c27a; --bad:#ef8d70; --warn:#ebb673; color-scheme:dark;
+}
+/* Font pairings (switchable in the top bar) */
+:root[data-font="easy"]{ --f-display:"Lexend", system-ui, sans-serif; --f-body:"Lexend", system-ui, sans-serif; }
+:root[data-font="clear"]{ --f-display:"Bricolage Grotesque", system-ui, sans-serif; --f-body:"Atkinson Hyperlegible", system-ui, sans-serif; }
+:root[data-font="notebook"]{ --f-display:"Caveat", "Segoe Print", cursive; --f-body:"Nunito", system-ui, sans-serif; }
+:root[data-font="notebook"] h1, :root[data-font="notebook"] h2{ letter-spacing:0; font-size:calc(var(--hs,1)*1.25em) }
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h2{font-size:clamp(1.45rem,2.6vw,1.95rem)}
+h3{font-size:1.12rem}
+p{margin:0}
+a{color:var(--terra-ink)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2.5px solid var(--terra);outline-offset:2px;border-radius:6px}
+button,select{font:inherit}
+button{font-size:.9rem;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
+button:hover{border-color:var(--terra)}
+button.primary{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+button.ghost{background:transparent}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font-size:.9rem;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--terra)}
+[hidden]{display:none!important}
+
+/* ---------- Top bar ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--terra);display:grid;place-items:center;color:var(--on-accent);flex:none}
+.brand b{font-family:var(--f-display);font-size:1.15rem;display:block;line-height:1.1}
+.brand span{font-size:.78rem;color:var(--muted);display:block}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools label{font-size:.78rem;color:var(--muted)}
+#menuBtn{display:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tabs a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:999px}
+.tabs a svg{width:18px;height:18px}
+.tabs a:hover{color:var(--ink);background:var(--surface-2)}
+.tabs a.on{background:var(--terra);color:var(--on-accent)}
+
+/* ---------- Shell ---------- */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1360px;margin:0 auto;padding-block:22px 60px}
+.side{position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;display:grid;gap:18px;padding-right:4px}
+.side h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.topiclist{display:grid;gap:3px}
+.topiclist button{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:12px;padding:8px 10px;background:transparent;font-weight:700;font-size:.92rem;color:var(--ink)}
+.topiclist button svg{width:22px;height:22px;flex:none;color:var(--terra)}
+.topiclist button:hover{background:var(--surface-2)}
+.topiclist button.on{background:var(--blush);color:#3b2b21}
+.topiclist button.on svg{color:#9a5130}
+.course details{border-radius:12px}
+.course summary{cursor:pointer;font-weight:800;font-size:.88rem;padding:6px 8px;border-radius:10px;list-style:none;display:flex;justify-content:space-between;gap:6px}
+.course summary::-webkit-details-marker{display:none}
+.course summary::after{content:"+";color:var(--muted)}
+.course details[open] summary::after{content:"–"}
+.course summary:hover{background:var(--surface-2)}
+.course ol{list-style:none;margin:2px 0 8px;padding:0 0 0 8px;display:grid;gap:1px}
+.course li{font-size:.83rem;color:var(--muted);padding:3px 8px;border-radius:8px;display:flex;gap:8px}
+.course li .mono{font-size:.72rem;min-width:2.1em;padding-top:2px}
+.course li.here{background:var(--terra);color:var(--on-accent);font-weight:800}
+.course li.here .mono{color:var(--on-accent)}
+.soon{font-size:.72rem;color:var(--muted);padding:0 8px}
+.course li a{display:flex;gap:8px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.course li.link{color:var(--ink);font-weight:700}
+.course li.link:hover{background:var(--surface-2)}
+.scrim{display:none}
+
+/* ---------- Generic blocks ---------- */
+.view{display:grid;gap:28px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.pad{padding:20px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
+.head p{color:var(--muted);max-width:60ch}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--sage);color:#3b2b21}
+.pill.t{background:var(--blush)} .pill.a{background:var(--apricot);color:#3b2b21}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;font-weight:800;padding:3px 11px;border-radius:999px;border:1.5px solid currentColor}
+.chip.real{color:var(--good)} .chip.virtual{color:var(--img)} .chip.neutral{color:var(--muted)} .chip.alert{color:var(--bad)}
+.formula{font-family:var(--f-mono);font-size:1rem;background:var(--surface-2);border-radius:12px;padding:10px 14px;display:inline-block}
+canvas{display:block;width:100%;touch-action:none}
+
+/* ---------- Overview ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero .lede{font-size:1.1rem;color:var(--muted);margin-top:12px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.herobox{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{padding:16px 18px;display:grid;gap:6px}
+.stat b{font-family:var(--f-display);font-size:2rem;line-height:1}
+.stat span{font-size:.85rem;color:var(--muted)}
+.prog{height:8px;border-radius:999px;background:var(--grid);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--terra);border-radius:999px;transition:width .3s}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcard{padding:18px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.tcard .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#3b2b21}
+.tcard .ico svg{width:28px;height:28px}
+.tcard p{color:var(--muted);font-size:.93rem}
+.tcard .row{display:flex;gap:6px;flex-wrap:wrap}
+.tcard button{font-size:.82rem;padding:6px 12px}
+.lo-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lo-list label{display:grid;grid-template-columns:22px 3.3em minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.lo-list input{width:19px;height:19px;margin-top:3px;accent-color:var(--good)}
+.lo-list .mono{font-size:.78rem;color:var(--terra-ink);padding-top:3px}
+
+/* ---------- Learn ---------- */
+.learn{display:grid;gap:20px}
+.lcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;overflow:hidden;scroll-margin-top:130px}
+.lcard .vis{background:var(--surface-2);display:grid;gap:8px;padding:14px;align-content:center}
+.lcard .vis canvas{border-radius:12px;background:var(--surface)}
+.lcard .vis .cap{font-size:.8rem;color:var(--muted);text-align:center}
+.lcard .txt{padding:20px 22px;display:grid;gap:14px;align-content:start}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.keys li i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:var(--f-display);color:#3b2b21}
+.mistake{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.mistake b{color:var(--bad)}
+.vis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vis2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* ---------- Labs ---------- */
+.labtabs{display:flex;gap:6px;flex-wrap:wrap}
+.labtabs button{display:flex;align-items:center;gap:8px}
+.labtabs button svg{width:18px;height:18px}
+.labtabs button.on{background:var(--terra);color:var(--on-accent);border-color:var(--terra)}
+.lab{display:grid;gap:14px}
+.labhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.labhead .goal{font-size:.98rem;color:var(--muted);max-width:70ch}
+.sim{overflow:hidden}
+.sim canvas{cursor:crosshair}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px;padding:16px;border-top:1px solid var(--line);background:var(--surface-2)}
+.ctl{display:grid;gap:5px;min-width:0}
+.ctl label,.ctl .lbl{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ctl output{font-family:var(--f-mono);color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{font-size:.83rem;padding:6px 12px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.readout div{background:var(--surface);padding:10px 14px;display:grid;gap:2px}
+.readout span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.readout b{font-family:var(--f-mono);font-size:1.04rem;font-weight:600}
+.simchips{padding:12px 16px;border-top:1px solid var(--line)}
+.working{font-family:var(--f-mono);font-size:.86rem;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);overflow-x:auto;white-space:nowrap}
+.working b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+.legend button{display:flex;align-items:center;gap:7px;font-size:.8rem;padding:4px 11px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.legend button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.legend button[aria-pressed=false]{opacity:.45}
+.tries{display:flex;flex-wrap:wrap;gap:8px}
+.try{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px dashed var(--olive);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.try b{font-family:var(--f-display);color:var(--terra-ink)}
+.exp-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px}
+.screen-view{border-left:1px solid var(--line);display:grid;align-content:start;gap:8px;padding:12px;background:var(--surface-2)}
+.screen-view canvas{border-radius:10px;cursor:default}
+.meter{height:9px;border-radius:999px;background:var(--grid);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .15s}
+.datapanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.tablewrap{overflow:auto;max-height:260px;border-right:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:6px 10px;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-family:var(--f-body);font-weight:800;color:var(--muted);font-size:.75rem;position:sticky;top:0;background:var(--surface)}
+td button{padding:1px 8px;font-size:.75rem}
+.empty{padding:20px 16px;color:var(--muted);font-size:.9rem}
+.graphbox{padding:10px;display:grid;gap:6px}
+.graphbox canvas{cursor:default}
+.result{font-size:.88rem;color:var(--muted)}
+.result b{color:var(--ink);font-family:var(--f-mono)}
+
+/* ---------- Mind map ---------- */
+.mmwrap{overflow-x:auto}
+#mm{width:100%;min-width:760px;display:block}
+#mm .link{fill:none;stroke-width:3;stroke-linecap:round}
+#mm .node{cursor:pointer}
+#mm .node rect{stroke-width:1.5}
+#mm .node text{font-family:var(--f-body);fill:var(--ink);font-size:14px;font-weight:700}
+#mm .branch text{font-family:var(--f-display);font-size:17px;fill:#3b2b21}
+#mm .center text{font-family:var(--f-display);font-size:22px;fill:var(--on-accent)}
+#mm .node:hover rect,#mm .node:focus rect{stroke:var(--ink)}
+#mm .node.sel rect{stroke:var(--ink);stroke-width:2.5}
+.mmdetail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.mmdetail .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#3b2b21}
+.mmdetail .ico svg{width:26px;height:26px}
+
+/* ---------- Infographics ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.case{padding:12px;display:grid;gap:8px;align-content:start}
+.case canvas{border-radius:10px;background:var(--surface-2);cursor:default}
+.case h3{font-size:1rem}
+.case .use{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.case .use svg{width:22px;height:22px;color:var(--terra)}
+.boundary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boundary .case p{font-size:.9rem;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:.9rem}
+.barrow .track{height:22px;background:var(--grid);border-radius:8px;overflow:hidden}
+.barrow .track i{display:block;height:100%;border-radius:8px;background:var(--apricot)}
+.barrow .v{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);text-align:right}
+.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.around .panel{padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.around .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#3b2b21}
+.around .ico svg{width:30px;height:30px}
+.around p{font-size:.88rem;color:var(--muted)}
+.around .chips{margin-top:6px}
+.around .chip{font-size:.72rem;padding:2px 8px}
+
+/* ---------- Flashcards ---------- */
+.fc-wrap{display:grid;gap:16px;justify-items:center}
+.fc-filter{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fc-filter button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.deck{perspective:1400px;width:min(560px,100%);aspect-ratio:3/2;max-width:100%}
+.card3d{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card3d.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px;display:grid;align-content:center;gap:12px;text-align:center;border:1px solid var(--line);box-shadow:0 10px 30px rgba(59,43,33,.12)}
+.face.front{background:var(--surface)}
+.face.back{background:var(--blush);color:#3b2b21;transform:rotateY(180deg)}
+.face .tag{justify-self:center}
+.face h3{font-size:clamp(1.3rem,3.2vw,1.9rem)}
+.face .ans{font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.45}
+.face .hint{font-size:.78rem;color:var(--muted);position:absolute;bottom:14px;left:0;right:0}
+.face.back .hint{color:#6b5545}
+.fc-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fc-meta{font-size:.9rem;color:var(--muted);text-align:center}
+button.got{background:var(--good);border-color:var(--good);color:var(--on-accent)}
+button.again{border-color:var(--bad);color:var(--bad)}
+
+/* ---------- Quiz ---------- */
+.qz{max-width:760px;width:100%;margin:0 auto;display:grid;gap:16px}
+.qz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--grid);display:block}
+.dots i.cur{background:var(--ink)} .dots i.ok{background:var(--good)} .dots i.no{background:var(--bad)}
+.qcard{padding:24px;display:grid;gap:14px}
+.qcard h3{font-size:1.3rem}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border-radius:14px;padding:12px 14px;font-weight:700;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.opts button span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);font-family:var(--f-display)}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.why{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.final{padding:28px;display:grid;gap:14px;justify-items:center;text-align:center}
+.ring{width:150px;height:150px}
+.review{width:100%;display:grid;gap:8px;text-align:left}
+.review div{background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:.92rem}
+
+/* ---------- Formulae ---------- */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fcell{padding:18px;display:grid;gap:10px;align-content:start}
+.fcell .big{font-family:var(--f-mono);font-size:1.35rem;font-weight:600}
+.fcell dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:.88rem}
+.fcell dt{font-family:var(--f-mono);font-weight:600;color:var(--terra-ink)}
+.fcell dd{margin:0;color:var(--muted)}
+.fcell .ex{font-size:.86rem;background:var(--surface-2);border-radius:10px;padding:8px 10px;font-family:var(--f-mono)}
+footer{color:var(--muted);font-size:.84rem;display:grid;gap:4px;padding-top:10px}
+
+/* ---------- Glossary ---------- */
+.glbar{display:grid;gap:12px}
+input[type=search],input[type=text]{font:inherit;font-size:1rem;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;min-width:0}
+input:focus{outline:none;border-color:var(--terra)}
+#glTopics button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters button{width:32px;height:32px;padding:0;border-radius:9px;font-size:.85rem}
+.letters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.letters button:disabled{opacity:.3;cursor:default}
+.gllist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gl-item{padding:16px 18px;display:grid;gap:8px;align-content:start;scroll-margin-top:130px}
+.gl-item header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.gl-item h3{font-size:1.2rem}
+.gl-item .aka{font-family:var(--f-mono);font-size:.78rem;color:var(--terra-ink)}
+.gl-item p{font-size:.95rem}
+.gl-item .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gl-item .foot button{font-size:.78rem;padding:4px 10px}
+.gl-item.flash{outline:3px solid var(--apricot)}
+.gl{all:unset;cursor:help;border-bottom:2px dotted var(--terra);font-weight:800;color:inherit}
+.gl:focus-visible{outline:2px solid var(--terra)}
+#glPop{position:absolute;z-index:50;max-width:min(340px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.25);display:grid;gap:6px}
+#glPop b{font-family:var(--f-display);font-size:1.05rem}
+#glPop button{justify-self:start;font-size:.78rem;padding:3px 10px;background:transparent;color:var(--bg);border-color:var(--bg)}
+
+/* ---------- Exam prep ---------- */
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.donutbox{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.donut{width:150px;height:150px}
+.dn1{font:700 24px var(--f-display);fill:var(--ink)} .dn2{font:600 11px var(--f-body);fill:var(--muted)}
+.splits{display:grid;gap:12px}
+.splits>div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.splits i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.splits p{font-size:.88rem;color:var(--muted)}
+.tips{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:.94rem}
+.cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmd{background:var(--surface-2);border-radius:14px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.cmd b{font-family:var(--f-display);font-size:1.1rem;color:var(--terra-ink)}
+.cmd p{font-size:.88rem}
+.cmd em{font-style:normal;font-size:.82rem;color:var(--muted)}
+.practice,.predict{display:grid;gap:12px}
+#prType button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.pq{font-size:1.08rem;background:var(--surface-2);border-radius:14px;padding:14px 16px;min-height:72px}
+.pa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pa input{flex:1 1 140px;width:auto}
+.fb{border-radius:12px;padding:12px 14px;font-size:.94rem;display:grid;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,var(--surface))}
+.fb.no{background:color-mix(in srgb,var(--bad) 13%,var(--surface))}
+.fb .steps{font-family:var(--f-mono);font-size:.86rem;display:grid;gap:2px;overflow-x:auto}
+.predict canvas{border-radius:12px;background:var(--surface-2);cursor:default}
+.predopts{display:grid;gap:8px}
+.predopts button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.longqs{display:grid;gap:14px}
+.lq{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lq>header{background:var(--surface-2);padding:14px 16px;display:grid;gap:6px}
+.lq table{font-size:.86rem;width:auto}
+.lq .parts{display:grid}
+.lq .part{padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.lq .part .q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.lq .part .q b{font-family:var(--f-display)}
+.lq .marks{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.lq details summary{font-size:.86rem;font-weight:800;color:var(--terra-ink);cursor:pointer}
+.lq .ms{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:6px;display:grid;gap:4px}
+.rag,.skills{display:grid;gap:6px}
+.ragrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+.ragrow .btns button{width:30px;height:30px;padding:0;border-radius:50%}
+.ragrow button[data-c="r"]{border-color:var(--bad)} .ragrow button[data-c="a"]{border-color:var(--warn)} .ragrow button[data-c="g"]{border-color:var(--good)}
+.ragrow button.r{background:var(--bad);border-color:var(--bad)} .ragrow button.a{background:var(--warn);border-color:var(--warn)} .ragrow button.g{background:var(--good);border-color:var(--good)}
+.skills label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.92rem;cursor:pointer}
+.skills input{width:18px;height:18px;margin-top:2px;accent-color:var(--good)}
+.skills small{display:block;color:var(--muted);font-size:.82rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){ .topics,.cases,.around,.cmds{grid-template-columns:repeat(2,minmax(0,1fr))} .exgrid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:680px){ .gllist,.cmds{grid-template-columns:minmax(0,1fr)} .donutbox{grid-template-columns:minmax(0,1fr);justify-items:center} }
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  #menuBtn{display:inline-flex}
+  .side{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);max-height:none;z-index:40;background:var(--surface);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 24px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s}
+  body.menu .side{transform:none}
+  body.menu .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(33,27,22,.4)}
+  .hero,.lcard{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .topics,.cases,.around,.boundary,.stats{grid-template-columns:minmax(0,1fr)}
+  .exp-grid{grid-template-columns:minmax(0,1fr)}
+  .screen-view{border-left:0;border-top:1px solid var(--line);grid-template-columns:110px minmax(0,1fr);align-items:center}
+  .datapanel{grid-template-columns:minmax(0,1fr)}
+  .tablewrap{border-right:0;border-bottom:1px solid var(--line)}
+  .barrow{grid-template-columns:90px minmax(0,1fr);}
+  .barrow .v{grid-column:2;text-align:left;margin-top:-6px}
+  .mmdetail{grid-template-columns:auto minmax(0,1fr)}
+  .mmdetail button{grid-column:1/-1}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.course li a{display:flex;gap:8px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.course li.link{color:var(--ink);font-weight:700}
+.course li.link:hover{background:var(--surface-2)}
+.sh-card{display:grid;gap:8px;padding:16px;align-content:start}
+.sh-card .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#3b2b21}
+.sh-card .ico svg{width:24px;height:24px}
+.sh-card p{font-size:.9rem;margin:0}
+.sh-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;gap:3px}
+.fbbox{padding:0 16px 14px}
+.predopts .btns button{min-width:100px}
+.ctl button[disabled]{opacity:.5}
+</style>
+
+<!-- ================= TOP BAR ================= -->
+<!--subj-nav--><style id="subj-css">
+.subj{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0;margin-right:auto}
+.subj::-webkit-scrollbar{display:none}
+.subj a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
+.subj a:hover{color:var(--ink);background:var(--surface-2)}
+.subj a.on{color:var(--ink);background:color-mix(in srgb,var(--terra) 16%,transparent);border-color:color-mix(in srgb,var(--terra) 40%,transparent)}
+@media (max-width:1180px){.subj{order:3;flex-basis:100%;margin-right:0}}
+</style><!--/subj-nav-->
+<header class="top">
+  <div class="gut">
+    <div class="brandrow" style="max-width:1360px;margin:0 auto">
+      <div class="brand">
+        <button id="menuBtn" class="ghost" aria-label="Open course menu" style="padding:6px 10px">☰</button>
+        <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 01-14.3 4.9M4 12a8 8 0 0114.3-4.9"/><path d="M18 3v4.5h-4.5M6 21v-4.5h4.5"/></svg></div>
+        <div style="min-width:0"><b>Differential Calculus II</b><span>LC Ram Maths · Chapter 14</span></div>
+      </div>
+      
+      
+      
+      <!--subj-nav--><nav class="subj" aria-label="Subjects"><a href="../index.html">Home</a><a href="../physics/index.html">Physics</a><a href="../maths/index.html" class="on" aria-current="page">Maths</a><a href="../applied-maths/index.html">Applied Maths</a></nav><!--/subj-nav-->
+      <div class="tools">
+        <label for="fontSel">Font</label>
+        <select id="fontSel">
+          <option value="playful">Playful: Fredoka + Nunito</option>
+          <option value="easy">Easy-read: Lexend</option>
+          <option value="clear">Clear: Bricolage + Atkinson</option>
+          <option value="notebook">Notebook: Caveat + Nunito</option>
+        </select>
+        <button id="themeBtn" class="ghost" aria-label="Change colour theme" title="Theme">◐ <span id="themeLbl">Auto</span></button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Views" style="max-width:1360px;margin:0 auto">
+      <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Overview</a>
+      <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Learn</a>
+      <a href="#labs" data-v="labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4 19a1 1 0 001 2h14a1 1 0 001-2l-6-10V3"/></svg>Labs</a>
+      <a href="#mindmap" data-v="mindmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>Mind map</a>
+      <a href="#infographics" data-v="infographics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Infographics</a>
+      <a href="#flashcards" data-v="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/></svg>Flashcards</a>
+      <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Quiz</a>
+      <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 13l2 2 4-4"/></svg>Exam prep</a>
+      <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h6M8 13h4"/></svg>Glossary</a>
+      <a href="#formulae" data-v="formulae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Formulae</a>
+    </nav>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="gut">
+<div class="shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+      <details><summary>1 · Algebra I</summary><ol><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.1</span>Expressions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.2</span>Factorising</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.3</span>Algebraic Fractions I: Addition and Subtraction</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.4</span>Algebraic Fractions II: Multiplication and Division</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.5</span>Binomial Expansions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.6</span>Long Division in Algebra</a></li></ol></details>
+      <details><summary>2 · Algebra II</summary><ol><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.1</span>Solving Linear Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.2</span>Solving Simultaneous Linear Equations in Two Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.3</span>Solving Simultaneous Equations in Three Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.4</span>Solving Quadratic Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.5</span>Simultaneous Equations: One Linear and One Non-Linear</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.6</span>The Factor Theorem</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.7</span>Manipulation of Formulae</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.8</span>Unknown Coefficients</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.9</span>Problem Solving Using Algebra</a></li></ol></details>
+      <details><summary>3 · Algebra III</summary><ol><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.1</span>Surd Equations</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.2</span>Linear Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.3</span>Quadratic and Rational Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.4</span>Absolute Value (Modulus)</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.5</span>Inequalities: Proofs</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.6</span>Discriminants</a></li></ol></details>
+      <details><summary>4 · Length, Area and Volume</summary><ol><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.1</span>Two-Dimensional (2D) Shapes</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.2</span>Rectangular Solids and Prisms</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.3</span>Cylinders, Cones, Spheres and Hemispheres</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.4</span>Trapezoidal Rule</a></li></ol></details>
+      <details><summary>5 · Real Numbers</summary><ol><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.1</span>Introduction</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.2</span>Factors, Multiples and Prime Factors</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.3</span>Integers and Rational Numbers</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.4</span>Irrational Numbers</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.5</span>Rounding and Significant Figures</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.6</span>Orders of Magnitude and Scientific Notation</a></li></ol></details>
+      <details><summary>6 · Functions</summary><ol><li class="link"><a href="ch6-functions.html"><span class="mono">6.1</span>Introduction</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.2</span>Functions as Mappings from One Set to Another</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.3</span>Composite Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.4</span>Linear and Quadratic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.5</span>Expressing Quadratic Functions in Completed Square Form (Vertex Form)</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.6</span>Cubic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.7</span>Exponential Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.8</span>Graphing Logarithmic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.9</span>Injective, Surjective and Bijective Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.10</span>Inverse Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.11</span>Graphs of Functions and their Inverses</a></li></ol></details>
+      <details><summary>7 · Indices and Logarithms</summary><ol><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.1</span>Indices (Exponents)</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.2</span>Laws of Indices (Exponents)</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.3</span>Equations with x as an Index</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.4</span>Surds</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.5</span>Logarithms</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.6</span>Using Logarithms to Solve Practical Problems</a></li></ol></details>
+      <details><summary>8 · Number Patterns, Sequences and Series</summary><ol><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.1</span>Patterns</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.2</span>Arithmetic Sequences</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.3</span>Arithmetic Series</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.4</span>Some Non-Linear Sequences</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.5</span>Geometric Sequences and Series</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.6</span>Infinite Series</a></li></ol></details>
+      <details><summary>9 · Arithmetic</summary><ol><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.1</span>Approximation, Percentage Error and Tolerance</a></li><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.2</span>Costing: Materials, Labour and Wastage</a></li><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.3</span>Income Tax</a></li><li class="link"><a href="ch9-arithmetic.html"><span class="mono">9.4</span>VAT: Value-Added Tax</a></li></ol></details>
+      <details><summary>10 · Financial Mathematics</summary><ol><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.1</span>Present Value</a></li><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.2</span>Compound Interest: Loans and Investments</a></li><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.3</span>Depreciation (Reducing-Balance Method)</a></li><li class="link"><a href="ch10-financial-mathematics.html"><span class="mono">10.4</span>Applications and Problems Involving Geometric Series</a></li></ol></details>
+      <details><summary>11 · Proof by Induction</summary><ol><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.1</span>Introduction</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.2</span>Summations</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.3</span>Proof by Induction</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.4</span>Proofs Involving Series</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.5</span>Proofs Involving Divisibility</a></li><li class="link"><a href="ch11-proof-by-induction.html"><span class="mono">11.6</span>Inequalities</a></li></ol></details>
+      <details><summary>12 · Complex Numbers</summary><ol><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.1</span>Introduction</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.2</span>The Argand Diagram and the Modulus of a Complex Number</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.3</span>Addition and Subtraction of Complex Numbers; Multiplication by a Real Number</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.4</span>Multiplication of Complex Numbers</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.5</span>Division of Complex Numbers</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.6</span>Quadratic Equations with Complex Roots</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.7</span>Polynomials with Complex Roots</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.8</span>Polar Form of a Complex Number</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.9</span>De Moivre’s Theorem and Applications</a></li><li class="link"><a href="ch12-complex-numbers.html"><span class="mono">12.10</span>De Moivre’s Theorem for n∈Q</a></li></ol></details>
+      <details><summary>13 · Differential Calculus I</summary><ol><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.1</span>Calculus</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.2</span>Limits and Continuity</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.3</span>Differentiation from First Principles</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.4</span>Differentiating Polynomial Functions and Functions with Rational Powers</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.5</span>The Chain Rule</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.6</span>The Product Rule and Quotient Rule</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.7</span>Trigonometric Functions</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.8</span>Differentiation of Inverse Trigonometric Functions</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.9</span>The Exponential Function and the Natural Logarithm Function</a></li><li class="link"><a href="ch13-differential-calculus-i.html"><span class="mono">13.10</span>Implicit Differentiation</a></li></ol></details>
+      <details open><summary>14 · Differential Calculus II</summary><ol><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.1</span>The Second Derivative</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.2</span>Increasing and Decreasing Functions</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.3</span>Turning Points and Points of Inflection</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.4</span>Maximum and Minimum Problems</a></li><li class="link"><a href="ch14-differential-calculus-ii.html"><span class="mono">14.5</span>Rates of Change</a></li></ol></details>
+      <details><summary>15 · Integral Calculus</summary><ol><li><span class="mono">15.1</span>Antiderivatives and the Indefinite Integral</li><li><span class="mono">15.2</span>Integrating Sums, Differences and Constant Multiples of Functions of the Form xᵃ Where a∈Q</li><li><span class="mono">15.3</span>Integrating Exponential and Trigonometric Functions</li><li><span class="mono">15.4</span>Definite Integrals</li><li><span class="mono">15.5</span>Area Under a Graph</li><li><span class="mono">15.6</span>Intersecting Curves and the Trapezoidal Rule</li><li><span class="mono">15.7</span>Average Value of a Function</li></ol></details>
+      <p class="soon">Chapters and sections follow Active Maths 4, Book 1 (2nd edition). Each chapter is one page.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 14</span>
+          <h1 style="margin-top:12px">Using derivatives.<br>Find the peaks,<br><em>the valleys, the bends.</em></h1>
+          <p class="lede">What the derivative tells you about a graph: where it rises and falls, where it turns, where it bends. Then use it to find the biggest or smallest possible value in a real problem, and to link rates of change that depend on each other.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated tangent sliding over a cubic, with its turning points and point of inflection marked"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/5</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Five sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 14 (Differential Calculus II) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 13 Differential Calculus I. Next: Chapter 15 Integral Calculus.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Move the point and watch what f′ and f″ say about the graph.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="second">
+        <div class="labhead"><span class="pill t">The second derivative</span><p class="goal">Differentiate twice to get f″(x): the slope of the slope. When f″ &gt; 0 the slope is growing and the curve bends upwards like a cup (concave up). When f″ &lt; 0 it bends downwards like a cap (concave down).</p></div>
+        <div class="panel sim">
+          <canvas id="sdC" aria-label="A curve with its tangent, and optionally its first and second derivative graphs"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="sdPick"></div></div>
+            <div class="ctl"><label for="sdX">x <output id="sdXo">1</output></label><input type="range" id="sdX" min="-2" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Show</span><div class="btns"><button id="sdD" aria-pressed="false">f′(x)</button><button id="sdE" aria-pressed="true">f″(x)</button></div></div>
+          </div>
+          <div class="readout" id="sdOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where does f″ cross zero? What happens to the bend there?</div><div class="try"><b>2</b>Is the tangent above or below the curve when f″ &gt; 0?</div><div class="try"><b>3</b>Find f″(x) for x³ − 3x yourself and check one value.</div></div>
+      </div>
+
+      <div class="lab" data-lab="incdec" hidden>
+        <div class="labhead"><span class="pill t">Increasing or decreasing</span><p class="goal">Where f′(x) &gt; 0 the graph rises from left to right (increasing). Where f′(x) &lt; 0 it falls (decreasing). The curve is coloured green where it rises and red where it falls.</p></div>
+        <div class="panel sim">
+          <canvas id="idC" aria-label="A curve coloured green where it increases and red where it decreases"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="idPick"></div></div>
+            <div class="ctl"><label for="idX">x <output id="idXo">1</output></label><input type="range" id="idX" min="-2" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="idD" aria-pressed="true">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="idOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where does the colour change? What is f′ there?</div><div class="try"><b>2</b>Solve f′(x) &lt; 0 for x³ − 3x by hand.</div><div class="try"><b>3</b>Why is x⁴ − 4x³ still decreasing just after x = 0?</div></div>
+      </div>
+
+      <div class="lab" data-lab="turning" hidden>
+        <div class="labhead"><span class="pill t">Turning points and inflection</span><p class="goal">Turning points are where f′(x) = 0. The second derivative test: f″ &lt; 0 gives a local maximum, f″ &gt; 0 a local minimum. A point of inflection is where f″ = 0 and the bend changes direction.</p></div>
+        <div class="panel sim">
+          <canvas id="tpC" aria-label="A curve with its local maximum, local minimum and points of inflection marked"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f(x)</span><div class="btns" id="tpPick"></div></div>
+            <div class="ctl"><label for="tpX">x <output id="tpXo">1</output></label><input type="range" id="tpX" min="-2" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><span class="lbl">Slope graph</span><div class="btns"><button id="tpD" aria-pressed="false">Show f′(x)</button></div></div>
+          </div>
+          <div class="readout" id="tpOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Slide onto each marked point. Is the tangent flat?</div><div class="try"><b>2</b>Use f″ to classify each turning point.</div><div class="try"><b>3</b>For x⁴ − 4x³, why does f″(0) = 0 not settle it alone?</div></div>
+      </div>
+
+      <div class="lab" data-lab="maxmin" hidden>
+        <div class="labhead"><span class="pill t">Max and min problems</span><p class="goal">Write the quantity you want as a function of one variable, differentiate, set the derivative to 0 and solve. Then check it really is a max (or min). Slide x and watch the shape change and the point move along the graph.</p></div>
+        <div class="panel sim">
+          <canvas id="mxC" aria-label="A picture of the shape next to a graph of the quantity being made as big or as small as possible"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Problem</span><div class="btns" id="mxPick"></div></div>
+            <div class="ctl"><label for="mxX">x <output id="mxXo">1</output></label><input type="range" id="mxX" min="0" max="6" step="0.05" value="1"></div>
+          </div>
+          <div class="readout" id="mxOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find the best x by sliding, then check with dV/dx = 0.</div><div class="try"><b>2</b>Why does the box have zero volume at x = 0 and x = 6?</div><div class="try"><b>3</b>For the can, is the best can tall and thin or short and wide?</div></div>
+      </div>
+
+      <div class="lab" data-lab="rates" hidden>
+        <div class="labhead"><span class="pill t">Rates of change</span><p class="goal">When two quantities are linked, their rates are linked by the chain rule: dA/dt = dA/dr × dr/dt. Velocity is ds/dt and acceleration is dv/dt. Slide the time and watch the rates.</p></div>
+        <div class="panel sim">
+          <canvas id="rcC" aria-label="A picture of the changing situation next to a graph against time with its tangent"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Situation</span><div class="btns" id="rcPick"></div></div>
+            <div class="ctl"><label for="rcT">Time t (s) <output id="rcTo">2</output></label><input type="range" id="rcT" min="0" max="5" step="0.05" value="2"></div>
+          </div>
+          <div class="readout" id="rcOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>The ripple's radius grows steadily. Why does its area grow faster and faster?</div><div class="try"><b>2</b>Why does the balloon's radius grow more slowly as it gets bigger?</div><div class="try"><b>3</b>When is the particle at rest? Which way is it moving then?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Differential Calculus II"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>What f′ and f″ tell you</h2></div><p>Read the signs.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Three pictures</p><h2>The shape of a graph</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Rising and falling</h3><p>The sign of f′.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>Turning points</h3><p>f′ = 0.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Best box</h3><p>Max volume.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Open box from a 12 cm square</p><h2>Volume for each cut size</h2></div><p>V = x(12 − 2x)².</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Optimising around you</p><h2>Where they're used</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+<!-- ================= FLASHCARDS ================= -->
+    <section class="view" data-view="flashcards" hidden>
+      <div class="head"><div><p class="eyebrow">Spaced practice</p><h2>Flashcards</h2></div><p>Tap the card (or press Space) to flip it. Mark it "Got it" or "Again". Cards you know are saved.</p></div>
+      <div class="fc-wrap">
+        <div class="fc-filter" id="fcFilter"></div>
+        <div class="deck"><div class="card3d" id="fcCard" tabindex="0" role="button" aria-label="Flashcard, press to flip">
+          <div class="face front"><span class="pill tag" id="fcTag"></span><h3 id="fcQ"></h3><span class="hint">Tap to flip</span></div>
+          <div class="face back"><span class="pill tag a" id="fcTag2"></span><p class="ans" id="fcA"></p><span class="hint">Did you get it?</span></div>
+        </div></div>
+        <div class="fc-controls"><button id="fcPrev" aria-label="Previous card">←</button><button class="again" id="fcAgain">Again</button><button class="got" id="fcGot">Got it</button><button id="fcNext" aria-label="Next card">→</button></div>
+        <p class="fc-meta" id="fcMeta"></p>
+        <div class="fc-controls"><button class="ghost" id="fcShuffle">Shuffle</button><button class="ghost" id="fcUnknown">Only cards I don't know</button><button class="ghost" id="fcReset">Reset progress</button></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="view" data-view="quiz" hidden>
+      <div class="qz" id="qz"></div>
+    </section>
+
+    <!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for using derivatives</h3>
+          <ol class="tips">
+            <li>Turning points: solve f′(x) = 0, then find the y values by putting each x into f(x), not f′(x).</li>
+            <li>Classify with f″: negative means maximum, positive means minimum. Say which test you used.</li>
+            <li>Point of inflection: solve f″(x) = 0 and check that f″ changes sign there.</li>
+            <li>Increasing means f′(x) &gt; 0; give the answer as a range of x values.</li>
+            <li>Max/min problems: get the quantity in terms of one variable first. Use the given fact (perimeter, volume…) to remove the other.</li>
+            <li>Rates of change: write the chain rule with the units: dV/dt = dV/dr × dr/dt.</li>
+            <li>Velocity is ds/dt, acceleration is dv/dt. At rest means v = 0.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in applications of differentiation.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+<div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions in exam style (not official SEC papers)</p><h2>Long questions with marking guides</h2></div><p>Try each part on paper first, then open the marking guide and mark yourself.</p></div>
+        <div class="longqs" id="longqs"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad">
+          <div class="head" style="margin-bottom:12px"><div><p class="eyebrow">Self-check</p><h2>Revision checklist</h2></div></div>
+          <p class="result" style="margin-bottom:10px">Rate yourself on each one: red = not yet, amber = nearly, green = confident. Saved on this device.</p>
+          <div class="rag" id="rag"></div>
+        </div>
+        <div class="panel pad">
+          <div class="head" style="margin-bottom:12px"><div><p class="eyebrow">Habits that earn marks</p><h2>Exam skills</h2></div></div>
+          <p class="result" style="margin-bottom:10px">What examiners reward in Higher Level answers. Tick them off as you practise.</p>
+          <div class="skills" id="skills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section class="view" data-view="glossary" hidden>
+      <div class="head"><div><p class="eyebrow">Key words</p><h2>Glossary</h2></div><p>Every term and symbol in this chapter. Precise words earn marks in "define" and "explain" questions.</p></div>
+      <div class="panel pad glbar">
+        <input id="glSearch" type="search" placeholder="Search: maximum, inflection, rate…" aria-label="Search the glossary" autocomplete="off">
+        <div class="btns" id="glTopics"></div>
+        <div class="letters" id="glLetters"></div>
+      </div>
+      <p class="result" id="glCount"></p>
+      <div class="gllist" id="glList"></div>
+    </section>
+
+    <!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Using derivatives on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Second derivative</span><span class="big">f″(x) = d²y/dx² = d/dx (dy/dx)</span></div>
+        <div class="panel fcell"><span class="pill">Increasing</span><span class="big">f′(x) &gt; 0</span></div>
+        <div class="panel fcell"><span class="pill">Decreasing</span><span class="big">f′(x) &lt; 0</span></div>
+        <div class="panel fcell"><span class="pill">Turning point</span><span class="big">f′(x) = 0</span></div>
+        <div class="panel fcell"><span class="pill">Maximum</span><span class="big">f′ = 0 and f″ &lt; 0</span></div>
+        <div class="panel fcell"><span class="pill">Minimum</span><span class="big">f′ = 0 and f″ &gt; 0</span></div>
+        <div class="panel fcell"><span class="pill">Inflection</span><span class="big">f″ = 0 and changes sign</span></div>
+        <div class="panel fcell"><span class="pill a">Connected rates</span><span class="big">dA/dt = dA/dr × dr/dt</span></div>
+        <div class="panel fcell"><span class="pill a">Motion</span><span class="big">v = ds/dt, a = dv/dt = d²s/dt²</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 14 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} } };
+
+/* ---------- theme + font ---------- */
+const root = document.documentElement;
+const C = {};
+function readColors(){
+  const cs = getComputedStyle(root);
+  ["--bg","--surface","--surface-2","--ink","--muted","--line","--grid","--terra","--terra-ink","--blush","--apricot","--sage","--olive","--olive-ink","--ray","--ray2","--ray3","--img","--glass","--glass-edge","--good","--bad","--warn","--on-accent"].forEach(k=>C[k.slice(2)]=cs.getPropertyValue(k).trim());
+  C.fb = cs.getPropertyValue("--f-body").trim(); C.fd = cs.getPropertyValue("--f-display").trim(); C.fm = cs.getPropertyValue("--f-mono").trim();
+}
+const F = (size,w=700) => `${w} ${size}px ${C.fb}`;
+const M = size => `${size}px ${C.fm}`;
+let theme = store.get("lr-theme","auto"), font = store.get("lr-font","playful");
+function applyTheme(){ if(theme==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",theme); $("themeLbl").textContent = theme==="auto"?"Auto":theme==="light"?"Light":"Dark"; }
+function applyFont(){ if(font==="playful") root.removeAttribute("data-font"); else root.setAttribute("data-font",font); $("fontSel").value=font; }
+applyTheme(); applyFont(); readColors();
+$("themeBtn").addEventListener("click",()=>{ theme = theme==="auto"?"light":theme==="light"?"dark":"auto"; store.set("lr-theme",theme); applyTheme(); });
+$("fontSel").addEventListener("change",e=>{ font=e.target.value; store.set("lr-font",font); applyFont(); });
+
+/* ---------- icons + topics ---------- */
+const ICON = {
+  second:'<path d="M3 6q9 18 18 0"/><path d="M8 4v4M16 4v4"/>',
+  incdec:'<path d="M3 18l6-8 4 4 8-10"/><path d="M15 4h6v6"/>',
+  turning:'<path d="M3 16q4-12 9-4t9-4"/><circle cx="7.5" cy="9" r="1.5"/><circle cx="16.5" cy="13" r="1.5"/>',
+  maxmin:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 9l3-4h10l3 4"/>',
+  rates:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"second", name:"The second derivative", short:"f″(x): the slope of the slope, and which way the curve bends.", tint:"var(--blush)"},
+  {id:"incdec", name:"Increasing and decreasing", short:"f′ > 0 rising, f′ < 0 falling.", tint:"var(--apricot)"},
+  {id:"turning", name:"Turning points and inflection", short:"f′ = 0; f″ decides max or min.", tint:"var(--sage)"},
+  {id:"maxmin", name:"Max and min problems", short:"Make a quantity as big or small as possible.", tint:"var(--cream)"},
+  {id:"rates", name:"Rates of change", short:"Linked rates with the chain rule; velocity and acceleration.", tint:"var(--blush)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["second","find second derivatives and use f″ to say whether a curve is concave up or down"],
+  ["incdec","find where a function is increasing or decreasing"],
+  ["turning","find turning points and points of inflection, and classify them"],
+  ["maxmin","solve maximum and minimum problems in context"],
+  ["rates","solve rates of change problems, including velocity and acceleration"],
+];
+const LO_HEAD = {second:"14.1",incdec:"14.2",turning:"14.3",maxmin:"14.4",rates:"14.5"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Second derivative","f″(x), d²y/dx²","The derivative of the derivative: how fast the slope is changing.","second"],
+  ["Concave up","","Bending upwards like a cup: f″ > 0.","second"],
+  ["Concave down","","Bending downwards like a cap: f″ < 0.","second"],
+  ["Increasing","","Rising from left to right: f′(x) > 0.","incdec"],
+  ["Decreasing","","Falling from left to right: f′(x) < 0.","incdec"],
+  ["Stationary point","","A point where f′(x) = 0: the tangent is horizontal.","turning"],
+  ["Local maximum","","A turning point higher than the points near it.","turning"],
+  ["Local minimum","","A turning point lower than the points near it.","turning"],
+  ["Point of inflection","","Where the curve changes from concave up to concave down, or back.","turning"],
+  ["Second derivative test","","At f′ = 0: f″ < 0 means maximum, f″ > 0 means minimum.","turning"],
+  ["Optimisation","","Finding the largest or smallest possible value of a quantity.","maxmin"],
+  ["Rate of change","dy/dt","How fast a quantity changes with time (or with another quantity).","rates"],
+  ["Velocity","v = ds/dt","Rate of change of displacement.","rates"],
+  ["Acceleration","a = dv/dt","Rate of change of velocity.","rates"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["point of inflection","Point of inflection"],["local maximum","Local maximum"],["concave up","Concave up"],["velocity","Velocity"]];
+function autoLink(str){
+  const tokens=[];
+  GL_LINKS.forEach(([pat,key,cs])=>{ if(!glossBy(key)) return;
+    const re=new RegExp(`(^|[^\\w\\u0000])(${pat.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})(?![\\w])`, cs?"":"i");
+    str=str.replace(re,(m,pre,word)=>{ tokens.push(`<button class="gl" data-g="${key}">${word}</button>`); return pre+"\u0000"+(tokens.length-1)+"\u0000"; });
+  });
+  return str.replace(/\u0000(\d+)\u0000/g,(m,i)=>tokens[+i]);
+}
+
+/* ---------- canvas helpers ---------- */
+const sims = [];
+function makeCanvas(el, ratio, minH, draw, maxH=10000){
+  const ctx = el.getContext("2d");
+  const s = { el, ctx, w:0, h:0, draw };
+  const fit = () => {
+    const w = el.clientWidth || el.parentElement.clientWidth;
+    if(w<20) return;
+    const h = Math.min(maxH, Math.max(minH, Math.round(w*ratio)));
+    const dpr = Math.min(window.devicePixelRatio||1, 2.5);
+    el.style.height = h+"px"; el.width = Math.round(w*dpr); el.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); s.w=w; s.h=h; draw(s);
+  };
+  s.fit = fit; s.redraw = () => { if(s.w<20) return fit(); ctx.save(); draw(s); ctx.restore(); };
+  new ResizeObserver(fit).observe(el.parentElement);
+  sims.push(s); fit(); return s;
+}
+function line(ctx,x1,y1,x2,y2,color,w=2,dash){ ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore(); }
+function text(ctx,t,x,y,color,font,align="left",base="alphabetic"){ ctx.save(); ctx.fillStyle=color; ctx.font=font||M(12); ctx.textAlign=align; ctx.textBaseline=base; ctx.fillText(t,x,y); ctx.restore(); }
+function bg(ctx,w,h,col){ ctx.clearRect(0,0,w,h); ctx.fillStyle=col||C.surface; ctx.fillRect(0,0,w,h); }
+function circle(ctx,x,y,r,fill,stroke,lw=2){ ctx.beginPath(); ctx.arc(x,y,r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } }
+function rr(ctx,x,y,w,h,r){ if(w<0){ x+=w; w=-w; } if(h<0){ y+=h; h=-h; } r=Math.max(0,Math.min(r,h/2,w/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function arrowHead(ctx,x,y,dx,dy,col,s=8){ ctx.save(); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x+dx*s,y+dy*s); ctx.lineTo(x-dx*s*0.6-dy*s*0.7,y-dy*s*0.6+dx*s*0.7); ctx.lineTo(x-dx*s*0.6+dy*s*0.7,y-dy*s*0.6-dx*s*0.7); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function setReadout(el, items){ el.innerHTML = items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join(""); }
+function pressGroup(btns, active){ btns.forEach(b=>b.setAttribute("aria-pressed", b===active?"true":"false")); }
+const chipsHTML = list => list.map(([t,c])=>`<span class="chip ${c}">${t}</span>`).join("");
+const nf = (x,d=0) => { const s=(Math.round(x*10**d)/10**d).toFixed(d); const [i,f]=s.split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g," ")+(f?"."+f:""); };
+const eur = x => "€"+nf(x, Math.abs(x-Math.round(x))>0.004?2:0);
+const niceStep = (range,n) => { const r=range/Math.max(1,n), p=10**Math.floor(Math.log10(r)), m=r/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; };
+const tick = v => String(+v.toFixed(6));
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+// Axes: returns mapping functions. o: x0,x1,y0,y1,xl,yl,compact
+function frame(ctx,w,h,o){
+  const cp=o.compact, L=cp?36:50, R=12, T=cp?12:16, B=cp?24:34, fs=cp?9:11;
+  const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(w-L-R), Y=v=>h-B-(v-o.y0)/(o.y1-o.y0)*(h-B-T);
+  const xs=o.xt||niceStep(o.x1-o.x0, Math.max(3,Math.floor((w-L)/70))), ys=o.yt||niceStep(o.y1-o.y0, Math.max(3,Math.floor((h-B)/45)));
+  for(let v=Math.ceil(o.x0/xs)*xs; v<=o.x1+1e-9; v+=xs){ line(ctx,X(v),T,X(v),h-B,C.grid,1); text(ctx,tick(v),X(v),h-B+(cp?11:14),C.muted,M(fs),"center"); }
+  for(let v=Math.ceil(o.y0/ys)*ys; v<=o.y1+1e-9; v+=ys){ line(ctx,L,Y(v),w-R,Y(v),C.grid,1); text(ctx,tick(v),L-5,Y(v)+3,C.muted,M(fs),"right"); }
+  const y0=Y(Math.max(o.y0,Math.min(o.y1,0)));
+  line(ctx,L,y0,w-R,y0,C.ink,1.5); line(ctx,L,T,L,h-B,C.ink,1.5);
+  if(o.xl) text(ctx,o.xl,w-R,h-B+(cp?22:30),C.muted,F(cp?10:12),"right");
+  if(o.yl) text(ctx,o.yl,L+6,T+(cp?10:12),C.muted,F(cp?10:12),"left");
+  return {X,Y,L,R,T,B};
+}
+function curve(ctx,f,x0,x1,X,Y,col,lw=2.5,dash,clip){ ctx.save(); if(clip){ ctx.beginPath(); ctx.rect(clip[0],clip[1],clip[2],clip[3]); ctx.clip(); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.lineJoin="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath(); const n=120; for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n, y=f(x); if(i) ctx.lineTo(X(x),Y(y)); else ctx.moveTo(X(x),Y(y)); } ctx.stroke(); ctx.restore(); }
+
+/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹", spw = n => String(n).split("").map(c=>c==="-"?"⁻":SUPD[+c]).join("");
+function gplot(ctx,w,h,o){ if(!o.noBg) bg(ctx,w,h,o.bgc); const cp=o.compact||w<440; let {x0,x1,y0,y1}=o;
+  const fr=frame(ctx,w,h,{x0,x1,y0,y1,xl:o.xl||"x",yl:o.yl||"y",compact:cp,xt:o.xt,yt:o.yt}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B]; fr.clip=clip;
+  (o.fns||[]).forEach(G=>curve(ctx,G.f,G.a??x0,G.b??x1,fr.X,fr.Y,G.col,(G.lw||3)*(cp?0.7:1),G.dash,clip));
+  return fr; }
+const PI=Math.PI;
+// Functions for the second / incdec / turning labs. tp: [x, "max"|"min"|"sp"]; ip: inflection x values
+const FN = [
+  {t:"x³ − 3x", f:x=>x**3-3*x, d:x=>3*x*x-3, d2:x=>6*x, ds:"3x² − 3", d2s:"6x", tp:[[-1,"max"],[1,"min"]], ip:[0], inc:"x < −1 and x > 1", dec:"−1 < x < 1", xa:-2.1, xb:2.1, v:[-2.4,2.4,-6.5,6.5]},
+  {t:"x³ − 6x² + 9x + 1", f:x=>x**3-6*x*x+9*x+1, d:x=>3*x*x-12*x+9, d2:x=>6*x-12, ds:"3x² − 12x + 9", d2s:"6x − 12", tp:[[1,"max"],[3,"min"]], ip:[2], inc:"x < 1 and x > 3", dec:"1 < x < 3", xa:-0.3, xb:4.2, v:[-0.6,4.6,-6,8]},
+  {t:"2x³ + 3x² − 12x", f:x=>2*x**3+3*x*x-12*x, d:x=>6*x*x+6*x-12, d2:x=>12*x+6, ds:"6x² + 6x − 12", d2s:"12x + 6", tp:[[-2,"max"],[1,"min"]], ip:[-0.5], inc:"x < −2 and x > 1", dec:"−2 < x < 1", xa:-3.2, xb:2.2, v:[-3.4,2.4,-20,25]},
+  {t:"3x² − x³", f:x=>3*x*x-x**3, d:x=>6*x-3*x*x, d2:x=>6-6*x, ds:"6x − 3x²", d2s:"6 − 6x", tp:[[0,"min"],[2,"max"]], ip:[1], inc:"0 < x < 2", dec:"x < 0 and x > 2", xa:-1.2, xb:3.2, v:[-1.4,3.4,-6.5,7]},
+  {t:"x⁴ − 4x³", f:x=>x**4-4*x**3, d:x=>4*x**3-12*x*x, d2:x=>12*x*x-24*x, ds:"4x³ − 12x²", d2s:"12x² − 24x", tp:[[0,"sp"],[3,"min"]], ip:[0,2], inc:"x > 3", dec:"x < 3 (flat for an instant at x = 0)", xa:-1.3, xb:4.2, v:[-1.6,4.5,-32,18]},
+];
+const kindName = k => k==="max"?"local maximum":k==="min"?"local minimum":"stationary inflection (f′ ≤ 0 both sides)";
+function drawFN(ctx,w,h,o){ const Q=FN[o.i], [x0,x1,y0,y1]=Q.v, cp=o.compact||w<440, x=o.x, lw=cp?2:3;
+  const fr=gplot(ctx,w,h,{...o,x0,x1,y0,y1,fns:[]}), X=fr.X, Y=fr.Y;
+  if(o.d2) curve(ctx,Q.d2,x0,x1,X,Y,C.ray,lw*0.7,[2,5],fr.clip);
+  if(o.d1) curve(ctx,Q.d,x0,x1,X,Y,C.olive,lw*0.7,[7,5],fr.clip);
+  if(o.mode==="id"){ ctx.save(); ctx.beginPath(); ctx.rect(...fr.clip); ctx.clip(); ctx.lineCap="round"; const n=180;
+    for(let k=0;k<n;k++){ const a=x0+(x1-x0)*k/n, b=x0+(x1-x0)*(k+1)/n; line(ctx,X(a),Y(Q.f(a)),X(b),Y(Q.f(b)),Q.d((a+b)/2)>0?C.good:C.bad,lw+1); }
+    ctx.restore(); Q.tp.forEach(([a])=>line(ctx,X(a),fr.T,X(a),h-fr.B,C.muted,1,[4,4])); }
+  else curve(ctx,Q.f,x0,x1,X,Y,C.terra,lw,null,fr.clip);
+  if(o.mode==="tp"){ Q.ip.forEach(a=>{ if(Q.tp.some(([b])=>b===a)) return; circle(ctx,X(a),Y(Q.f(a)),cp?3:6,C.surface,C.ink,2); if(!cp) text(ctx,"inflection",X(a)+10,Y(Q.f(a))+4,C.muted,F(12,700),"left"); });
+    Q.tp.forEach(([a,k])=>{ const col=k==="max"?C.good:k==="min"?C.bad:C.warn, yy=Y(Q.f(a)); circle(ctx,X(a),yy,cp?3.5:7,col,C.ink,1.2); if(!cp) text(ctx,k==="max"?"max":k==="min"?"min":"flat inflection",X(a),k==="max"?yy-14:yy+22,col,F(12,800),"center"); }); }
+  const y=Q.f(x), m=Q.d(x), s=(x1-x0)*0.2/Math.sqrt(1+(m*(x1-x0)/(y1-y0))**2);
+  curve(ctx,X1=>y+m*(X1-x),x-s,x+s,X,Y,C.ink,cp?1.5:2.4,null,fr.clip);
+  circle(ctx,X(x),Y(y),cp?3:6,C.terra,C.ink,1.2);
+  if(!cp){ const s1=`f(x) = ${Q.t}`; text(ctx,s1,fr.L+24,fr.T+18,C.terra,F(fitF(s1,16,w*0.6),800),"left");
+    const bits=[`x = ${dn(x)}`,`f′ = ${dn(m)}`]; if(o.mode!=="id") bits.push(`f″ = ${dn(Q.d2(x))}`); text(ctx,bits.join("   "),fr.L+24,fr.T+40,C.ink,F(14,800),"left");
+    let yy=fr.T+60; if(o.d1){ text(ctx,`f′(x) = ${Q.ds}`,fr.L+24,yy,C.olive,F(13,800),"left"); yy+=19; } if(o.d2) text(ctx,`f″(x) = ${Q.d2s}`,fr.L+24,yy,C.ray,F(13,800),"left"); } }
+// split canvas: picture area + graph area
+function split(w,h){ return w>=560? {p:[0,0,w*0.38,h], g:[w*0.38,0,w*0.62,h]} : {p:[0,0,w,h*0.4], g:[0,h*0.4,w,h*0.6]}; }
+function inGraph(ctx,g,draw){ ctx.save(); ctx.translate(g[0],g[1]); draw(g[2],g[3]); ctx.restore(); }
+// Max / min problems
+const MX = [
+  {t:"Open box", note:"12 cm square sheet, x cut from each corner", q:x=>x*(12-2*x)**2, dq:x=>(12-2*x)*(12-6*x), qs:"V = x(12 − 2x)²", dqs:"dV/dx = (12 − 2x)(12 − 6x)", sym:"V", unit:"cm³", xa:0, xb:6, best:2, kind:"max", ans:"x = 2 cm: V = 128 cm³", v:[-0.3,6.3,-15,150], pic:"box"},
+  {t:"Fence by a wall", note:"40 m of fence, three sides, wall as the fourth", q:x=>x*(40-2*x), dq:x=>40-4*x, qs:"A = x(40 − 2x)", dqs:"dA/dx = 40 − 4x", sym:"A", unit:"m²", xa:0, xb:20, best:10, kind:"max", ans:"x = 10 m: A = 200 m²", v:[-1,21,-20,230], pic:"fence"},
+  {t:"Can of soup", note:"closed can holding 500 cm³, least metal", q:r=>2*PI*r*r+1000/r, dq:r=>4*PI*r-1000/(r*r), qs:"A = 2πr² + 1000/r", dqs:"dA/dr = 4πr − 1000/r²", sym:"A", unit:"cm²", xa:2, xb:9, best:Math.cbrt(250/PI), kind:"min", ans:"r = ∛(250/π) ≈ 4.30 cm: A ≈ 348.7 cm²", v:[1.6,9.4,0,720], pic:"can", xl:"r"},
+];
+function picBox(ctx,[px,py,pw,ph],x,cp){ const S=Math.min(pw,ph)*0.72, ox=px+(pw-S)/2, oy=py+(ph-S)/2, c=x/12*S;
+  ctx.fillStyle=C.apricot; ctx.fillRect(ox,oy,S,S);
+  [[ox,oy],[ox+S-c,oy],[ox,oy+S-c],[ox+S-c,oy+S-c]].forEach(([a,b])=>{ ctx.fillStyle=C.surface; ctx.fillRect(a,b,c,c); ctx.strokeStyle=C.muted; ctx.setLineDash([3,3]); ctx.strokeRect(a,b,c,c); ctx.setLineDash([]); });
+  if(c>1){ line(ctx,ox+c,oy+c,ox+S-c,oy+c,C.terra,1.5,[5,4]); line(ctx,ox+c,oy+S-c,ox+S-c,oy+S-c,C.terra,1.5,[5,4]); line(ctx,ox+c,oy+c,ox+c,oy+S-c,C.terra,1.5,[5,4]); line(ctx,ox+S-c,oy+c,ox+S-c,oy+S-c,C.terra,1.5,[5,4]); }
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.strokeRect(ox,oy,S,S);
+  text(ctx,"12 cm",ox+S/2,oy+S+(cp?12:16),C.muted,F(cp?10:12,700),"center");
+  if(c>8) text(ctx,"x",ox+c/2,oy+c/2+4,C.ink,F(cp?10:12,800),"center");
+  if(!cp) text(ctx,`base ${dn(12-2*x)} by ${dn(12-2*x)}, height ${dn(x)}`,px+pw/2,py+16,C.ink,F(12,700),"center"); }
+function picFence(ctx,[px,py,pw,ph],x,cp){ const k=Math.min(pw*0.86/40,ph*0.62/20), Lw=(40-2*x)*k, D=x*k, cx=px+pw/2, wy=py+ph*0.22;
+  line(ctx,px+pw*0.05,wy,px+pw*0.95,wy,C.ink,cp?4:6); text(ctx,"wall",px+pw*0.06,wy-8,C.muted,F(cp?10:12,700),"left");
+  ctx.fillStyle=C.sage; ctx.globalAlpha=0.5; ctx.fillRect(cx-Lw/2,wy,Lw,D); ctx.globalAlpha=1;
+  ctx.strokeStyle=C.terra; ctx.lineWidth=cp?2:3; ctx.beginPath(); ctx.moveTo(cx-Lw/2,wy); ctx.lineTo(cx-Lw/2,wy+D); ctx.lineTo(cx+Lw/2,wy+D); ctx.lineTo(cx+Lw/2,wy); ctx.stroke();
+  text(ctx,`x = ${dn(x)}`,cx-Lw/2-4,wy+D/2+4,C.ink,F(cp?10:12,800),"right");
+  text(ctx,`40 − 2x = ${dn(40-2*x)}`,cx,wy+D+(cp?13:18),C.ink,F(cp?10:12,800),"center"); }
+function picCan(ctx,[px,py,pw,ph],r,cp){ const hh=500/(PI*r*r), k=ph*0.7/42, W=2*r*k, H=hh*k, cx=px+pw/2, cy=py+ph*0.52, e=Math.max(2,W*0.18);
+  ctx.fillStyle=C.apricot; ctx.fillRect(cx-W/2,cy-H/2,W,H);
+  ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cx-W/2,cy-H/2); ctx.lineTo(cx-W/2,cy+H/2); ctx.moveTo(cx+W/2,cy-H/2); ctx.lineTo(cx+W/2,cy+H/2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx,cy+H/2,W/2,e,0,0,PI); ctx.stroke();
+  ctx.fillStyle=C.blush; ctx.beginPath(); ctx.ellipse(cx,cy-H/2,W/2,e,0,0,2*PI); ctx.fill(); ctx.stroke();
+  line(ctx,cx,cy-H/2,cx+W/2,cy-H/2,C.terra,2);
+  text(ctx,`r = ${dn(r)}`,cx+W/2+6,cy-H/2+4,C.terra,F(cp?10:12,800),"left");
+  text(ctx,`h = ${dn(hh)}`,cx+W/2+6,cy+4,C.ink,F(cp?10:12,800),"left"); }
+const PICS = {box:picBox, fence:picFence, can:picCan};
+function drawMX(ctx,w,h,o){ const Q=MX[o.i], cp=o.compact||w<440, x=o.x, sp=split(w,h); bg(ctx,w,h,o.bgc);
+  PICS[Q.pic](ctx,sp.p,x,cp||sp.p[2]<300);
+  inGraph(ctx,sp.g,(gw,gh)=>{ const [x0,x1,y0,y1]=Q.v, gcp=cp||gw<440; const fr=gplot(ctx,gw,gh,{x0,x1,y0,y1,noBg:true,compact:gcp,xl:Q.xl||"x",yl:Q.sym,fns:[{f:Q.q,a:Q.xa,b:Q.xb,col:C.terra}]});
+    line(ctx,fr.X(Q.best),fr.T,fr.X(Q.best),gh-fr.B,C.good,1.5,[5,4]); circle(ctx,fr.X(Q.best),fr.Y(Q.q(Q.best)),gcp?3:5,C.good,C.ink,1);
+    const y=Q.q(x), m=Q.dq(x), s=(x1-x0)*0.14/Math.sqrt(1+(m*(x1-x0)/(y1-y0))**2);
+    curve(ctx,X1=>y+m*(X1-x),x-s,x+s,fr.X,fr.Y,C.ink,gcp?1.4:2.2,null,fr.clip); circle(ctx,fr.X(x),fr.Y(y),gcp?3:6,C.terra,C.ink,1.2);
+    if(!gcp) text(ctx,`${Q.qs} = ${dn(y,1)}`,fr.L+24,fr.T+18,C.terra,F(fitF(Q.qs+"   ",15,gw*0.5),800),"left"); }); }
+// Rates of change
+const balR = t => Math.cbrt(75*t/PI);
+const RC = [
+  {t:"Ripple", note:"radius grows at 2 cm/s", g:t=>PI*(2*t)**2, dg:t=>8*PI*t, gs:"A = π(2t)²", sym:"A", ta:0, tb:5, t0:2, v:[0,5.2,0,330], pic:"ripple",
+    rd:t=>{ const r=2*t; return [["Radius",`r = 2t = ${dn(r)} cm`],["dr/dt","2 cm/s (steady)"],["Area",`A = πr² = ${dn(PI*r*r,1)} cm²`],["dA/dt = dA/dr × dr/dt",`2πr × 2 = 2π(${dn(r)})(2) = ${dn(4*PI*r,1)} cm²/s`],["So","the area grows faster as the ripple gets bigger"]]; }},
+  {t:"Balloon", note:"air pumped in at 100 cm³/s", g:balR, dg:t=>100/(4*PI*balR(t)**2), gs:"r = ∛(3V/4π)", sym:"r", ta:0.5, tb:20, t0:5, v:[0,20.5,0,8.5], pic:"balloon",
+    rd:t=>{ const r=balR(t); return [["Volume",`V = 100t = ${dn(100*t,0)} cm³`],["Radius",`r = ${dn(r,3)} cm`],["dV/dt","100 cm³/s (steady)"],["dr/dt = dV/dt ÷ dV/dr",`100 ÷ 4πr² = ${dn(100/(4*PI*r*r),4)} cm/s`],["So","the radius grows more slowly as the balloon gets bigger"]]; }},
+  {t:"Particle", note:"moves on a line, s in metres", g:t=>t**3-6*t*t+9*t, dg:t=>3*t*t-12*t+9, gs:"s = t³ − 6t² + 9t", sym:"s", ta:0, tb:4.5, t0:2, v:[0,4.6,-3.5,11], pic:"line",
+    rd:t=>{ const s=t**3-6*t*t+9*t, v=3*t*t-12*t+9, a=6*t-12; return [["Displacement",`s = ${dn(s,3)} m`],["Velocity v = ds/dt",`3t² − 12t + 9 = ${dn(v,3)} m/s`],["Acceleration a = dv/dt",`6t − 12 = ${dn(a,3)} m/s²`],["Moving",Math.abs(v)<0.02?"at rest for an instant (v = 0)":v>0?"to the right (v > 0)":"to the left (v < 0)"],["At rest when","3(t − 1)(t − 3) = 0: t = 1 s and t = 3 s"]]; }},
+];
+function picRC(ctx,[px,py,pw,ph],Q,t,cp){ const cx=px+pw/2, cy=py+ph/2;
+  if(Q.pic==="ripple"){ const k=Math.min(pw,ph)*0.44/10, r=2*t; for(let j=4;j>=1;j--){ const rr2=r-j*1.6; if(rr2>0){ ctx.strokeStyle=C.sage; ctx.globalAlpha=0.25+0.12*(4-j); ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx,cy,rr2*k,0,2*PI); ctx.stroke(); ctx.globalAlpha=1; } }
+    ctx.fillStyle=C.sage; ctx.globalAlpha=0.25; ctx.beginPath(); ctx.arc(cx,cy,r*k,0,2*PI); ctx.fill(); ctx.globalAlpha=1; ctx.strokeStyle=C.terra; ctx.lineWidth=cp?2:3; ctx.beginPath(); ctx.arc(cx,cy,r*k,0,2*PI); ctx.stroke();
+    if(r>0.3){ line(ctx,cx,cy,cx+r*k,cy,C.ink,1.5); text(ctx,`r = ${dn(r)}`,cx+r*k/2,cy-6,C.ink,F(cp?10:12,800),"center"); } circle(ctx,cx,cy,2.5,C.ink); }
+  if(Q.pic==="balloon"){ const r=balR(t), k=Math.min(pw,ph)*0.42/8.5; ctx.fillStyle=C.blush; ctx.strokeStyle=C.terra; ctx.lineWidth=cp?2:3; ctx.beginPath(); ctx.arc(cx,cy,r*k,0,2*PI); ctx.fill(); ctx.stroke();
+    line(ctx,cx,cy+r*k,cx,Math.min(py+ph-4,cy+r*k+ph*0.12),C.muted,1.5); line(ctx,cx,cy,cx+r*k,cy,C.ink,1.5); text(ctx,`r = ${dn(r)}`,cx+r*k/2,cy-6,C.ink,F(cp?10:12,800),"center"); }
+  if(Q.pic==="line"){ const s=Q.g(t), v=Q.dg(t), x0=px+pw*0.08, x1=px+pw*0.92, X=u=>x0+(u+1)/12*(x1-x0), yL=cy+6;
+    line(ctx,x0,yL,x1,yL,C.ink,1.5); for(let u=0;u<=10;u+=2){ line(ctx,X(u),yL-4,X(u),yL+4,C.ink,1); text(ctx,String(u),X(u),yL+(cp?14:18),C.muted,M(cp?9:11),"center"); }
+    circle(ctx,X(s),yL,cp?5:8,C.terra,C.ink,1.2);
+    if(Math.abs(v)>0.02){ const dir=Math.sign(v), L=Math.min(60,10+Math.abs(v)*6); line(ctx,X(s),yL-(cp?14:20),X(s)+dir*L,yL-(cp?14:20),C.olive,2.5); arrowHead(ctx,X(s)+dir*L,yL-(cp?14:20),dir,0,C.olive,cp?6:8); }
+    text(ctx,`s = ${dn(s)} m`,X(s),yL-(cp?22:32),C.ink,F(cp?10:12,800),"center"); } }
+function drawRC(ctx,w,h,o){ const Q=RC[o.i], cp=o.compact||w<440, t=o.t, sp=split(w,h); bg(ctx,w,h,o.bgc);
+  picRC(ctx,sp.p,Q,t,cp||sp.p[2]<300);
+  inGraph(ctx,sp.g,(gw,gh)=>{ const [x0,x1,y0,y1]=Q.v, gcp=cp||gw<440; const fr=gplot(ctx,gw,gh,{x0,x1,y0,y1,noBg:true,compact:gcp,xl:"t",yl:Q.sym,fns:[{f:Q.g,a:Q.ta,b:Q.tb,col:C.terra}]});
+    if(Q.pic==="line") curve(ctx,Q.dg,Q.ta,Q.tb,fr.X,fr.Y,C.olive,gcp?1.4:2,[6,5],fr.clip);
+    const y=Q.g(t), m=Q.dg(t), s=(x1-x0)*0.14/Math.sqrt(1+(m*(x1-x0)/(y1-y0))**2);
+    curve(ctx,X1=>y+m*(X1-t),t-s,t+s,fr.X,fr.Y,C.ink,gcp?1.4:2.2,null,fr.clip); circle(ctx,fr.X(t),fr.Y(y),gcp?3:6,C.terra,C.ink,1.2);
+    if(!gcp){ text(ctx,Q.gs,fr.L+24,fr.T+18,C.terra,F(14,800),"left"); text(ctx,`rate d${Q.sym}/dt = ${dn(m,3)}`,fr.L+24,fr.T+38,C.ink,F(13,800),"left"); if(Q.pic==="line") text(ctx,"v (dashed)",fr.L+24,fr.T+56,C.olive,F(12,800),"left"); } }); }
+
+/* ================= ROUTER ================= */
+const VIEWS = ["overview","learn","labs","mindmap","infographics","flashcards","quiz","exam","glossary","formulae"];
+let view = "overview", lab = "second", curTopic = null;
+function show(v, opts={}){
+  if(!VIEWS.includes(v)) v="overview";
+  view=v;
+  document.querySelectorAll(".view").forEach(s=>s.hidden = s.dataset.view!==v);
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on", a.dataset.v===v));
+  const on=document.querySelector("#tabs a.on"); if(on) on.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!opts.keepScroll) window.scrollTo(0,0);
+  if(v==="labs") showLab(lab);
+  if(v==="mindmap") drawMindMap();
+  if(v==="overview") refreshStats();
+  fitVisible();
+  markTopics();
+  document.body.classList.remove("menu");
+}
+function showLab(id){
+  lab=id; curTopic=id;
+  document.querySelectorAll(".lab").forEach(l=>l.hidden = l.dataset.lab!==id);
+  document.querySelectorAll("#labTabs button").forEach(b=>b.classList.toggle("on", b.dataset.lab===id));
+  fitVisible();
+  markTopics();
+}
+function fitVisible(){ sims.forEach(s=>{ if(s.el.offsetParent) s.fit(); }); }
+function goTopic(id){
+  curTopic=id;
+  if(view==="labs") showLab(id);
+  else if(view==="flashcards") fcSetFilter(id);
+  else if(view==="quiz") qzStart(id);
+  else { if(view!=="learn") show("learn"); const el=$("l-"+id); if(el) el.scrollIntoView({behavior: reduce?"auto":"smooth"}); }
+  markTopics(); document.body.classList.remove("menu");
+}
+function markTopics(){ document.querySelectorAll("#topicList button").forEach(b=>b.classList.toggle("on", b.dataset.t===curTopic && ["labs","learn","flashcards","quiz"].includes(view))); }
+$("topicList").innerHTML = TOPICS.map(t=>`<button data-t="${t.id}">${svg(t.id)}${t.name}</button>`).join("");
+$("topicList").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) goTopic(b.dataset.t); });
+$("labTabs").innerHTML = TOPICS.map(t=>`<button data-lab="${t.id}">${svg(t.id)}${t.name}</button>`).join("");
+$("labTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) showLab(b.dataset.lab); });
+$("tabs").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; e.preventDefault(); history.replaceState(null,"","#"+a.dataset.v); show(a.dataset.v); });
+document.addEventListener("click",e=>{ const g=e.target.closest("[data-go]"); if(!g) return; const v=g.dataset.go; if(g.dataset.lab){ lab=g.dataset.lab; } if(g.dataset.topic){ curTopic=g.dataset.topic; } history.replaceState(null,"","#"+v); show(v); if(v==="learn"&&g.dataset.topic){ const el=$("l-"+g.dataset.topic); if(el) setTimeout(()=>el.scrollIntoView(),30); } if(v==="flashcards"&&g.dataset.topic) fcSetFilter(g.dataset.topic); });
+$("menuBtn").addEventListener("click",()=>document.body.classList.toggle("menu"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("menu"));
+
+/* ================= OVERVIEW ================= */
+$("topicCards").innerHTML = TOPICS.map(t=>`<div class="panel tcard"><div class="ico" style="background:${t.tint}">${svg(t.id)}</div><h3>${t.name}</h3><p>${t.short}</p><div class="row"><button data-go="learn" data-topic="${t.id}">Learn</button><button data-go="labs" data-lab="${t.id}">Lab</button><button data-go="flashcards" data-topic="${t.id}">Cards</button></div></div>`).join("");
+$("loList").innerHTML = LO.map(([t,s],i)=>`<li><label><input type="checkbox" id="lo${i}"><span class="mono">${i+1}</span><span>${s} <small style="color:var(--muted)">· ${LO_HEAD[t]}</small></span></label></li>`).join("");
+const loState=store.get("lrm14-lo",{});
+LO.forEach((x,i)=>{ const id="lo"+i; $(id).checked=!!loState[id]; $(id).addEventListener("change",()=>{ loState[id]=$(id).checked; store.set("lrm14-lo",loState); refreshStats(); }); });
+function refreshStats(){
+  const lo=LO.filter((x,i)=>$("lo"+i).checked).length; $("stLO").textContent=`${lo}/${LO.length}`; $("stLOb").style.width=(lo/LO.length*100)+"%";
+  const kn=Object.keys(fcKnown).length; $("stFC").textContent=`${kn}/${CARDS.length}`; $("stFCb").style.width=(kn/CARDS.length*100)+"%";
+  const best=store.get("lrm14-best",null); $("stQZ").textContent= best==null? "–" : best+"%"; $("stQZb").style.width=(best||0)+"%";
+}
+let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  second:{ vis:[["fn",{i:0,x:1.3,mode:"sd",d2:true}]], cap:"x³ − 3x with f″(x) = 6x dotted: negative on the left (cap), positive on the right (cup).",
+    keys:[["f″","Differentiate f′(x) again."],["f″ > 0","Concave up: the slope is increasing."],["f″ < 0","Concave down: the slope is decreasing."]],
+    f:"f″(x) = d²y/dx²", mistake:"Thinking f″ > 0 means the graph is going up. That's f′ > 0." },
+  incdec:{ vis:[["fn",{i:0,x:1.5,mode:"id"}]], cap:"x³ − 3x rises (green) for x < −1 and x > 1, and falls (red) in between.",
+    keys:[["f′ > 0","Increasing: solve the inequality."],["f′ < 0","Decreasing."],["boundaries","The changes happen where f′ = 0."]],
+    f:"increasing ⇔ f′(x) > 0", mistake:"Giving y values instead of a range of x values." },
+  turning:{ vis:[["fn",{i:1,x:2.5,mode:"tp"}]], cap:"x³ − 6x² + 9x + 1: max at (1, 5), min at (3, 1), inflection at (2, 3).",
+    keys:[["f′ = 0","Solve to find the x values of the turning points."],["f″ test","f″ < 0 max, f″ > 0 min."],["inflection","f″ = 0 and changes sign."]],
+    f:"max: f′ = 0, f″ < 0", mistake:"Putting the x values into f′(x) to get the y values: use f(x)." },
+  maxmin:{ vis:[["mx",{i:0,x:2}]], cap:"Cutting 2 cm squares from a 12 cm sheet gives the biggest box: 128 cm³.",
+    keys:[["one variable","Use the fixed amount to write the quantity in x only."],["= 0","Differentiate, set to 0, solve."],["check","Use f″ or the shape to confirm max or min."]],
+    f:"dV/dx = 0 at the best x", mistake:"Keeping two variables, so you can't differentiate." },
+  rates:{ vis:[["rc",{i:0,t:3}]], cap:"r grows at 2 cm/s, but dA/dt = 2πr × 2 grows as the ripple widens.",
+    keys:[["chain rule","dA/dt = dA/dr × dr/dt."],["v, a","v = ds/dt, a = dv/dt."],["at rest","v = 0."]],
+    f:"dy/dt = dy/dx × dx/dt", mistake:"Putting in the value of r before differentiating." },
+};
+$("learnList").innerHTML = TOPICS.map(t=>{ const L=LEARN[t.id];
+  const vis = L.vis.map((v,k)=>`<canvas class="mini" data-learn="${t.id}" data-k="${k}"></canvas>`).join("");
+  return `<article class="panel lcard" id="l-${t.id}">
+    <div class="vis"><div style="display:grid;gap:8px">${vis}</div><p class="cap">${L.cap}</p></div>
+    <div class="txt"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:${t.tint};color:#3b2b21">${svg(t.id,'width="24" height="24"')}</div><h2 style="font-size:1.5rem">${t.name}</h2></div>
+      <ul class="keys">${L.keys.map(([k,s])=>`<li><i style="background:${t.tint}">${k}</i><span>${autoLink(s)}</span></li>`).join("")}</ul>
+      <div><span class="formula">${L.f}</span></div>
+      <div class="mistake"><b>✕</b><span><b style="color:var(--bad)">Common mistake:</b> ${autoLink(L.mistake)}</span></div>
+      <div class="btns"><button class="primary" data-go="labs" data-lab="${t.id}">Open the lab</button><button data-go="flashcards" data-topic="${t.id}">Flashcards</button></div>
+    </div></article>`; }).join("");
+
+/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["turning","Reading the signs","var(--sage)",["f′ > 0: increasing","f′ < 0: decreasing","f′ = 0: stationary (flat)","f″ > 0: concave up, a minimum if f′ = 0","f″ < 0: concave down, a maximum if f′ = 0"]],
+  ["maxmin","Max/min recipe","var(--apricot)",["Draw a diagram and name the variables","Use the given fact to get one variable","Differentiate and set equal to 0","Solve; check max or min with f″","Answer the question asked, with units"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [0.5,1,1.5,2,2.5,3,4,5].map(x=>{ const v=x*(12-2*x)**2; return `<div class="barrow"><span><b>x = ${x}</b></span><div class="track"><i style="width:${(v/128*100).toFixed(1)}%;background:var(--${x===2?"terra":"sage"})"></i></div><span class="v">${dn(v)} cm³</span></div>`; }).join("") + `<p class="result">The volume rises, peaks at x = 2 (128 cm³), then falls back to 0 at x = 6. dV/dx = 0 finds the peak exactly.</p>`;
+const AROUND = [
+  ["chart","Business","Profit is greatest where the derivative of profit is 0.",[["Max profit","real"]],"var(--blush)"],
+  ["pin","Packaging","Cans and boxes designed to use the least material for a given volume.",[["Min material","neutral"]],"var(--apricot)"],
+  ["bridge","Engineering","Beams bend most where the slope of the deflection curve is 0.",[["Turning points","neutral"]],"var(--sage)"],
+  ["phone","Motion","Speed cameras and phone sensors measure rates: velocity and acceleration.",[["Rates","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"second",label:"Second derivative",col:"var(--blush)",leaves:[["f″ > 0","Cup."],["f″ < 0","Cap."]]},
+  {id:"incdec",label:"Increasing / decreasing",col:"var(--apricot)",leaves:[["f′ > 0","Rising."],["f′ < 0","Falling."]]},
+  {id:"turning",label:"Turning points",col:"var(--sage)",leaves:[["f′ = 0","Flat."],["Inflection","f″ = 0."]]},
+  {id:"maxmin",label:"Max and min",col:"var(--cream)",leaves:[["One variable","Then differentiate."],["Check","Max or min?"]]},
+  {id:"rates",label:"Rates of change",col:"var(--blush)",leaves:[["Chain rule","Link rates."],["v and a","ds/dt, dv/dt."]]},
+];
+let mmSel = {b:0,l:-1};
+function drawMindMap(){
+  const S=$("mm"), cx=550, cy=390, R1=200; let out="";
+  const nodes=[];
+  MM.forEach((b,k)=>{
+    const a=-Math.PI/2 + k*(2*Math.PI/MM.length);
+    const bx=cx+Math.cos(a)*R1*1.3, by=cy+Math.sin(a)*R1*0.85;
+    out+=`<path class="link" d="M${cx},${cy} Q${(cx+bx)/2+Math.sin(a)*30},${(cy+by)/2-Math.cos(a)*30} ${bx},${by}" stroke="${b.col}"/>`;
+    const n=b.leaves.length, side=Math.abs(Math.cos(a))>0.3;
+    b.leaves.forEach((lf,j)=>{
+      const off=j-(n-1)/2;
+      const lx = side? bx+Math.sign(Math.cos(a))*200 : bx+off*150;
+      const ly = side? by+off*40+Math.sin(a)*34 :by+Math.sign(Math.sin(a))*(78+(j%2)*40);
+      out+=`<path class="link" d="M${bx},${by} L${lx},${ly}" stroke="${b.col}" stroke-width="2" opacity=".85"/>`;
+      nodes.push({x:lx,y:ly,t:lf[0],b:k,l:j,cls:""});
+    });
+    nodes.push({x:bx,y:by,t:b.label,b:k,l:-1,cls:"branch",col:b.col});
+  });
+  nodes.forEach(nd=>{
+    const fs = nd.cls==="branch"?17:14, wdt = Math.max(60, nd.t.length*(fs*0.56)+24), ht = nd.cls==="branch"?42:32;
+    const x=Math.max(wdt/2+4,Math.min(1100-wdt/2-4,nd.x)), y=Math.max(ht/2+4,Math.min(776-ht/2,nd.y));
+    const sel = mmSel.b===nd.b && mmSel.l===nd.l;
+    const fill = nd.cls==="branch"? nd.col : "var(--surface)";
+    const stroke = nd.cls==="branch"? nd.col : MM[nd.b].col;
+    out+=`<g class="node ${nd.cls}${sel?" sel":""}" tabindex="0" role="button" data-b="${nd.b}" data-l="${nd.l}"><rect x="${x-wdt/2}" y="${y-ht/2}" width="${wdt}" height="${ht}" rx="${ht/2}" fill="${fill}" stroke="${stroke}"/><text x="${x}" y="${y+5}" text-anchor="middle">${nd.t}</text></g>`;
+  });
+  out+=`<g class="node center"><circle cx="${cx}" cy="${cy}" r="78" fill="var(--terra)"/><text x="${cx}" y="${cy-4}" text-anchor="middle">Differential</text><text x="${cx}" y="${cy+22}" text-anchor="middle">calculus II</text></g>`;
+  S.innerHTML=out; mmDetail();
+}
+function mmDetail(){
+  const b=MM[mmSel.b], t=TOPICS.find(x=>x.id===b.id);
+  const title = mmSel.l<0? b.label : b.leaves[mmSel.l][0];
+  const body = mmSel.l<0? t.short + " Tap a smaller bubble for detail." : b.leaves[mmSel.l][1];
+  $("mmDetail").innerHTML = `<div class="ico" style="background:${b.col}">${svg(b.id)}</div><div><p class="eyebrow">${b.label}</p><h3 style="font-size:1.25rem">${title}</h3><p style="color:var(--muted)">${body}</p></div><button class="primary" data-go="labs" data-lab="${b.id}">Try the lab</button>`;
+}
+$("mm").addEventListener("click",e=>{ const g=e.target.closest(".node[data-b]"); if(!g) return; mmSel={b:+g.dataset.b,l:+g.dataset.l}; drawMindMap(); });
+$("mm").addEventListener("keydown",e=>{ if(e.key!=="Enter"&&e.key!==" ") return; const g=e.target.closest(".node[data-b]"); if(!g) return; e.preventDefault(); mmSel={b:+g.dataset.b,l:+g.dataset.l}; drawMindMap(); });
+
+/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["second","f(x) = x⁴. f″(x)?","12x²."],
+  ["second","f″ > 0 means the curve is…","Concave up (bending like a cup)."],
+  ["second","Another way to write f″(x)?","d²y/dx²."],
+  ["incdec","f is increasing when…","f′(x) > 0."],
+  ["incdec","Where is x² − 4x decreasing?","2x − 4 < 0: x < 2."],
+  ["turning","How do you find turning points?","Solve f′(x) = 0, then find y from f(x)."],
+  ["turning","f′(a) = 0 and f″(a) = −3. What is at x = a?","A local maximum."],
+  ["turning","Point of inflection of x³ − 6x²?","f″ = 6x − 12 = 0: x = 2, point (2, −16)."],
+  ["turning","Turning points of x³ − 3x?","Max (−1, 2), min (1, −2)."],
+  ["maxmin","Two numbers add to 20. Max product?","x(20 − x): x = 10, product 100."],
+  ["maxmin","First step in a max/min problem?","Write the quantity in terms of one variable."],
+  ["rates","dA/dt for a circle?","dA/dt = 2πr × dr/dt."],
+  ["rates","Velocity from s(t)?","v = ds/dt."],
+  ["rates","Acceleration from v(t)?","a = dv/dt."],
+  ["rates","A particle is at rest when…","v = 0."],
+];
+let fcKnown = store.get("lrm14-fc",{}), fcFilter="all", fcOnlyUnknown=false, fcOrder=[], fcIdx=0;
+$("fcFilter").innerHTML = `<button data-f="all">All topics</button>` + TOPICS.map(t=>`<button data-f="${t.id}">${t.name}</button>`).join("");
+$("fcFilter").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) fcSetFilter(b.dataset.f); });
+function fcSetFilter(f){ fcFilter=f; curTopic = f==="all"? null : f; fcBuild(); markTopics(); }
+function fcBuild(){
+  fcOrder = CARDS.map((c,k)=>k).filter(k=>(fcFilter==="all"||CARDS[k][0]===fcFilter) && (!fcOnlyUnknown || !fcKnown[k]));
+  fcIdx=0; document.querySelectorAll("#fcFilter button").forEach(b=>b.classList.toggle("on", b.dataset.f===fcFilter));
+  $("fcUnknown").setAttribute("aria-pressed", fcOnlyUnknown); fcRender();
+}
+function fcRender(){
+  $("fcCard").classList.remove("flip");
+  if(!fcOrder.length){ $("fcTag").textContent="Done"; $("fcQ").textContent="You know every card in this set."; $("fcA").textContent="Reset progress or pick another topic."; $("fcTag2").textContent="Done"; $("fcMeta").textContent=""; return; }
+  const k=fcOrder[fcIdx], [t,q,a]=CARDS[k];
+  setTimeout(()=>{ $("fcA").textContent=a; $("fcTag2").textContent=tname(t); }, reduce?0:200);
+  $("fcTag").textContent=tname(t); $("fcQ").textContent=q;
+  const inSet=CARDS.filter(c=>fcFilter==="all"||c[0]===fcFilter), known=inSet.filter(c=>fcKnown[CARDS.indexOf(c)]).length;
+  $("fcMeta").textContent = `Card ${fcIdx+1} of ${fcOrder.length} · you know ${known} of ${inSet.length} in this set${fcKnown[k]?" · ✓ known":""}`;
+}
+function fcFlip(){ $("fcCard").classList.toggle("flip"); }
+function fcMove(d){ if(!fcOrder.length) return; fcIdx=(fcIdx+d+fcOrder.length)%fcOrder.length; fcRender(); }
+$("fcCard").addEventListener("click",fcFlip);
+$("fcCard").addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); fcFlip(); } });
+document.addEventListener("keydown",e=>{ if(view!=="flashcards"||e.target.tagName==="SELECT") return; if(e.key==="ArrowRight") fcMove(1); if(e.key==="ArrowLeft") fcMove(-1); if(e.key===" "&&e.target===document.body){ e.preventDefault(); fcFlip(); } });
+$("fcPrev").addEventListener("click",()=>fcMove(-1)); $("fcNext").addEventListener("click",()=>fcMove(1));
+$("fcGot").addEventListener("click",()=>{ if(!fcOrder.length) return; fcKnown[fcOrder[fcIdx]]=1; store.set("lrm14-fc",fcKnown); if(fcOnlyUnknown){ fcOrder.splice(fcIdx,1); if(fcIdx>=fcOrder.length) fcIdx=0; fcRender(); } else fcMove(1); });
+$("fcAgain").addEventListener("click",()=>{ if(!fcOrder.length) return; delete fcKnown[fcOrder[fcIdx]]; store.set("lrm14-fc",fcKnown); const k=fcOrder.splice(fcIdx,1)[0]; fcOrder.splice(Math.min(fcOrder.length, fcIdx+3),0,k); fcRender(); });
+$("fcShuffle").addEventListener("click",()=>{ for(let i=fcOrder.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]]; } fcIdx=0; fcRender(); });
+$("fcUnknown").addEventListener("click",()=>{ fcOnlyUnknown=!fcOnlyUnknown; fcBuild(); });
+$("fcReset").addEventListener("click",()=>{ fcKnown={}; store.set("lrm14-fc",fcKnown); fcBuild(); });
+fcBuild();
+
+/* ================= QUIZ ================= */
+const QUIZ = [
+  ["second","If f(x) = x³ + 2x², f″(x) =",["3x² + 4x","6x + 4","6x","3x + 4"],1,"Differentiate twice."],
+  ["second","At a point where f″ < 0 the curve is:",["concave up","concave down","increasing","flat"],1,"Bending like a cap."],
+  ["incdec","f(x) = x² − 6x is increasing for:",["x > 3","x < 3","x > 0","all x"],0,"2x − 6 > 0."],
+  ["incdec","If f′(x) = −2 for all x, f is:",["increasing","decreasing","constant","has a max"],1,"Negative slope everywhere."],
+  ["turning","f(x) = x³ − 12x has a local max at x =",["2","−2","0","12"],1,"3x² − 12 = 0, f″(−2) = −12 < 0."],
+  ["turning","f′(a) = 0 and f″(a) = 4. At x = a there is a:",["maximum","minimum","point of inflection","nothing"],1,"f″ > 0."],
+  ["turning","The point of inflection of y = x³ + 3x² is at x =",["0","−1","1","−3"],1,"6x + 6 = 0."],
+  ["maxmin","A rectangle has perimeter 40 cm. Its maximum area is:",["100 cm²","400 cm²","80 cm²","200 cm²"],0,"A square of side 10."],
+  ["maxmin","In a max/min problem, after solving dA/dx = 0 you should:",["stop","check it is a max or min","differentiate A again for fun","set A = 0"],1,"Use f″ or the context."],
+  ["rates","r increases at 3 cm/s. When r = 5, dA/dt for a circle is:",["30π","15π","10π","75π"],0,"2π(5)(3)."],
+  ["rates","s = t² − 4t. The particle is at rest when t =",["0","2","4","−2"],1,"v = 2t − 4 = 0."],
+];
+let qz = { set:[], idx:0, ans:[], topic:"all" };
+function qzStart(topic="all"){
+  qz.topic=topic; curTopic = topic==="all"? null : topic;
+  qz.set = QUIZ.map((q,k)=>k).filter(k=>topic==="all"||QUIZ[k][0]===topic);
+  for(let i=qz.set.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [qz.set[i],qz.set[j]]=[qz.set[j],qz.set[i]]; }
+  qz.idx=0; qz.ans=[]; qzRender(); markTopics();
+}
+function qzRender(){
+  const el=$("qz"), n=qz.set.length;
+  const sel = `<select id="qzTopic" aria-label="Quiz topic"><option value="all">All topics (${QUIZ.length})</option>${TOPICS.map(t=>`<option value="${t.id}" ${qz.topic===t.id?"selected":""}>${t.name}</option>`).join("")}</select>`;
+  const dots = qz.set.map((k,i)=>`<i class="${i<qz.ans.length?(qz.ans[i]?"ok":"no"):i===qz.idx?"cur":""}"></i>`).join("");
+  if(qz.idx>=n){
+    const r=qz.ans.filter(Boolean).length, pct=Math.round(r/n*100);
+    if(qz.topic==="all"){ const best=store.get("lrm14-best",null); if(best==null||pct>best) store.set("lrm14-best",pct); }
+    const circ=2*Math.PI*62;
+    el.innerHTML = `<div class="qz-top"><h2>Quiz</h2>${sel}</div><div class="panel final">
+      <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--grid)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${pct>=70?"var(--good)":pct>=40?"var(--apricot)":"var(--bad)"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${circ*pct/100} ${circ}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" style="font:700 30px ${C.fd};fill:var(--ink)">${pct}%</text></svg>
+      <h3 style="font-size:1.5rem">${r} out of ${n} correct</h3><p style="color:var(--muted)">${pct>=80?"Excellent work. You're ready for exam questions.":pct>=50?"Good start. Review the ones you missed, then try again.":"Have another look at the Learn cards and labs, then try again."}</p>
+      <div class="btns"><button class="primary" id="qzAgain">Try again</button><button data-go="flashcards">Practise with flashcards</button></div>
+      <div class="review">${qz.set.map((k,i)=>qz.ans[i]?"":`<div><b>${QUIZ[k][1]}</b><br><span style="color:var(--good)">✓ ${QUIZ[k][2][QUIZ[k][3]]}</span> · ${QUIZ[k][4]}</div>`).join("")}</div></div>`;
+    $("qzAgain").addEventListener("click",()=>qzStart(qz.topic));
+  } else {
+    const k=qz.set[qz.idx], [t,q,opts]=QUIZ[k];
+    el.innerHTML = `<div class="qz-top"><div><p class="eyebrow">Question ${qz.idx+1} of ${n}</p><h2>Quiz</h2></div>${sel}</div><div class="dots">${dots}</div>
+      <div class="panel qcard"><span class="pill t" style="justify-self:start">${tname(t)}</span><h3>${q}</h3><div class="opts">${opts.map((o,j)=>`<button data-o="${j}"><span>${"ABCD"[j]}</span>${o}</button>`).join("")}</div><div id="qzWhy"></div></div>`;
+    el.querySelector(".opts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||qz.ans.length>qz.idx) return; const j=+b.dataset.o, right=QUIZ[k][3];
+      qz.ans.push(j===right);
+      el.querySelectorAll(".opts button").forEach((x,i)=>{ if(i===right) x.classList.add("right"); else if(i===j) x.classList.add("wrong"); x.disabled=true; });
+      $("qzWhy").innerHTML = `<div class="why"><b style="color:${j===right?"var(--good)":"var(--bad)"}">${j===right?"Correct!":"Not quite."}</b> ${QUIZ[k][4]}</div><div class="btns" style="margin-top:12px"><button class="primary" id="qzNext">${qz.idx+1<n?"Next question →":"See my score"}</button><button data-go="labs" data-lab="${t}">Open the lab</button></div>`;
+      el.querySelectorAll(".dots i")[qz.idx].className = j===right?"ok":"no";
+      $("qzNext").addEventListener("click",()=>{ qz.idx++; qzRender(); }); $("qzNext").focus(); });
+  }
+  $("qzTopic").addEventListener("change",e=>qzStart(e.target.value));
+}
+qzStart("all");
+
+/* ================= GLOSSARY ================= */
+let glTopic="all", glLetter=null;
+const glFirst = g => { const c=g.t[0].normalize("NFD")[0]; return /[A-Za-z]/.test(c) ? c.toUpperCase() : "#"; };
+GLOSS.sort((a,b)=>a.t.localeCompare(b.t));
+$("glTopics").innerHTML = `<button data-t="all">All</button>` + TOPICS.map(t=>`<button data-t="${t.id}">${t.name}</button>`).join("");
+$("glTopics").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; glTopic=b.dataset.t; glLetter=null; glRender(); });
+$("glLetters").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.disabled) return; glLetter = glLetter===b.dataset.l? null : b.dataset.l; glRender(); });
+$("glSearch").addEventListener("input",()=>{ glLetter=null; glRender(); });
+function glRender(){
+  const q=$("glSearch").value.trim().toLowerCase();
+  const base=GLOSS.filter(g=>(glTopic==="all"||g.topic===glTopic) && (!q || (g.t+" "+g.aka+" "+g.d+" "+(g.f||"")).toLowerCase().includes(q)));
+  const have=new Set(base.map(glFirst));
+  $("glLetters").innerHTML = ["#",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(l=>`<button data-l="${l}" ${have.has(l)?"":"disabled"} class="${glLetter===l?"on":""}">${l}</button>`).join("");
+  document.querySelectorAll("#glTopics button").forEach(b=>b.classList.toggle("on",b.dataset.t===glTopic));
+  const list=base.filter(g=>!glLetter||glFirst(g)===glLetter);
+  $("glCount").textContent = `${list.length} term${list.length===1?"":"s"}`;
+  $("glList").innerHTML = list.length? list.map(g=>`<article class="panel gl-item" id="${g.id}"><header><h3>${g.t}</h3>${g.aka?`<span class="aka">${g.aka}</span>`:""}</header><p>${g.d}</p>${g.f?`<div><span class="formula">${g.f}</span></div>`:""}<div class="foot"><span class="pill t">${tname(g.topic)}</span><button data-go="labs" data-lab="${g.topic}">Open the lab</button></div></article>`).join("")
+    : `<div class="panel pad empty">No terms match "${$("glSearch").value.replace(/</g,"&lt;")}". Try a shorter word or pick "All".</div>`;
+}
+glRender();
+function glJump(term){
+  const g=glossBy(term); if(!g) return;
+  $("glSearch").value=""; glTopic="all"; glLetter=null; glRender();
+  history.replaceState(null,"","#glossary"); show("glossary");
+  const el=$(g.id); if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1600); }
+}
+const glPop=document.createElement("div"); glPop.id="glPop"; glPop.hidden=true; glPop.setAttribute("role","dialog"); document.body.appendChild(glPop);
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".gl");
+  if(t){ e.preventDefault(); const g=glossBy(t.dataset.g); if(!g) return;
+    glPop.innerHTML=`<b>${g.t}${g.aka?` <span style="font:500 .8rem ${C.fm};opacity:.75">(${g.aka})</span>`:""}</b><span>${g.d}</span>${g.f?`<span class="mono">${g.f}</span>`:""}<button data-gj="${g.t}">Open in glossary</button>`;
+    glPop.hidden=false; const r=t.getBoundingClientRect(), pw=glPop.offsetWidth;
+    glPop.style.left=Math.max(16,Math.min(innerWidth-pw-16,r.left))+scrollX+"px"; glPop.style.top=r.bottom+scrollY+8+"px"; return; }
+  const j=e.target.closest("[data-gj]"); if(j){ glPop.hidden=true; glJump(j.dataset.gj); return; }
+  if(!e.target.closest("#glPop")) glPop.hidden=true;
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") glPop.hidden=true; });
+
+/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Find the turning points and determine their nature","Solve f′ = 0, find y from f, classify each with f″.","Find the turning points of y = x³ − 3x² − 9x and their nature."],
+  ["Find the point of inflection","Solve f″ = 0 and find the point.","Find the point of inflection of y = x³ − 6x² + 4."],
+  ["Find the range of values of x for which f is increasing","Solve f′(x) > 0.","For which x is x³ − 12x increasing?"],
+  ["Find the maximum value","Find where the derivative is 0, then the value of the quantity there.","Find the maximum area of the field."],
+  ["Find the rate at which","Use the chain rule linking the rates; include units.","Find the rate at which the area is increasing when r = 4."],
+  ["Show that the volume is given by","Build the formula from the diagram; every step visible.","Show that V = x(12 − 2x)²."],
+];
+$("cmds").innerHTML = CMDS.map(([w,m,e])=>`<div class="cmd"><b>${w}</b><p>${m}</p><em>e.g. "${e}"</em></div>`).join("");
+
+// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const polyS = terms => { let s=""; terms.filter(([c])=>c!==0).forEach(([c,p],k)=>{ const a=Math.abs(c), body=(a===1&&p>0?"":String(a))+(p===0?"":p===1?"x":"x"+spw(p)); s += k? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; };
+const fac = p => p===0? "x" : `(x ${p<0?"+":"−"} ${Math.abs(p)})`;
+const PTYPES = {
+  d2q:{ name:"Second derivative", gen(){ const n=rnd(3,5), m=rnd(2,n-1), a=nz(-4,4), b=nz(-6,6), c=rnd(-9,9), d=rnd(-9,9), k=nz(-2,2), ans=a*n*(n-1)*k**(n-2)+b*m*(m-1)*k**(m-2);
+      const f2=polyS([[a*n*(n-1),n-2],[b*m*(m-1),m-2]]);
+      return { q:`f(x) = <b>${polyS([[a,n],[b,m],[c,1],[d,0]])}</b>. Find <b>f″(${mn(k)})</b>.`, ans, tol:0.4, unit:"", steps:[`f′(x) = ${polyS([[a*n,n-1],[b*m,m-1],[c,0]])}`,`f″(x) = ${f2}`,`f″(${mn(k)}) = ${ans}`], _f:x=>a*x**n+b*x**m+c*x+d, _x:k }; } },
+  tpq:{ name:"Turning points", gen(){ let p, q; do{ p=rnd(-4,3); q=rnd(p+1,4); }while((p+q)%2!==0); const s=pick([1,-1]), d=rnd(-9,9), B=-1.5*s*(p+q), Cc=3*s*p*q, f=x=>s*x**3+B*x*x+Cc*x+d, xm=s>0?p:q, ans=f(xm), f2=6*s*xm+2*B;
+      return { q:`f(x) = <b>${polyS([[s,3],[B,2],[Cc,1],[d,0]])}</b>. Find the <b>y-coordinate of the local maximum</b>.`, ans, tol:0.4, unit:"", steps:[`f′(x) = ${polyS([[3*s,2],[2*B,1],[Cc,0]])} = ${s<0?"−":""}3${fac(p)}${fac(q)}`,`f′(x) = 0 at x = ${mn(p)} and x = ${mn(q)}`,`f″(x) = ${polyS([[6*s,1],[2*B,0]])}; f″(${mn(xm)}) = ${mn(f2)} < 0, so x = ${mn(xm)} is the maximum`,`f(${mn(xm)}) = ${mn(ans)}`], _f:f, _xm:xm }; } },
+  ipq:{ name:"Point of inflection", gen(){ const a=nz(-2,2), x0=nz(-3,3), b=-3*a*x0, c=nz(-9,9), d=rnd(-9,9), f=x=>a*x**3+b*x*x+c*x+d, ans=f(x0);
+      return { q:`f(x) = <b>${polyS([[a,3],[b,2],[c,1],[d,0]])}</b>. Find the <b>y-coordinate of the point of inflection</b>.`, ans, tol:0.4, unit:"", steps:[`f′(x) = ${polyS([[3*a,2],[2*b,1],[c,0]])}`,`f″(x) = ${polyS([[6*a,1],[2*b,0]])} = 0 ⇒ x = ${mn(x0)}`,`f(${mn(x0)}) = ${mn(ans)}`], _f:f, _xi:x0 }; } },
+  optq:{ name:"Max / min problem", gen(){ const kind=pick(["wall","box","num"]);
+      if(kind==="wall"){ const L=4*rnd(5,25), ans=L*L/8; return { q:`A farmer has <b>${L} m</b> of fencing to make a rectangular pen against a long straight wall (fence on three sides only). Find the <b>maximum area</b> in m².`, ans, tol:0.4, unit:"m²", steps:[`Width x (two sides), length ${L} − 2x: A = x(${L} − 2x) = ${L}x − 2x²`,`dA/dx = ${L} − 4x = 0 ⇒ x = ${L/4}; d²A/dx² = −4 < 0 (max)`,`A = ${L/4} × ${L/2} = ${ans} m²`], _q:x=>x*(L-2*x), _r:[0,L/2] }; }
+      if(kind==="box"){ const k=rnd(1,5), S=6*k, ans=16*k**3; return { q:`An open box is made from a square sheet of side <b>${S} cm</b> by cutting a square of side x from each corner and folding up the sides. Find the <b>maximum volume</b> in cm³.`, ans, tol:0.4, unit:"cm³", steps:[`V = x(${S} − 2x)²`,`dV/dx = (${S} − 2x)(${S} − 6x) = 0 ⇒ x = ${k} (x = ${S/2} gives V = 0)`,`V = ${k} × ${4*k}² = ${ans} cm³`], _q:x=>x*(S-2*x)**2, _r:[0,S/2] }; }
+      const N=3*rnd(2,10), ans=4*N**3/27; return { q:`x and y are positive and <b>x + y = ${N}</b>. Find the <b>maximum value of xy²</b>.`, ans, tol:0.4, unit:"", steps:[`x = ${N} − y, so P = (${N} − y)y² = ${N}y² − y³`,`dP/dy = ${2*N}y − 3y² = y(${2*N} − 3y) = 0 ⇒ y = ${2*N/3}; d²P/dy² = ${2*N} − 6y = ${-2*N} < 0`,`x = ${N/3}: P = ${N/3} × ${2*N/3}² = ${ans}`], _q:y=>(N-y)*y*y, _r:[0,N] }; } },
+  rateq:{ name:"Rates of change", gen(){ const kind=pick(["circle","sphere","particle","square"]);
+      if(kind==="circle"){ const a=rnd(1,4), r=rnd(2,12), ans=2*PI*r*a; return { q:`The radius of a circular oil spill grows at <b>${a} cm/s</b>. Find the rate at which the area is increasing when <b>r = ${r} cm</b>, to two decimal places.`, ans, tol:0.006, unit:"cm²/s", steps:[`A = πr², dA/dr = 2πr`,`dA/dt = dA/dr × dr/dt = 2π(${r})(${a})`,`= ${2*r*a}π = ${dn(ans,4)} cm²/s`], _chk:()=>{ const hh=1e-5; return (PI*(r+a*hh)**2-PI*(r-a*hh)**2)/(2*hh); } }; }
+      if(kind==="sphere"){ const V=10*rnd(5,30), r=rnd(2,10), ans=V/(4*PI*r*r); return { q:`Air is pumped into a spherical balloon at <b>${V} cm³/s</b>. Find the rate at which the radius is increasing when <b>r = ${r} cm</b>, to three decimal places.`, ans, tol:0.0006, unit:"cm/s", steps:[`V = (4/3)πr³, dV/dr = 4πr²`,`dr/dt = dV/dt ÷ dV/dr = ${V} ÷ (4π × ${r*r})`,`= ${dn(ans,5)} cm/s`], _chk:()=>{ const vol=4/3*PI*r**3, hh=1e-4; return (Math.cbrt(3*(vol+V*hh)/(4*PI))-Math.cbrt(3*(vol-V*hh)/(4*PI)))/(2*hh); } }; }
+      if(kind==="square"){ const c=rnd(2,6), x=rnd(3,15), ans=2*x*c; return { q:`The side of a square grows at <b>${c} mm/s</b>. Find the rate at which its area is increasing when the side is <b>${x} mm</b>.`, ans, tol:0.4, unit:"mm²/s", steps:[`A = x², dA/dx = 2x`,`dA/dt = 2x × dx/dt = 2(${x})(${c})`,`= ${ans} mm²/s`], _chk:()=>((x+c*1e-5)**2-(x-c*1e-5)**2)/2e-5 }; }
+      const a=rnd(2,6), b=rnd(1,12), k=rnd(1,5), acc=Math.random()<0.5, ans= acc? 6*k-2*a : 3*k*k-2*a*k+b;
+      return { q:`A particle moves so that <b>s = ${polyS([[1,3],[-a,2],[b,1]])}</b> metres after t seconds. Find its <b>${acc?"acceleration":"velocity"}</b> when <b>t = ${k}</b>.`, ans, tol:0.4, unit:acc?"m/s²":"m/s", steps:[`v = ds/dt = 3t² − ${2*a}t + ${b}`.replace(/\+ 0$/,""),...(acc?[`a = dv/dt = 6t − ${2*a}`,`a(${k}) = ${6*k} − ${2*a} = ${mn(ans)} m/s²`]:[`v(${k}) = ${3*k*k} − ${2*a*k} + ${b} = ${mn(ans)} m/s`])], _chk:()=>{ const sf=t=>t**3-a*t*t+b*t, hh=1e-3; return acc? (sf(k+hh)-2*sf(k)+sf(k-hh))/(hh*hh) : (sf(k+hh)-sf(k-hh))/(2*hh); } }; } },
+};
+let pType="d2q", pCur=null, pRight=0, pTried=0, pDone=false;
+$("prType").innerHTML = Object.entries(PTYPES).map(([k,v])=>`<button data-k="${k}">${v.name}</button>`).join("");
+$("prType").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; pType=b.dataset.k; pNew(); });
+function pNew(){ pCur=PTYPES[pType].gen(); pDone=false; $("pq").innerHTML=pCur.q; $("paUnit").textContent=pCur.unit; $("paIn").value=""; $("paFb").innerHTML="";
+  document.querySelectorAll("#prType button").forEach(b=>b.classList.toggle("on",b.dataset.k===pType)); }
+function pSteps(){ return `<div class="steps">${pCur.steps.map(s=>`<span>${s}</span>`).join("")}</div>`; }
+$("paCheck").addEventListener("click",()=>{
+  const raw=$("paIn").value.replace(/[^\d.,\-]/g,"").replace(/,(?=\d{3}(\D|$))/g,"").replace(",",".");
+  const x=parseFloat(raw);
+  if(!Number.isFinite(x)){ $("paFb").innerHTML=`<div class="fb no">Type a number first, for example 12.5 or 66.</div>`; return; }
+  const ok=Math.abs(x-pCur.ans) <= (pCur.tol!=null? pCur.tol : Math.max(0.051, Math.abs(pCur.ans)*0.005));
+  if(!pDone){ pTried++; if(ok) pRight++; pDone=true; }
+  $("paFb").innerHTML = ok? `<div class="fb ok"><b style="color:var(--good)">Correct!</b>${pSteps()}</div>`
+    : `<div class="fb no"><b style="color:var(--bad)">Not quite.</b> Differentiate carefully, set f′(x) = 0 for turning points and use f″ to decide max or min. Try again or show the solution.</div>`;
+  $("paScore").textContent=`This session: ${pRight} correct out of ${pTried}.`;
+});
+$("paIn").addEventListener("keydown",e=>{ if(e.key==="Enter") $("paCheck").click(); });
+$("paShow").addEventListener("click",()=>{ if(!pDone){ pTried++; pDone=true; $("paScore").textContent=`This session: ${pRight} correct out of ${pTried}.`; } $("paFb").innerHTML=`<div class="fb"><b>Worked solution</b>${pSteps()}</div>`; });
+$("paNext").addEventListener("click",pNew);
+pNew();
+
+// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["If f′(a) = 0, there is always a maximum or minimum at x = a.",0,"It could be a stationary point of inflection, like x³ at 0."],
+  ["f″(x) > 0 means the curve is concave up.",1,"The slope is increasing: a cup shape."],
+  ["If f′(x) > 0 the graph is rising.",1,"Positive slope."],
+  ["At a local maximum, f″ is positive.",0,"It's negative (or zero); positive means minimum."],
+  ["A point of inflection must have a horizontal tangent.",0,"Only stationary ones do; x³ − 3x has an inflection at 0 with slope −3."],
+  ["The y-coordinate of a turning point comes from f(x).",1,"Put the x value into the original function."],
+  ["If the radius of a circle grows steadily, the area grows steadily too.",0,"dA/dt = 2πr dr/dt grows with r."],
+  ["Acceleration is the derivative of velocity.",1,"a = dv/dt."],
+  ["A local maximum is always the largest value of the function.",0,"It's only the largest nearby; a cubic goes higher elsewhere."],
+  ["d²y/dx² means (dy/dx)².",0,"It means differentiate twice."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Curve sketching", intro:"f(x) = x³ − 3x² − 9x + 5.",
+    parts:[["a","Find f′(x) and f″(x).",4,"f′ = 3x² − 6x − 9 (2); f″ = 6x − 6 (2)."],
+      ["b","Find the coordinates of the turning points and determine their nature.",10,"3(x − 3)(x + 1) = 0 (3); x = −1, 3 (2); f(−1) = 10, f(3) = −22 (2); f″(−1) = −12 max, f″(3) = 12 min (3)."],
+      ["c","Find the point of inflection.",4,"6x − 6 = 0, x = 1 (2); (1, −6) (2)."],
+      ["d","Find the range of values of x for which f is decreasing.",4,"f′ < 0 between the roots: −1 < x < 3 (4)."]] },
+  { title:"The best box", intro:"An open box is made from a rectangular sheet 16 cm by 10 cm by cutting a square of side x from each corner.",
+    parts:[["a","Show that the volume is V = 4x³ − 52x² + 160x.",5,"V = x(16 − 2x)(10 − 2x) (3); expand (2)."],
+      ["b","Find the value of x that gives the maximum volume.",8,"dV/dx = 12x² − 104x + 160 = 0 (3); 4(3x − 20)(x − 2) = 0 (2); x = 2 (x = 20/3 too big) (3)."],
+      ["c","Find the maximum volume.",4,"V = 2 × 12 × 6 = 144 cm³ (4)."],
+      ["d","Use the second derivative to confirm it is a maximum.",3,"V″ = 24x − 104 = −56 < 0 (3)."]] },
+  { title:"Rates of change", intro:"",
+    parts:[["a","The radius of a circle increases at 0.5 cm/s. Find the rate of increase of the area when r = 8 cm.",5,"dA/dt = 2πr dr/dt (2) = 2π(8)(0.5) = 8π cm²/s (3)."],
+      ["b","A particle moves so that s = t³ − 9t² + 24t. Find when it is at rest.",6,"v = 3t² − 18t + 24 (2); 3(t − 2)(t − 4) = 0 (2); t = 2 s and t = 4 s (2)."],
+      ["c","Find the acceleration at each of these times.",4,"a = 6t − 18 (2); a(2) = −6, a(4) = 6 m/s² (2)."],
+      ["d","A spherical balloon is inflated at 200 cm³/s. Find dr/dt when r = 5 cm.",6,"dV/dr = 4πr² (2); dr/dt = 200/(100π) (2) = 2/π ≈ 0.637 cm/s (2)."]] },
+];
+$("longqs").innerHTML = LONGQ.map((L,i)=>`<article class="lq"><header><p class="eyebrow">Question ${i+1} · ${L.parts.reduce((a,p)=>a+p[2],0)} marks</p><h3>${L.title}</h3><p>${L.intro}</p></header>
+  <div class="parts">${L.parts.map(([l,q,m,ms])=>`<div class="part"><div class="q"><b>(${l})</b><span>${q}</span><span class="marks">${m} marks</span></div><details><summary>Show marking guide</summary><div class="ms">${ms}</div></details></div>`).join("")}</div></article>`).join("");
+
+// Revision checklist (red / amber / green)
+const RAG = ["The second derivative","Increasing and decreasing","Turning points and inflection","Max and min problems","Rates of change"];
+const ragState=store.get("lrm14-rag",{});
+function ragRender(){ $("rag").innerHTML = RAG.map((s,i)=>`<div class="ragrow"><span>${s}</span><div class="btns">${["r","a","g"].map(c=>`<button data-i="${i}" data-c="${c}" class="${ragState[i]===c?c:""}" aria-label="${{r:"Not yet",a:"Nearly",g:"Confident"}[c]}" aria-pressed="${ragState[i]===c}"></button>`).join("")}</div></div>`).join(""); }
+$("rag").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const i=b.dataset.i; ragState[i] = ragState[i]===b.dataset.c? undefined : b.dataset.c; store.set("lrm14-rag",ragState); ragRender(); });
+ragRender();
+const SKILLS = [["Classify with f″","Negative max, positive min.","Turning points lab"],["Solve f′ > 0","Give a range of x.","Increasing and decreasing lab"],["One variable","Use the given fact first.","Max and min lab"],["Chain the rates","dA/dt = dA/dr × dr/dt.","Rates of change lab"],["y from f","Not from f′.","Turning points lab"]];
+const skState=store.get("lrm14-skills",{});
+$("skills").innerHTML = SKILLS.map(([t,d,w],i)=>`<label><input type="checkbox" data-i="${i}" ${skState[i]?"checked":""}><span><b>${t}</b><small>${d} Practise in: ${w}.</small></span></label>`).join("");
+$("skills").addEventListener("change",e=>{ skState[e.target.dataset.i]=e.target.checked; store.set("lrm14-skills",skState); });
+
+/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+const toggle = (id, st, key, upd) => $(id).addEventListener("click",()=>{ st[key]=!st[key]; $(id).setAttribute("aria-pressed",st[key]); upd(); });
+const setRange = (id, a, b, st, key) => { const s=$(id); s.min=a; s.max=b; st[key]=Math.min(b,Math.max(a,st[key])); s.value=st[key]; };
+const CV = {};
+const near = (Q,x) => { let best=null; [...Q.tp.map(([a,k])=>[a,k]),...Q.ip.filter(a=>!Q.tp.some(([b])=>b===a)).map(a=>[a,"ip"])].forEach(([a,k])=>{ if(Math.abs(a-x)<0.08) best=[a,k]; }); return best; };
+// second derivative
+const sd = {i:0,x:1,mode:"sd",d1:false,d2:true};
+btnPick("sdPick", FN.map(Q=>Q.t), sd, "i", ()=>{ setRange("sdX",FN[sd.i].xa,FN[sd.i].xb,sd,"x"); sdUpd(); });
+function sdUpd(){ const Q=FN[sd.i], x=sd.x, f2=Q.d2(x); $("sdXo").textContent=dn(x);
+  setReadout($("sdOut"),[["f(x)",Q.t],["f′(x)",Q.ds],["f″(x)",Q.d2s],[`At x = ${dn(x)}`,`f = ${dn(Q.f(x),3)}, f′ = ${dn(Q.d(x),3)}, f″ = ${dn(f2,3)}`],["Shape",Math.abs(f2)<0.05?"f″ ≈ 0: the bend may be switching (inflection?)":f2>0?"concave up ∪ (f″ > 0): slope increasing":"concave down ∩ (f″ < 0): slope decreasing"]]); if(CV.sd) CV.sd.redraw(); }
+slide([["sdX","x"]], sd, sdUpd); toggle("sdD", sd, "d1", sdUpd); toggle("sdE", sd, "d2", sdUpd);
+// increasing / decreasing
+const idS = {i:0,x:1,mode:"id",d1:true};
+btnPick("idPick", FN.map(Q=>Q.t), idS, "i", ()=>{ setRange("idX",FN[idS.i].xa,FN[idS.i].xb,idS,"x"); idUpd(); });
+function idUpd(){ const Q=FN[idS.i], x=idS.x, m=Q.d(x); $("idXo").textContent=dn(x);
+  setReadout($("idOut"),[["f(x)",Q.t],["f′(x)",Q.ds],["f′(x) = 0 at",Q.tp.map(([a])=>"x = "+mn(a)).join(", ")],["Increasing (f′ > 0)",Q.inc],["Decreasing (f′ < 0)",Q.dec],[`At x = ${dn(x)}`,`f′ = ${dn(m,3)}: ${Math.abs(m)<0.02?"flat":m>0?"rising":"falling"}`]]); if(CV.id) CV.id.redraw(); }
+slide([["idX","x"]], idS, idUpd); toggle("idD", idS, "d1", idUpd);
+// turning points
+const tp = {i:0,x:1,mode:"tp",d1:false};
+btnPick("tpPick", FN.map(Q=>Q.t), tp, "i", ()=>{ setRange("tpX",FN[tp.i].xa,FN[tp.i].xb,tp,"x"); tpUpd(); });
+function tpUpd(){ const Q=FN[tp.i], x=tp.x, nb=near(Q,x); $("tpXo").textContent=dn(x);
+  const rows=[["f(x)",Q.t],["f′(x) = 0",`${Q.ds} = 0 ⇒ ${Q.tp.map(([a])=>"x = "+mn(a)).join(" or ")}`]];
+  Q.tp.forEach(([a,k])=>rows.push([`(${mn(a)}, ${mn(Q.f(a))})`,`f″ = ${mn(Q.d2(a))}: ${kindName(k)}`]));
+  rows.push(["Inflection (f″ = 0)",Q.ip.map(a=>`(${dn(a)}, ${dn(Q.f(a))})`).join(", ")]);
+  rows.push([`At x = ${dn(x)}`, nb? `you're on the ${nb[1]==="ip"?"point of inflection":kindName(nb[1])}` : `f′ = ${dn(Q.d(x),3)}, f″ = ${dn(Q.d2(x),3)}`]);
+  setReadout($("tpOut"),rows); if(CV.tp) CV.tp.redraw(); }
+slide([["tpX","x"]], tp, tpUpd); toggle("tpD", tp, "d1", tpUpd);
+// max / min
+const mx = {i:0,x:1};
+btnPick("mxPick", MX.map(Q=>Q.t), mx, "i", ()=>{ const Q=MX[mx.i]; mx.x=Q.xa+(Q.xb-Q.xa)*0.2; setRange("mxX",Q.xa,Q.xb,mx,"x"); mxUpd(); });
+function mxUpd(){ const Q=MX[mx.i], x=mx.x, m=Q.dq(x), vx=Q.xl||"x"; $("mxXo").textContent=dn(x);
+  const near0=Math.abs(x-Q.best)<(Q.xb-Q.xa)*0.012;
+  setReadout($("mxOut"),[["Problem",Q.note],["Formula",Q.qs],["Derivative",Q.dqs],[`At ${vx} = ${dn(x)}`,`${Q.sym} = ${dn(Q.q(x),1)} ${Q.unit}, slope ${dn(m,2)}`],["Hint",near0?`slope ≈ 0: this is the ${Q.kind}imum!`:(m>0)===(Q.kind==="max")?`slope ${m>0?"positive":"negative"}: make ${vx} bigger`:`slope ${m>0?"positive":"negative"}: make ${vx} smaller`],["Best",Q.ans]]); if(CV.mx) CV.mx.redraw(); }
+slide([["mxX","x"]], mx, mxUpd);
+// rates
+const rc = {i:0,t:2};
+btnPick("rcPick", RC.map(Q=>Q.t), rc, "i", ()=>{ const Q=RC[rc.i]; rc.t=Q.t0; setRange("rcT",Q.ta,Q.tb,rc,"t"); rcUpd(); });
+function rcUpd(){ const Q=RC[rc.i]; $("rcTo").textContent=dn(rc.t); setReadout($("rcOut"),[["Situation",Q.note],[`t = ${dn(rc.t)} s`,""],...Q.rd(rc.t)].filter(r=>r[1]!=="")); if(CV.rc) CV.rc.redraw(); }
+slide([["rcT","t"]], rc, rcUpd);
+setRange("sdX",FN[0].xa,FN[0].xb,sd,"x"); setRange("idX",FN[0].xa,FN[0].xb,idS,"x"); setRange("tpX",FN[0].xa,FN[0].xb,tp,"x"); setRange("mxX",MX[0].xa,MX[0].xb,mx,"x"); setRange("rcT",RC[0].ta,RC[0].tb,rc,"t");
+
+/* ================= CREATE CANVASES ================= */
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const x=reduce?1.4:2*Math.sin(heroT*0.5); drawFN(s.ctx,s.w,s.h,{i:0,x,mode:"tp",compact:true}); }, 440);
+CV.sd = makeCanvas($("sdC"), 0.58, 260, s => drawFN(s.ctx,s.w,s.h,sd), 460);
+CV.id = makeCanvas($("idC"), 0.58, 260, s => drawFN(s.ctx,s.w,s.h,idS), 460);
+CV.tp = makeCanvas($("tpC"), 0.58, 260, s => drawFN(s.ctx,s.w,s.h,tp), 460);
+CV.mx = makeCanvas($("mxC"), 0.58, 280, s => drawMX(s.ctx,s.w,s.h,mx), 460);
+CV.rc = makeCanvas($("rcC"), 0.58, 280, s => drawRC(s.ctx,s.w,s.h,rc), 460);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  fn:(s,o)=>drawFN(s.ctx,s.w,s.h,{...o,compact:true}), mx:(s,o)=>drawMX(s.ctx,s.w,s.h,{...o,compact:true}), rc:(s,o)=>drawRC(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["fn",{i:0,x:1.5,mode:"id"}], n2:["fn",{i:1,x:2.5,mode:"tp"}], n3:["mx",{i:0,x:2}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+sdUpd(); idUpd(); tpUpd(); mxUpd(); rcUpd();
+
+/* ================= LOOP / THEME / START ================= */
+if(!reduce){ (function loop(t){ heroT=t/1000; if(view==="overview" && hero.el.offsetParent) hero.redraw(); requestAnimationFrame(loop); })(0); }
+const rerender=()=>{ readColors(); sims.forEach(s=>{ if(s.el.offsetParent) s.redraw(); else s.w=0; }); if(view==="mindmap") drawMindMap(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",rerender);
+new MutationObserver(rerender).observe(root,{attributes:true,attributeFilter:["data-theme","data-font"]});
+if(document.fonts) document.fonts.ready.then(rerender);
+const startHash = (location.hash||"").slice(1);
+show(VIEWS.includes(startHash)? startHash : "overview", {keepScroll:true});
+})();
+</script>
+

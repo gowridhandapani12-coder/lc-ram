@@ -20,7 +20,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Done (2026-12-06) |
 | 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Done (2026-12-06) |
 | 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Done (2026-12-06) |
-| 14 | Differential Calculus II (5) | `ch14-differential-calculus-ii.html` | Not started |
+| 14 | Differential Calculus II (5) | `ch14-differential-calculus-ii.html` | Done (2026-12-06) |
 | 15 | Integral Calculus (7) | `ch15-integral-calculus.html` | Not started |
 
 ## Chapter 1 contents
@@ -103,6 +103,10 @@ Labs: powers of i on the unit circle, Argand diagram with modulus and conjugate,
 
 Labs: slope traced along a curve, limits closing in from both sides (holes, a jump, continuity), chord-to-tangent first principles, and tangent labs for the power, chain, product/quotient, trig, inverse trig and e/ln rules (with slope graphs), plus implicit differentiation on a circle, ellipse and hyperbola. Trainer: power rule, chain rule, product/quotient, e and ln, trig.
 
+## Chapter 14 contents
+
+Labs: second derivative with f′ and f″ graphs and concavity, increasing/decreasing (curve coloured by the sign of f′), turning points and points of inflection with the second derivative test, max/min problems (open box, fence by a wall, can of soup) with a live picture beside the graph, and rates of change (ripple, balloon, particle with velocity and acceleration). Trainer: second derivative, turning points, point of inflection, max/min problems, rates of change.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -120,3 +124,4 @@ Labs: slope traced along a curve, limits closing in from both sides (holes, a ju
 | 2026-12-06 | Chapter 11 Proof by Induction | (same session) |
 | 2026-12-06 | Chapter 12 Complex Numbers | (same session) |
 | 2026-12-06 | Chapter 13 Differential Calculus I | (same session) |
+| 2026-12-06 | Chapter 14 Differential Calculus II | (same session) |

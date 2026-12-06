@@ -11,7 +11,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 2 | Algebra II (9) | `ch2-algebra-ii.html` | Done (2026-12-06) |
 | 3 | Algebra III (6) | `ch3-algebra-iii.html` | Done (2026-12-06) |
 | 4 | Length, Area and Volume (4) | `ch4-length-area-and-volume.html` | Done (2026-12-06) |
-| 5 | Real Numbers (6) | `ch5-real-numbers.html` | Not started |
+| 5 | Real Numbers (6) | `ch5-real-numbers.html` | Done (2026-12-06) |
 | 6 | Functions (11) | `ch6-functions.html` | Not started |
 | 7 | Indices and Logarithms (6) | `ch7-indices-and-logarithms.html` | Not started |
 | 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Not started |
@@ -60,6 +60,17 @@ diagonal, triangular prism) · Round solids (cylinder, cone with slant height, s
 · Strips under a curve (n = 1–16 trapezia, true area by Simpson, error %). 4 goals, 18 flashcards, 11 quiz questions,
 27 glossary terms, 6 trainer types (each sampled 1500×, 0 wrong), true/false drill, 3 long questions.
 
+## Chapter 5 contents
+
+Sections: introduction (number systems) · factors, multiples and prime factors · integers and rational numbers ·
+irrational numbers · rounding and significant figures · orders of magnitude and scientific notation. Labs: Where does
+it live? (nested ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ with 12 numbers placed) · Prime Venn (HCF/LCM from prime factors) · Stop or repeat?
+(long-division digits and remainders, recurring block, back to a fraction) · Spiral of roots (Theodorus spiral,
+simplify √n, rationalise) · Zoom and round (d.p./s.f. on a zoomed number line, % error) · Powers of ten (log scale
+with landmarks, order of magnitude). 6 goals, 20 flashcards, 12 quiz questions, 25 glossary terms, 6 trainer types
+(each sampled 1500×, 0 wrong; exact answers use a per-question tolerance `tol`, added to build-page.js), true/false
+drill, 3 long questions.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -68,3 +79,4 @@ diagonal, triangular prism) · Round solids (cylinder, cone with slant height, s
 | 2026-12-06 | Chapter 2 Algebra II | (same session as Chapter 1) |
 | 2026-12-06 | Chapter 3 Algebra III | (same session) |
 | 2026-12-06 | Chapter 4 Length, Area and Volume | 5-hour window 4% at start; weekly 35% at start |
+| 2026-12-06 | Chapter 5 Real Numbers | (same session) |

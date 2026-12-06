@@ -32,6 +32,7 @@ rep("What the spec's assessment criteria reward at a high level. Tick them off a
 if (cfg.feedback) rep("Write the model first, check your units (m³ → L, s → h), and round only at the end. Try again or show the solution.", cfg.feedback);
 rep("function rr(ctx,x,y,w,h,r){ r=Math.min(r,h/2,w/2);", "function rr(ctx,x,y,w,h,r){ if(w<0){ x+=w; w=-w; } if(h<0){ y+=h; h=-h; } r=Math.max(0,Math.min(r,h/2,w/2));");
 rep('const glFirst = g => /[A-Za-z]/.test(g.t[0]) ? g.t[0].toUpperCase() : "#";', 'const glFirst = g => { const c=g.t[0].normalize("NFD")[0]; return /[A-Za-z]/.test(c) ? c.toUpperCase() : "#"; };');
+rep("const ok=Math.abs(x-pCur.ans) <= Math.max(0.051, Math.abs(pCur.ans)*0.005);", "const ok=Math.abs(x-pCur.ans) <= (pCur.tol!=null? pCur.tol : Math.max(0.051, Math.abs(pCur.ans)*0.005));");
 // strip the other site's subject tabs; tools/site.js adds this site's own
 t = t.split("<!--subj-nav-->").map((part,i)=> i===0? part : part.slice(part.indexOf("<!--/subj-nav-->")+16).replace(/^\r?\n[ \t]*/,"")).join("");
 if (t.includes("@@")) throw "leftover @@";

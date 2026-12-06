@@ -1,0 +1,593 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:5@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 5</span>
+          <h1 style="margin-top:12px">Real Numbers.<br>Every number<br><em>has a home.</em></h1>
+          <p class="lede">Natural numbers, integers, rationals and irrationals, and how they fit inside each other. Prime factors, HCF and LCM. Fractions as decimals that stop or repeat forever. Surds and why √2 can't be a fraction. Then rounding, significant figures, scientific notation and orders of magnitude.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated spiral of right-angled triangles whose sides are the square roots of 1, 2, 3 and so on"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/6</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Six sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 5 (Real Numbers) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 4 Length, Area and Volume. Next: Chapter 6 Functions.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Pick a number and see what kind it is.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="sets">
+        <div class="labhead"><span class="pill t">Where does it live?</span><p class="goal">ℕ (natural numbers 1, 2, 3, …) sits inside ℤ (integers), which sits inside ℚ (rationals, any p/q), which sits inside ℝ (all real numbers). The real numbers outside ℚ are the irrationals. Tap a number to see its smallest set and its place on the number line.</p></div>
+        <div class="panel sim">
+          <canvas id="nsC" aria-label="Nested sets N, Z, Q inside R, with the irrationals, and the chosen number highlighted"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Number</span><div class="btns" id="nsPick"></div></div>
+          </div>
+          <div class="readout" id="nsOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Why is √9 a natural number but √8 is not rational?</div><div class="try"><b>2</b>Is 0 a natural number here? Which set is it in?</div><div class="try"><b>3</b>Name a rational number between 0.3 and 0.34.</div></div>
+      </div>
+
+      <div class="lab" data-lab="primes" hidden>
+        <div class="labhead"><span class="pill t">Prime Venn</span><p class="goal">Every whole number above 1 is a product of primes in exactly one way. Put the prime factors of two numbers in a Venn diagram: the overlap multiplies to the HCF, and everything together multiplies to the LCM. Check that HCF × LCM = a × b.</p></div>
+        <div class="panel sim">
+          <canvas id="prC" aria-label="Venn diagram of the prime factors of the two numbers"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="prA">a <output id="prAo">360</output></label><input type="range" id="prA" min="2" max="1000" step="1" value="360"></div>
+            <div class="ctl"><label for="prB">b <output id="prBo">756</output></label><input type="range" id="prB" min="2" max="1000" step="1" value="756"></div>
+          </div>
+          <div class="readout" id="prOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find two numbers whose HCF is 1. What is their LCM?</div><div class="try"><b>2</b>Make b a multiple of a. What are the HCF and LCM?</div><div class="try"><b>3</b>Find a prime with the slider. What does its circle look like?</div></div>
+      </div>
+
+      <div class="lab" data-lab="rational" hidden>
+        <div class="labhead"><span class="pill t">Stop or repeat?</span><p class="goal">Dividing p by q, each step leaves a remainder smaller than q. Either a remainder is 0 (the decimal stops) or a remainder repeats, and then the digits repeat forever. A fraction in lowest terms terminates exactly when q has no prime factors except 2 and 5.</p></div>
+        <div class="panel sim">
+          <canvas id="raC" aria-label="Decimal digits of p over q, with the repeating block highlighted and the remainders underneath"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="raP">p <output id="raPo">5</output></label><input type="range" id="raP" min="1" max="60" step="1" value="5"></div>
+            <div class="ctl"><label for="raQ">q <output id="raQo">7</output></label><input type="range" id="raQ" min="2" max="60" step="1" value="7"></div>
+          </div>
+          <div class="readout" id="raOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Which q from 2 to 20 give terminating decimals?</div><div class="try"><b>2</b>Why can the repeating block of p/7 be at most 6 digits long?</div><div class="try"><b>3</b>Turn the recurring decimal back into a fraction by hand.</div></div>
+      </div>
+
+      <div class="lab" data-lab="irrational" hidden>
+        <div class="labhead"><span class="pill t">Spiral of roots</span><p class="goal">Start with a right-angled triangle with sides 1 and 1: its hypotenuse is √2. Add a side of 1 at right angles each time and you get √3, √4, √5, … Most of these are irrational: they can't be written as p/q. Simplify a surd by taking out the largest square factor.</p></div>
+        <div class="panel sim">
+          <canvas id="irC" aria-label="Spiral of right-angled triangles up to the square root of n"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="irN">n <output id="irNo">18</output></label><input type="range" id="irN" min="2" max="80" step="1" value="18"></div>
+          </div>
+          <div class="readout" id="irOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Which n give whole-number hypotenuses?</div><div class="try"><b>2</b>Simplify √72 on paper, then check.</div><div class="try"><b>3</b>Rationalise 6 ÷ √3.</div></div>
+      </div>
+
+      <div class="lab" data-lab="round" hidden>
+        <div class="labhead"><span class="pill t">Zoom and round</span><p class="goal">Rounding picks the nearer of two neighbours. Zoom in on the place you're rounding to: look at the next digit. 5 or more rounds up. Significant figures count from the first non-zero digit. The error is the gap between the true and rounded values.</p></div>
+        <div class="panel sim">
+          <canvas id="roC" aria-label="Zoomed number line showing the number between its two rounding neighbours"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Round to</span><div class="btns" id="roMode"><button data-m="dp" aria-pressed="false">Decimal places</button><button data-m="sf" aria-pressed="true">Significant figures</button></div></div>
+            <div class="ctl"><label for="roK">How many <output id="roKo">3</output></label><input type="range" id="roK" min="0" max="5" step="1" value="3"></div>
+            <div class="ctl"><span class="lbl">Number</span><div class="btns"><button id="roNew">New number</button></div></div>
+          </div>
+          <div class="readout" id="roOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Round 0.004 507 to 2 s.f. Which zeros count?</div><div class="try"><b>2</b>Why does 3.995 to 2 d.p. become 4.00?</div><div class="try"><b>3</b>Find the percentage error of each rounding.</div></div>
+      </div>
+
+      <div class="lab" data-lab="sci" hidden>
+        <div class="labhead"><span class="pill t">Powers of ten</span><p class="goal">Scientific notation writes a number as a × 10ⁿ with 1 ≤ a &lt; 10 and n an integer. On a powers-of-ten scale every step is ten times bigger. The order of magnitude is the power of 10 you get when you round a to 1 or 10.</p></div>
+        <div class="panel sim">
+          <canvas id="scC" aria-label="Powers-of-ten scale from tiny to huge sizes, with the chosen number marked"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="scA">a <output id="scAo">1.7</output></label><input type="range" id="scA" min="1" max="9.9" step="0.1" value="1.7"></div>
+            <div class="ctl"><label for="scN">n <output id="scNo">0</output></label><input type="range" id="scN" min="-12" max="12" step="1" value="0"></div>
+          </div>
+          <div class="readout" id="scOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Write the size of a red blood cell in scientific notation.</div><div class="try"><b>2</b>How many times bigger is the Earth than a person?</div><div class="try"><b>3</b>What's 4.7 × 10⁻³ as an ordinary number?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Real Numbers"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Which method?</h2></div><p>Match the question to the method.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Fractions as decimals</p><h2>Stops, repeats, or neither</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>3/8 = 0.375</h3><p>8 = 2³: the decimal stops.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>5/7 = 0.714285…</h3><p>7 isn't 2 or 5: the 6 digits repeat.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>√2 = 1.41421…</h3><p>Irrational: never stops, never repeats.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Rounding π = 3.14159265…</p><h2>More significant figures, smaller error</h2></div><p>Percentage error of each rounding.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Numbers around you</p><h2>Where you'll use them</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Real Numbers</h3>
+          <ol class="tips">
+            <li>Prime factorise with a factor tree or repeated division, and write the answer with indices: 360 = 2³ × 3² × 5.</li>
+            <li>HCF: common primes to the <b>lowest</b> power. LCM: all primes to the <b>highest</b> power.</li>
+            <li>Recurring decimal to fraction: multiply by 10ⁿ to line up the repeats, then subtract.</li>
+            <li>Proof that √2 is irrational: assume p/q in lowest terms, show p and q are both even, contradiction.</li>
+            <li>Surds: take out square factors (√72 = 6√2); rationalise by multiplying top and bottom by the surd.</li>
+            <li>Significant figures start at the first non-zero digit. Keep trailing zeros that matter: 4.00.</li>
+            <li>Scientific notation: 1 ≤ a &lt; 10. Percentage error = (error ÷ true value) × 100%.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in number questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Real numbers on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Number sets</span><span class="big">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</span><dl><dt>ℝ \ ℚ</dt><dd>irrationals: √2, π, e</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Primes</span><span class="big">360 = 2³ × 3² × 5</span><dl><dt>Unique</dt><dd>only one prime factorisation</dd></dl></div>
+        <div class="panel fcell"><span class="pill">HCF · LCM</span><span class="big">HCF: lowest powers · LCM: highest powers</span><dl><dt>Check</dt><dd>HCF × LCM = a × b</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Decimals</span><span class="big">p/q terminates ⇔ q = 2ᵐ5ⁿ (lowest terms)</span></div>
+        <div class="panel fcell"><span class="pill">Recurring → fraction</span><span class="big">0.(36) : 100x − x = 36 → x = 36/99 = 4/11</span></div>
+        <div class="panel fcell"><span class="pill">Surds</span><span class="big">√(ab) = √a √b · a/√b = a√b/b</span></div>
+        <div class="panel fcell"><span class="pill">Rounding</span><span class="big">next digit ≥ 5 → round up</span><dl><dt>s.f.</dt><dd>from the first non-zero digit</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Errors</span><span class="big">% error = |true − estimate| ÷ true × 100</span></div>
+        <div class="panel fcell"><span class="pill a">Scientific notation</span><span class="big">a × 10ⁿ, 1 ≤ a &lt; 10, n ∈ ℤ</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 5 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  sets:'<rect x="2" y="4" width="20" height="16" rx="3"/><rect x="5" y="7" width="11" height="10" rx="2"/><rect x="7.5" y="9.5" width="5" height="5" rx="1"/>',
+  primes:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+  rational:'<path d="M6 12h12M12 5v2M12 17v2"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="18" r="1"/>',
+  irrational:'<path d="M3 13l3-2 4 9 5-16h6"/>',
+  round:'<path d="M3 12h18M7 9v6M17 9v6"/><path d="M12 8l3 4-3 4"/>',
+  sci:'<path d="M4 20h16M6 20V10M11 20V6M16 20V3"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"sets", name:"Number systems", short:"ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, and the irrationals.", tint:"var(--blush)"},
+  {id:"primes", name:"Factors, multiples, primes", short:"Prime factorisation, HCF and LCM.", tint:"var(--apricot)"},
+  {id:"rational", name:"Integers and rationals", short:"Fractions as terminating or recurring decimals.", tint:"var(--sage)"},
+  {id:"irrational", name:"Irrational numbers", short:"Surds, √2 is irrational, rationalising.", tint:"var(--cream)"},
+  {id:"round", name:"Rounding and significant figures", short:"Decimal places, s.f., error and % error.", tint:"var(--blush)"},
+  {id:"sci", name:"Scientific notation", short:"a × 10ⁿ and orders of magnitude.", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["sets","recognise natural numbers, integers, rationals and irrationals, and how the sets are nested"],
+  ["primes","write numbers as products of primes and find the HCF and LCM"],
+  ["rational","convert between fractions and terminating or recurring decimals"],
+  ["irrational","simplify surds, rationalise denominators and prove that √2 is irrational"],
+  ["round","round to decimal places or significant figures and find percentage errors"],
+  ["sci","calculate in scientific notation and state orders of magnitude"],
+];
+const LO_HEAD = {sets:"5.1",primes:"5.2",rational:"5.3",irrational:"5.4",round:"5.5",sci:"5.6"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Natural numbers","ℕ","The counting numbers 1, 2, 3, …","sets"],
+  ["Integers","ℤ","Whole numbers, positive, negative and zero: …, −2, −1, 0, 1, 2, …","sets"],
+  ["Rational numbers","ℚ","Numbers that can be written p/q with p, q integers and q ≠ 0.","sets"],
+  ["Real numbers","ℝ","All the numbers on the number line, rational and irrational.","sets"],
+  ["Subset","⊂","A set whose members all belong to another set.","sets"],
+  ["Factor","divisor","A whole number that divides another exactly.","primes"],
+  ["Multiple","","The result of multiplying a number by a whole number.","primes"],
+  ["Prime number","","A natural number greater than 1 whose only factors are 1 and itself.","primes"],
+  ["Composite number","","A natural number greater than 1 that isn't prime.","primes"],
+  ["Prime factorisation","","Writing a number as a product of primes, e.g. 360 = 2³ × 3² × 5.","primes"],
+  ["Highest common factor","HCF","The largest number that divides two numbers.","primes"],
+  ["Lowest common multiple","LCM","The smallest number that both numbers divide into.","primes"],
+  ["Terminating decimal","","A decimal that stops, such as 0.375.","rational"],
+  ["Recurring decimal","","A decimal with a block of digits that repeats forever, such as 0.142857142857…","rational"],
+  ["Lowest terms","","A fraction whose numerator and denominator have HCF 1.","rational"],
+  ["Irrational number","","A real number that can't be written p/q; its decimal never stops or repeats.","irrational"],
+  ["Surd","","A root that is irrational, such as √2 or ∛5.","irrational"],
+  ["Rationalise","","Rewrite a fraction so there is no surd in the denominator.","irrational"],
+  ["Proof by contradiction","","Assume the opposite of what you want and show it leads to something impossible.","irrational"],
+  ["Decimal places","d.p.","The number of digits after the decimal point.","round"],
+  ["Significant figures","s.f.","Digits counted from the first non-zero digit.","round"],
+  ["Error","","The difference between the true value and an estimate.","round"],
+  ["Percentage error","","(error ÷ true value) × 100%.","round"],
+  ["Scientific notation","standard form","a × 10ⁿ with 1 ≤ a < 10 and n an integer.","sci"],
+  ["Order of magnitude","","The power of 10 a number is closest to.","sci"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["irrational","Irrational number"],["significant figures","Significant figures"],["recurring","Recurring decimal"],["HCF","Highest common factor"],["LCM","Lowest common multiple"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const SUPS = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻"};
+const sup = n => String(n).split("").map(c=>SUPS[c]||c).join("");
+function primeFac(n){ const f={}; for(let p=2;p*p<=n;p++) while(n%p===0){ f[p]=(f[p]||0)+1; n/=p; } if(n>1) f[n]=(f[n]||0)+1; return f; }
+const facText = f => Object.keys(f).length? Object.keys(f).map(Number).sort((a,b)=>a-b).map(p=>p+(f[p]>1?sup(f[p]):"")).join(" × ") : "1";
+// Number sets
+const NUMS = [
+  {t:"7", v:7, sets:"N"}, {t:"√9", v:3, sets:"N"}, {t:"−3", v:-3, sets:"Z"}, {t:"0", v:0, sets:"Z"},
+  {t:"3/4", v:0.75, sets:"Q"}, {t:"−1.5", v:-1.5, sets:"Q"}, {t:"0.3 recurring", v:1/3, sets:"Q"}, {t:"22/7", v:22/7, sets:"Q"},
+  {t:"√2", v:Math.SQRT2, sets:"I"}, {t:"π", v:Math.PI, sets:"I"}, {t:"−√5", v:-Math.sqrt(5), sets:"I"}, {t:"e", v:Math.E, sets:"I"},
+];
+const SETNAME = {N:"natural number (ℕ)", Z:"integer (ℤ), not natural", Q:"rational (ℚ), not an integer", I:"irrational (ℝ but not ℚ)"};
+function drawSets(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, nl=cp?0:56, H=h-nl-12, fs=cp?10:14, sel=NUMS[o.i];
+  const R=[8,8,w-16,H-8], Qr=[18,cp?24:34,(w-16)*0.64,H-(cp?26:38)], Zr=[Qr[0]+12,Qr[1]+(cp?18:28),Qr[2]*0.66,Qr[3]-(cp?28:40)], Nr=[Zr[0]+12,Zr[1]+(cp?18:28),Zr[2]*0.55,Zr[3]-(cp?28:40)];
+  [[R,C.sage,0.14,"ℝ real"],[Qr,C.apricot,0.22,"ℚ rational"],[Zr,C.blush,0.35,"ℤ integers"],[Nr,C.terra,0.25,"ℕ natural"]].forEach(([r,col,al,lab])=>{ rr(ctx,r[0],r[1],r[2],r[3],cp?8:14); ctx.save(); ctx.globalAlpha=al; ctx.fillStyle=col; ctx.fill(); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=1.2; ctx.stroke(); text(ctx,lab,r[0]+8,r[1]+(cp?11:17),C.ink,F(cp?9:13,800),"left"); });
+  text(ctx,"irrational",Qr[0]+Qr[2]+(R[2]-Qr[2]-10)/2+8,R[1]+(cp?11:17),C.ink,F(cp?9:13,800),"center");
+  const slot = {N:[Nr,[]], Z:[Zr,[]], Q:[Qr,[]], I:[[Qr[0]+Qr[2]+6,R[1]+20,R[2]-Qr[2]-14,R[3]-24],[]]};
+  NUMS.forEach((n,i)=>slot[n.sets][1].push(i));
+  Object.entries(slot).forEach(([k,[r,ids]])=>{ ids.forEach((id,j)=>{ let x,y; const inner = k==="Z"? [Zr[0]+Nr[2]+18, Zr[1]+22, Zr[2]-Nr[2]-24, Zr[3]-28] : k==="Q"? [Qr[0]+Zr[2]+18, Qr[1]+22, Qr[2]-Zr[2]-24, Qr[3]-28] : [r[0]+6,r[1]+(cp?14:20),r[2]-12,r[3]-(cp?18:28)];
+    x=inner[0]+inner[2]/2; y=inner[1]+(j+0.5)*inner[3]/ids.length; const on=id===o.i; if(on){ rr(ctx,x-(cp?26:46),y-(cp?9:14),cp?52:92,cp?18:28,8); ctx.fillStyle=C.terra; ctx.fill(); }
+    text(ctx,NUMS[id].t,x,y+(cp?4:5),on?(C["on-accent"]||"#fff"):C.ink,F(cp?9:fs,800),"center"); }); });
+  if(cp) return; const y0=h-26, L=24, X=v=>L+(v+4)/8*(w-2*L); line(ctx,L,y0,w-L,y0,C.ink,1.5); for(let v=-4;v<=4;v++){ line(ctx,X(v),y0-5,X(v),y0+5,C.ink,1); text(ctx,mn(v),X(v),y0+18,C.muted,M(11),"center"); }
+  circle(ctx,X(sel.v),y0,7,C.terra,C.ink,1.5); text(ctx,sel.t,X(sel.v),y0-12,C.ink,F(13,800),"center"); }
+// Prime Venn
+function drawVenn(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, fa=primeFac(o.a), fb=primeFac(o.b), L=[], Cm=[], Rt=[];
+  new Set([...Object.keys(fa),...Object.keys(fb)].map(Number)).forEach(p=>{ const x=fa[p]||0, y=fb[p]||0, m=Math.min(x,y); for(let i=0;i<m;i++) Cm.push(p); for(let i=m;i<x;i++) L.push(p); for(let i=m;i<y;i++) Rt.push(p); });
+  const r=Math.min(h*0.4,w*0.26), cy=h/2+(cp?6:10), c1=w/2-r*0.55, c2=w/2+r*0.55;
+  [[c1,C.apricot],[c2,C.sage]].forEach(([cx,col])=>{ ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fill(); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.stroke(); });
+  text(ctx,`a = ${o.a}`,c1-r*0.5,cy-r-(cp?4:10),C.ink,F(cp?11:15,800),"center"); text(ctx,`b = ${o.b}`,c2+r*0.5,cy-r-(cp?4:10),C.ink,F(cp?11:15,800),"center");
+  const put=(arr,cx,wd)=>{ const n=arr.length, cols=Math.max(1,Math.ceil(Math.sqrt(n))), rows=Math.ceil(n/cols), fs=cp?10:Math.max(12,Math.min(20,r/rows/1.6)); arr.forEach((p,i)=>{ const cI=i%cols, rI=Math.floor(i/cols); text(ctx,String(p),cx+(cI-(cols-1)/2)*wd/cols,cy+(rI-(rows-1)/2)*fs*1.5+fs*0.35,C.ink,F(fs,800),"center"); }); };
+  put(L,c1-r*0.5,r*0.8); put(Cm,w/2,r*0.6); put(Rt,c2+r*0.5,r*0.8); }
+// Long division to decimals
+function decExp(p,q,max=30){ const ip=Math.floor(p/q); let r=p%q; const digits=[], rems=[], seen={}; let start=-1;
+  while(digits.length<max){ if(r===0) break; if(seen[r]!=null){ start=seen[r]; break; } seen[r]=digits.length; rems.push(r); r*=10; digits.push(Math.floor(r/q)); r%=q; }
+  return {ip,digits,rems,start,term:r===0&&start<0}; }
+function drawDec(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, E=o.irr? {ip:1,digits:"41421356237309504880".split("").map(Number),rems:[],start:-1,term:false} : decExp(o.p,o.q), n=Math.min(E.digits.length,cp?10:22), bw=Math.min((w-(cp?40:90))/(n+1.5),cp?22:46), x0=(w-(n+1.5)*bw)/2, y=h*(cp?0.42:0.36), fs=cp?12:20;
+  text(ctx,`${E.ip}.`,x0+bw*0.75,y+fs*0.36,C.ink,F(fs,800),"center");
+  for(let i=0;i<n;i++){ const x=x0+(i+1.5)*bw, rec=E.start>=0&&i>=E.start; rr(ctx,x-bw/2+2,y-bw/2,bw-4,bw,cp?4:6); ctx.save(); ctx.globalAlpha=rec?0.55:0.2; ctx.fillStyle=rec?C.apricot:C.sage; ctx.fill(); ctx.restore();
+    text(ctx,String(E.digits[i]),x,y+fs*0.36,C.ink,F(fs,800),"center"); if(!cp&&E.rems[i]!=null) text(ctx,String(E.rems[i]),x,y+bw*0.5+20,C.muted,M(11),"center"); }
+  if(E.start>=0){ const xa=x0+(E.start+1.5)*bw-bw/2+2, len=E.digits.length-E.start; line(ctx,xa,y-bw/2-(cp?4:8),xa+len*bw-4,y-bw/2-(cp?4:8),C.terra,cp?2:3); }
+  const msg = o.irr? "never stops, never repeats" : E.term? "terminates" : E.start>=0? `repeats every ${E.digits.length-E.start} digit${E.digits.length-E.start>1?"s":""}` : "…";
+  text(ctx,msg,w/2,h-(cp?10:18),E.term?C.good:o.irr?C.bad:C.terra,F(cp?11:15,800),"center"); if(!cp) text(ctx,"remainders",x0,y+bw*0.5+20,C.muted,F(11),"right"); }
+// Spiral of Theodorus
+function drawSpiral(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, n=o.n, R=Math.sqrt(n), s=Math.min(w,h)/(2*R+1.2), cx=w/2, cy=h/2; let th=0;
+  for(let k=1;k<n;k++){ const r1=Math.sqrt(k), r2=Math.sqrt(k+1), dth=Math.atan(1/Math.sqrt(k)), P1=[cx+r1*s*Math.cos(th),cy-r1*s*Math.sin(th)], P2=[cx+r2*s*Math.cos(th+dth),cy-r2*s*Math.sin(th+dth)], sq=Number.isInteger(r2), last=k===n-1;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(...P1); ctx.lineTo(...P2); ctx.closePath(); ctx.globalAlpha=last?0.6:sq?0.45:0.18; ctx.fillStyle=last?C.apricot:sq?C.terra:C.sage; ctx.fill(); ctx.globalAlpha=1; ctx.strokeStyle=C.line; ctx.lineWidth=0.8; ctx.stroke(); ctx.restore();
+    line(ctx,P1[0],P1[1],P2[0],P2[1],C.ink,1); if(last){ line(ctx,cx,cy,P2[0],P2[1],C.terra,cp?2:3); if(!cp) text(ctx,`√${n}`,(cx+P2[0])/2+8,(cy+P2[1])/2-8,C.terra,F(15,800),"left"); }
+    th+=dth; }
+  if(n===1) line(ctx,cx,cy,cx+s,cy,C.terra,3); }
+// Rounding zoom
+function roundTo(x,mode,k){ if(mode==="dp"){ const f=10**k; return Math.round(x*f+1e-9*Math.sign(x))/f; } return Number(x.toPrecision(Math.max(1,k))); }
+function placeOf(x,mode,k){ return mode==="dp"? 10**(-k) : 10**(Math.floor(Math.log10(Math.abs(x)))-Math.max(1,k)+1); }
+function drawRound(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, u=placeOf(o.x,o.mode,o.k), lo=Math.floor(o.x/u+1e-12)*u, hi=lo+u, rv=roundTo(o.x,o.mode,o.k), L=cp?20:50, X=v=>L+(v-lo)/u*(w-2*L), y=h*0.55, fs=cp?10:14;
+  line(ctx,L-10,y,w-L+10,y,C.ink,2); for(let i=0;i<=10;i++){ const v=lo+i*u/10; line(ctx,X(v),y-(i%5?5:10),X(v),y+(i%5?5:10),C.ink,i%5?1:1.6); }
+  const dec=Math.max(0,-Math.floor(Math.log10(u)+1e-9)+1); [[lo,"lower"],[hi,"upper"]].forEach(([v,l])=>{ const on=Math.abs(v-rv)<u/1e6; circle(ctx,X(v),y,cp?5:8,on?C.good:C.surface,on?C.good:C.muted,2); text(ctx,(+v.toFixed(dec)).toString(),X(v),y+(cp?20:32),on?C.good:C.muted,F(fs,800),"center"); });
+  text(ctx,"halfway",X(lo+u/2),y+(cp?20:32),C.muted,F(cp?9:12),"center"); circle(ctx,X(o.x),y,cp?4:6,C.terra,C.ink,1.5); text(ctx,String(o.x),X(o.x),y-(cp?12:20),C.terra,F(cp?11:16,800),"center");
+  arrowHead(ctx,X(rv)+(rv>o.x?-12:12),y-(cp?16:28),rv>o.x?1:-1,0,C.good,cp?6:9); line(ctx,X(o.x),y-(cp?16:28),X(rv)+(rv>o.x?-14:14),y-(cp?16:28),C.good,2); }
+// Powers of ten
+const MARKS = [["H atom",1e-10],["Virus",1e-7],["Blood cell",8e-6],["Sand grain",5e-4],["Ant",5e-3],["Person",1.7],["Croagh Patrick",764],["Ireland",4.9e5],["Earth",1.27e7],["Earth to Sun",1.5e11]];
+function drawPow(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, L=cp?14:30, X=e=>L+(e+12)/24*(w-2*L), y=h*0.52, v=o.a*10**o.n, fs=cp?9:12;
+  ctx.save(); const g=ctx.createLinearGradient(L,0,w-L,0); g.addColorStop(0,C.sage); g.addColorStop(1,C.apricot); ctx.globalAlpha=0.5; ctx.fillStyle=g; ctx.fillRect(L,y-6,w-2*L,12); ctx.restore();
+  for(let e=-12;e<=12;e++){ line(ctx,X(e),y-(e%3?6:10),X(e),y+(e%3?6:10),C.ink,e%3?1:1.6); if(e%3===0) text(ctx,`10${sup(e)}`,X(e),y+(cp?20:28),C.muted,F(fs,700),"center"); }
+  if(!cp) MARKS.forEach(([t,m],i)=>{ const e=Math.log10(m), up=i%2===0, yy=up?y-34-(i%4===0?16:0):y+50+(i%4===1?16:0); line(ctx,X(e),y+(up?-8:8),X(e),yy+(up?4:-12),C.line,1); text(ctx,t,X(e),yy,C.ink,F(11,700),"center"); });
+  circle(ctx,X(Math.log10(v)),y,cp?5:9,C.terra,C.ink,1.5); if(!cp) text(ctx,"metres",w-L,h-8,C.muted,F(11),"right"); }
+function sciPlain(a,n){ let s=a.toFixed(1).replace(".",""), p=1+n; if(s.endsWith("0")&&s.length>1){ s=s.slice(0,-1); } let out; if(p<=0) out="0."+"0".repeat(-p)+s; else if(p>=s.length) out=s+"0".repeat(p-s.length); else out=s.slice(0,p)+"."+s.slice(p);
+  const [ip,fp]=out.split("."); return ip.replace(/\B(?=(\d{3})+(?!\d))/g," ")+(fp?"."+fp.replace(/(\d{3})(?=\d)/g,"$1 "):""); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  sets:{ vis:[["sets",{i:8}]], cap:"√2 lives in ℝ but outside ℚ: it's irrational.",
+    keys:[["ℕ","1, 2, 3, … (here 0 is not a natural number)."],["ℚ","Any p/q with q ≠ 0: includes every integer and every terminating or recurring decimal."],["ℝ\\ℚ","Irrationals: √2, π, e. Decimals that never stop or repeat."]],
+    f:"ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", mistake:"Thinking a long decimal like 0.142857142857… is irrational. It repeats, so it's rational (1/7)." },
+  primes:{ vis:[["venn",{a:360,b:756}]], cap:"360 = 2³ × 3² × 5 and 756 = 2² × 3³ × 7. Overlap 2² × 3² = 36 is the HCF.",
+    keys:[["2,3,5…","Break the number down with a factor tree until every branch ends in a prime."],["∩","HCF: multiply the common primes, lowest powers."],["∪","LCM: multiply all the primes, highest powers."]],
+    f:"HCF × LCM = a × b", mistake:"Multiplying all the common primes to the highest power for the HCF. Use the lowest." },
+  rational:{ vis:[["dec",{p:5,q:7}]], cap:"5/7 = 0.714285 714285…: the remainders 5, 1, 3, 2, 6, 4 come back round.",
+    keys:[["÷","Divide p by q. Each remainder is less than q."],["2,5","Lowest terms: terminates only if q's prime factors are 2s and 5s."],["10ⁿ","Recurring → fraction: multiply by 10ⁿ (n = block length) and subtract."]],
+    f:"x = 0.(36) → 99x = 36 → x = 4/11", mistake:"Using 100x − x for 0.1(6). Only one digit repeats, and it starts one place later: use 100x − 10x." },
+  irrational:{ vis:[["spiral",{n:9}]], cap:"√2, √3, √5… are irrational; √4 and √9 are whole numbers (shaded darker).",
+    keys:[["√ab","√(ab) = √a × √b: take out the largest square factor. √72 = √36 × √2 = 6√2."],["÷√","Rationalise: multiply top and bottom by the surd. 6/√3 = 6√3/3 = 2√3."],["⊥","√2 irrational: assume √2 = p/q in lowest terms; then p and q are both even. Contradiction."]],
+    f:"√72 = 6√2", mistake:"Adding unlike surds: √2 + √3 is not √5." },
+  round:{ vis:[["rnd",{x:3.14159,mode:"sf",k:3}]], cap:"3.14159 to 3 s.f.: it's between 3.14 and 3.15, nearer 3.14.",
+    keys:[["5↑","Look at the next digit: 5 or more rounds up."],["s.f.","Count from the first non-zero digit: 0.00450 has 3 s.f."],["%","% error = (|true − estimate| ÷ true) × 100."]],
+    f:"% error = error ÷ true × 100", mistake:"Dropping zeros that are significant: 3.995 to 2 d.p. is 4.00, not 4." },
+  sci:{ vis:[["pow",{a:1.7,n:0}]], cap:"A person is about 1.7 × 10⁰ m tall; the Earth is about 1.27 × 10⁷ m across.",
+    keys:[["a","1 ≤ a < 10."],["n","n counts how many places the point moved: right for small numbers gives negative n."],["×÷","Multiply: multiply the a's, add the powers. Divide: divide the a's, subtract the powers. Then tidy a."]],
+    f:"a × 10ⁿ, 1 ≤ a < 10", mistake:"Leaving an answer as 34 × 10⁵. Tidy it to 3.4 × 10⁶." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["primes","Whole numbers","var(--apricot)",["Is it prime? Test primes up to its square root","Prime factorise: factor tree","HCF: common primes, lowest powers","LCM: all primes, highest powers","Word problems: 'together again' → LCM"]],
+  ["rational","Decimals and surds","var(--sage)",["Fraction → decimal: divide","Recurring → fraction: × 10ⁿ and subtract","Simplify a surd: largest square factor","Rationalise: × surd ÷ surd","Approximate: round, then find the % error"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,3,4,5].map(k=>{ const v=Number(Math.PI.toPrecision(k)), e=Math.abs(v-Math.PI)/Math.PI*100; return `<div class="barrow"><span><b>${k} s.f.: ${v}</b></span><div class="track"><i style="width:${Math.max(1,Math.min(100,e/4.6*100)).toFixed(1)}%;background:var(--${k<2?"terra":k<4?"apricot":"sage"})"></i></div><span class="v">${e<0.01?e.toFixed(5):e.toFixed(3)}%</span></div>`; }).join("") + `<p class="result">Each extra significant figure cuts the error roughly tenfold.</p>`;
+const AROUND = [
+  ["phone","Online security","Encryption that protects your banking relies on how hard it is to find the prime factors of a huge number.",[["Primes","real"]],"var(--blush)"],
+  ["chart","Timetables","Two buses every 12 and 18 minutes leave together again after the LCM, 36 minutes.",[["LCM","neutral"]],"var(--apricot)"],
+  ["pin","Measurement","Every measurement is rounded; engineers state significant figures and percentage error.",[["Rounding","neutral"]],"var(--sage)"],
+  ["bridge","Science","Distances in space and sizes of atoms are written in scientific notation.",[["a × 10ⁿ","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"sets",label:"Number sets",col:"var(--blush)",leaves:[["ℕ ⊂ ℤ","Counting, then negatives."],["ℚ ⊂ ℝ","Fractions, then all."]]},
+  {id:"primes",label:"Primes",col:"var(--apricot)",leaves:[["HCF","Lowest powers."],["LCM","Highest powers."]]},
+  {id:"rational",label:"Rationals",col:"var(--sage)",leaves:[["Terminate","q = 2ᵐ5ⁿ."],["Recur","× 10ⁿ, subtract."]]},
+  {id:"irrational",label:"Irrationals",col:"var(--cream)",leaves:[["Surds","Take out squares."],["√2 proof","Contradiction."]]},
+  {id:"round",label:"Rounding",col:"var(--blush)",leaves:[["s.f.","First non-zero digit."],["% error","÷ true × 100."]]},
+  {id:"sci",label:"Powers of 10",col:"var(--apricot)",leaves:[["a × 10ⁿ","1 ≤ a < 10."],["Magnitude","Nearest power."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["sets","Is 0 a natural number in Irish LC Maths?","No: ℕ = {1, 2, 3, …}. 0 is an integer."],
+  ["sets","Define a rational number.","A number that can be written p/q, with p, q integers and q ≠ 0."],
+  ["sets","Give three irrational numbers.","√2, π, e (also √3, √5, …)."],
+  ["primes","Prime factorise 360.","2³ × 3² × 5."],
+  ["primes","How do you find the HCF from prime factorisations?","Multiply the common primes, each to its lowest power."],
+  ["primes","How do you find the LCM?","Multiply every prime that appears, each to its highest power."],
+  ["primes","Is 1 a prime number?","No: a prime has exactly two factors."],
+  ["rational","When does p/q (lowest terms) terminate?","When q has no prime factors other than 2 and 5."],
+  ["rational","Write 0.(36) as a fraction.","100x − x = 36 → x = 36/99 = 4/11."],
+  ["rational","Write 0.1(6) as a fraction.","100x − 10x = 15 → x = 15/90 = 1/6."],
+  ["irrational","Simplify √72.","√36 × √2 = 6√2."],
+  ["irrational","Rationalise 6/√3.","6√3/3 = 2√3."],
+  ["irrational","Outline the proof that √2 is irrational.","Assume √2 = p/q in lowest terms. Then p² = 2q², so p is even; then q is even too. Contradiction."],
+  ["irrational","Is √2 + √8 rational?","No: √2 + 2√2 = 3√2, irrational."],
+  ["round","Round 0.004 567 to 2 s.f.","0.0046."],
+  ["round","Round 3.995 to 2 d.p.","4.00."],
+  ["round","% error formula?","|true − estimate| ÷ true × 100%."],
+  ["sci","Write 0.000 045 6 in scientific notation.","4.56 × 10⁻⁵."],
+  ["sci","(3 × 10⁴) × (5 × 10⁶) = ?","15 × 10¹⁰ = 1.5 × 10¹¹."],
+  ["sci","What is the order of magnitude of 7 × 10⁵?","10⁶ (7 rounds up to 10)."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["sets","Which is irrational?",["0.25","√16","√7","22/7"],2,"7 isn't a perfect square."],
+  ["sets","−4 belongs to:",["ℕ only","ℤ but not ℕ","ℝ but not ℚ","none"],1,"A negative whole number."],
+  ["primes","HCF of 24 and 36:",["6","12","72","4"],1,"2² × 3."],
+  ["primes","LCM of 12 and 18:",["36","6","216","72"],0,"2² × 3²."],
+  ["rational","Which fraction gives a terminating decimal?",["1/3","2/7","7/40","5/6"],2,"40 = 2³ × 5."],
+  ["rational","0.(7) as a fraction:",["7/10","7/9","7/99","1/7"],1,"10x − x = 7."],
+  ["irrational","√50 simplified:",["25√2","5√2","2√5","10√5"],1,"√25 × √2."],
+  ["irrational","1/√2 rationalised:",["√2/2","2/√2","√2","1/2"],0,"× √2/√2."],
+  ["round","2.3467 to 2 d.p.:",["2.34","2.35","2.3","2.347"],1,"Next digit 6 rounds up."],
+  ["round","0.05072 to 2 s.f.:",["0.05","0.051","0.0507","0.050"],1,"5 is the first significant figure."],
+  ["sci","6.2 × 10⁻³ as a number:",["0.0062","0.062","6200","0.00062"],0,"Move the point 3 places left."],
+  ["sci","(8 × 10⁵) ÷ (2 × 10²) =",["4 × 10³","4 × 10⁷","6 × 10³","16 × 10⁷"],0,"8 ÷ 2, 5 − 2."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Express as a product of primes","Write with prime factors and indices.","Express 756 as a product of primes."],
+  ["Hence","Use the previous part.","Hence, find the HCF and LCM."],
+  ["Prove","A logical argument, often by contradiction.","Prove that √2 is irrational."],
+  ["Write in the form a√b","Take out the largest square factor.","Write √98 in the form a√b."],
+  ["Correct to … significant figures","Round from the first non-zero digit.","Give your answer correct to 3 significant figures."],
+  ["In the form a × 10ⁿ","Scientific notation, 1 ≤ a < 10.","Write your answer in the form a × 10ⁿ."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const PTYPES = {
+  hcflcm:{ name:"HCF and LCM", gen(){ let g,u,v; do{ g=pick([2,3,4,5,6,8,9,10,12,15,18]); u=rnd(2,15); v=rnd(2,15); }while(gcd(u,v)!==1||u===v); const a=g*u, b=g*v, hc=Math.random()<0.5, ans=hc?g:g*u*v;
+      return { q:`Find the <b>${hc?"HCF":"LCM"}</b> of <b>${a}</b> and <b>${b}</b>.`, ans, tol:0.4, unit:"", steps:[`${a} = ${facText(primeFac(a))}`,`${b} = ${facText(primeFac(b))}`,`${hc?"HCF (common primes, lowest powers)":"LCM (all primes, highest powers)"} = ${ans}`] }; } },
+  recur:{ name:"Recurring → fraction", gen(){ const two=Math.random()<0.5; let num, den, pre="", rep;
+      if(two){ do{ rep=String(rnd(1,98)).padStart(2,"0"); }while(rep[0]===rep[1]); num=+rep; den=99; } else { pre=String(rnd(1,9)); rep=String(rnd(1,9)); if(rep===pre) rep=String((+rep%9)+1); num=+(pre+rep)-+pre; den=90; }
+      const g=gcd(num,den); return { q:`Write <b>0.${pre}<span style="text-decoration:overline">${rep}</span></b> (the overlined digits repeat) as a fraction in lowest terms. Give the <b>denominator</b>.`, ans:den/g, tol:0.4, unit:"",
+        steps:two? [`x = 0.${rep}${rep}…; 100x = ${rep}.${rep}${rep}…`,`99x = ${num}`,`x = ${num}/99 = ${num/g}/${den/g}`] : [`10x = ${pre}.${rep}${rep}…; 100x = ${pre}${rep}.${rep}…`,`90x = ${pre}${rep} − ${pre} = ${num}`,`x = ${num}/90 = ${num/g}/${den/g}`] }; } },
+  surd:{ name:"Simplify a surd", gen(){ const b=pick([2,3,5,6,7,10,11,13,14,15]), a=rnd(2,9);
+      return { q:`Write <b>√${a*a*b}</b> in the form a√b, with b as small as possible. Give <b>a</b>.`, ans:a, tol:0.4, unit:"", steps:[`Largest square factor of ${a*a*b}: ${a*a}`,`√${a*a*b} = √${a*a} × √${b}`,`= ${a}√${b}, so a = ${a}`] }; } },
+  sigfig:{ name:"Significant figures", gen(){ const e=rnd(-3,5), x=Number(((1+Math.random()*8.999)*10**e).toPrecision(7)), k=rnd(1,4), ans=Number(x.toPrecision(k));
+      return { q:`Round <b>${x}</b> to <b>${k}</b> significant figure${k>1?"s":""}.`, ans, tol:Math.abs(ans)*1e-9, unit:"", steps:[`First significant figure: the first non-zero digit`,`Keep ${k} digit${k>1?"s":""}, look at the next one`,`${ans}`] }; } },
+  sci:{ name:"Scientific notation", gen(){ const a=rnd(11,99)/10, b=rnd(11,99)/10, m=rnd(-9,12), n=rnd(-9,12), mul=Math.random()<0.5; let v, k;
+      if(mul){ v=a*b; k=m+n; if(v>=10){ v/=10; k++; } } else { v=a/b; k=m-n; if(v<1){ v*=10; k--; } }
+      return { q:`Work out <b>(${a} × 10<sup>${m}</sup>) ${mul?"×":"÷"} (${b} × 10<sup>${n}</sup>)</b> in the form a × 10ⁿ. Give <b>n</b>.`, ans:k, tol:0.4, unit:"", steps:[mul?`${a} × ${b} = ${dn(a*b,4)}; powers add: ${m} + ${mn(n)} = ${m+n}`:`${a} ÷ ${b} = ${dn(a/b,4)}; powers subtract: ${m} − ${mn(n)} = ${m-n}`,`Tidy so 1 ≤ a < 10: ${dn(v,4)} × 10${sup(k)}`,`n = ${k}`] }; } },
+  perr:{ name:"Percentage error", gen(){ const t=rnd(20,900), e=t+nz(-Math.ceil(t*0.15),Math.ceil(t*0.15)), ans=Math.abs(e-t)/t*100;
+      return { q:`The true value is <b>${t}</b> and the estimate is <b>${e}</b>. Find the percentage error (two decimal places).`, ans, unit:"%", steps:[`Error = |${t} − ${e}| = ${Math.abs(e-t)}`,`÷ true value: ${Math.abs(e-t)} ÷ ${t}`,`× 100 = ${dn(ans)}%`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["Every integer is a rational number.",1,"n = n/1."],
+  ["0.333… is irrational.",0,"It's 1/3."],
+  ["π is exactly 22/7.",0,"22/7 is only an approximation; π is irrational."],
+  ["1 is a prime number.",0,"A prime has exactly two factors."],
+  ["HCF × LCM = a × b for any two natural numbers a and b.",1,"Each prime power is counted once in each."],
+  ["7/20 is a terminating decimal.",1,"20 = 2² × 5."],
+  ["√12 = 2√3.",1,"√4 × √3."],
+  ["√2 + √3 = √5.",0,"Surds don't add like that."],
+  ["0.0450 has 3 significant figures.",1,"4, 5 and the final 0."],
+  ["34 × 10⁵ is in scientific notation.",0,"a must be less than 10: 3.4 × 10⁶."],
+  ["The decimal of a rational number always stops or repeats.",1,"The remainders must repeat or reach 0."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Factors and primes", intro:"",
+    parts:[["a","Express 360 and 756 as products of prime factors.",8,"360 = 2³ × 3² × 5 (4); 756 = 2² × 3³ × 7 (4)."],
+      ["b","Hence find the HCF and LCM of 360 and 756.",8,"HCF = 2² × 3² = 36 (4); LCM = 2³ × 3³ × 5 × 7 = 7560 (4)."],
+      ["c","Two bells ring together at 9 a.m. One rings every 45 minutes and the other every 60 minutes. When do they next ring together?",6,"LCM(45, 60) = 180 minutes (4); at 12 noon (2)."]] },
+  { title:"Rational and irrational", intro:"",
+    parts:[["a","Write 0.363636… as a fraction in lowest terms.",6,"x = 0.3636…, 100x = 36.36… (2); 99x = 36 (2); x = 4/11 (2)."],
+      ["b","Write 0.1666… as a fraction in lowest terms.",6,"10x = 1.666…, 100x = 16.666… (2); 90x = 15 (2); x = 1/6 (2)."],
+      ["c","Prove that √2 is irrational.",10,"Assume √2 = p/q, lowest terms (2); p² = 2q², so p² is even and p is even, p = 2k (3); 4k² = 2q², q² = 2k², so q is even (3); p and q both even contradicts lowest terms (2)."],
+      ["d","Simplify √72 + √50 − √18, and write 6/√3 with a rational denominator.",8,"6√2 + 5√2 − 3√2 = 8√2 (4); 6√3/3 = 2√3 (4)."]] },
+  { title:"Rounding and scientific notation", intro:"",
+    parts:[["a","Light travels at 3 × 10⁸ m/s. The Sun is 1.5 × 10¹¹ m away. How long does sunlight take to reach the Earth?",6,"t = d ÷ v (2) = 1.5 × 10¹¹ ÷ 3 × 10⁸ (2) = 5 × 10² s = 500 s (2)."],
+      ["b","Write 0.000 045 6 in scientific notation.",4,"4.56 × 10⁻⁵ (4)."],
+      ["c","Round π to 3 significant figures, and find the percentage error of this rounding, to 3 significant figures.",8,"3.14 (3); |3.14 − π| ÷ π × 100 (3) = 0.0507% (2)."],
+      ["d","A crowd of 240 people is estimated as 250. Find the percentage error.",4,"10 ÷ 240 × 100 = 4.17% (4)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Recognise ℕ, ℤ, ℚ, ℝ and irrationals","Prime factorise numbers","Find HCF and LCM","Fractions to decimals and back","Recurring decimals to fractions","Simplify surds","Rationalise denominators","Prove √2 is irrational","Round to d.p. and s.f.","Percentage error","Scientific notation and orders of magnitude"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Use index form","Write prime factorisations with powers.","Prime Venn lab"],["Line up the repeats","Choose 10ⁿ so the recurring parts match.","Stop or repeat? lab"],["State the assumption","Proofs by contradiction start 'Assume…'.","Spiral of roots lab"],["Keep significant zeros","4.00 is not the same as 4.","Zoom and round lab"],["Tidy the answer","1 ≤ a < 10 in scientific notation.","Powers of ten lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+// Number sets
+const ns = {i:8};
+$("nsPick").innerHTML = NUMS.map((n,i)=>`<button data-i="${i}" aria-pressed="${i===8}">${n.t}</button>`).join("");
+$("nsPick").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; ns.i=+b.dataset.i; pressGroup([...$("nsPick").querySelectorAll("button")],b); nsUpd(); });
+function nsUpd(){ const n=NUMS[ns.i], inS={N:["ℕ","ℤ","ℚ","ℝ"],Z:["ℤ","ℚ","ℝ"],Q:["ℚ","ℝ"],I:["ℝ"]}[n.sets];
+  const why={N:"a positive whole number",Z:"a whole number but not positive",Q:"can be written as a fraction p/q but isn't whole",I:"its decimal never stops or repeats, so it can't be p/q"}[n.sets];
+  setReadout($("nsOut"),[["Number",n.t],["Decimal",n.sets==="I"? n.v.toFixed(8)+"…" : n.t==="0.3 recurring"? "0.3333…" : n.t==="22/7"? "3.142857 142857…" : String(+n.v.toFixed(6))],["Smallest set",SETNAME[n.sets]],["Belongs to",inS.join(", ")],["Why",why]]); if(nsC) nsC.redraw(); }
+// Primes
+const pr = {a:360,b:756};
+function prUpd(){ $("prAo").textContent=pr.a; $("prBo").textContent=pr.b; const h=gcd(pr.a,pr.b), l=pr.a*pr.b/h, fa=primeFac(pr.a), fb=primeFac(pr.b);
+  setReadout($("prOut"),[["a",`${pr.a} = ${facText(fa)}${Object.keys(fa).length===1&&fa[pr.a]===1?" (prime)":""}`],["b",`${pr.b} = ${facText(fb)}${Object.keys(fb).length===1&&fb[pr.b]===1?" (prime)":""}`],["HCF (overlap)",`${facText(primeFac(h))} = ${h}`],["LCM (everything)",`${facText(primeFac(l))} = ${l}`],["Check HCF × LCM",`${h} × ${l} = ${h*l} = a × b ✓`]]); if(prC) prC.redraw(); }
+[["prA","a"],["prB","b"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ pr[k]=+e.target.value; prUpd(); }));
+// Rational
+const ra = {p:5,q:7};
+function raUpd(){ $("raPo").textContent=ra.p; $("raQo").textContent=ra.q; const g=gcd(ra.p,ra.q), P=ra.p/g, Q=ra.q/g, E=decExp(P,Q,60), fq=primeFac(Q), only25=Object.keys(fq).every(p=>p==="2"||p==="5");
+  const decS = E.term? `${E.ip}.${E.digits.join("")||"0"}` : `${E.ip}.${E.digits.slice(0,E.start).join("")}(${E.digits.slice(E.start).join("")}) recurring`;
+  let back="";
+  if(!E.term){ const pre=E.digits.slice(0,E.start).join(""), rep=E.digits.slice(E.start).join(""), m=pre.length, n=rep.length; if(n<=8){ const A=Number(E.ip+pre+rep), B=Number(E.ip+pre||"0"), D=10**(m+n)-10**m; back=`${m? "10"+sup(m+n)+"x − 10"+sup(m)+"x" : "10"+sup(n)+"x − x"} = ${A-B} → x = ${A-B}/${D} = ${P}/${Q}`; } else back=`block of ${n} digits: multiply by 10${sup(n)} and subtract`; }
+  setReadout($("raOut"),[["Fraction",`${ra.p}/${ra.q}${g>1?` = ${P}/${Q}`:""}`],["Denominator",`${Q} = ${facText(fq)}`],["Decimal",decS],["Why",only25?"only 2s and 5s in the denominator: terminates":"another prime in the denominator: recurs"],["Back to a fraction",E.term?`${E.ip}.${E.digits.join("")} = ${Number(E.ip+E.digits.join(""))}/${10**E.digits.length} = ${P}/${Q}`:back]]); if(raC) raC.redraw(); }
+[["raP","p"],["raQ","q"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ ra[k]=+e.target.value; raUpd(); }));
+// Irrational
+const ir = {n:18};
+function irUpd(){ $("irNo").textContent=ir.n; const n=ir.n; let a=1; for(let k=Math.floor(Math.sqrt(n));k>1;k--) if(n%(k*k)===0){ a=k; break; } const b=n/(a*a), r=Math.sqrt(n), sq=b===1;
+  setReadout($("irOut"),[["√n",`√${n} = ${r.toFixed(6)}${sq?"":"…"}`],["Simplified",sq?`${a} (a perfect square)`:a>1?`√${a*a} × √${b} = ${a}√${b}`:`√${n} (no square factor)`],["Type",sq?"rational: a whole number":"irrational"],["Between",sq?`exactly ${r}`:`${Math.floor(r)} and ${Math.ceil(r)}`],["Rationalise 1/√n",sq?`1/${r}`:`√${n}/${n}${a>1?` = ${a}√${b}/${n}`:""}`]]); if(irC) irC.redraw(); }
+$("irN").addEventListener("input",e=>{ ir.n=+e.target.value; irUpd(); });
+// Rounding
+const ro = {x:3.14159, mode:"sf", k:3};
+function roUpd(){ if(ro.mode==="sf"&&ro.k<1){ ro.k=1; $("roK").value=1; } $("roKo").textContent=ro.k; const rv=roundTo(ro.x,ro.mode,ro.k), u=placeOf(ro.x,ro.mode,ro.k), dec=Math.max(0,-Math.floor(Math.log10(u)+1e-9)), rs=rv.toFixed(dec), err=Math.abs(ro.x-rv);
+  setReadout($("roOut"),[["Number",String(ro.x)],["Rounded",`${rs} (${ro.k} ${ro.mode==="dp"?"d.p.":"s.f."})`],["Rounding to the nearest",String(+u.toPrecision(1))],["Error",`|${ro.x} − ${rs}| = ${+err.toPrecision(4)}`],["Percentage error",`${+(err/Math.abs(ro.x)*100).toPrecision(3)}%`]]); if(roC) roC.redraw(); }
+$("roMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; ro.mode=b.dataset.m; pressGroup([...$("roMode").querySelectorAll("button")],b); $("roK").min=ro.mode==="sf"?1:0; roUpd(); });
+$("roK").addEventListener("input",e=>{ ro.k=+e.target.value; roUpd(); });
+$("roNew").addEventListener("click",()=>{ const e=rnd(-3,4); ro.x=Number(((1+Math.random()*8.99)*10**e).toPrecision(7)); roUpd(); });
+// Scientific notation
+const sc = {a:1.7,n:0};
+function scUpd(){ $("scAo").textContent=sc.a.toFixed(1); $("scNo").textContent=mn(sc.n); const v=sc.a*10**sc.n, om=sc.a>=5?sc.n+1:sc.n; let near=MARKS[0], best=Infinity; MARKS.forEach(m=>{ const d=Math.abs(Math.log10(m[1])-Math.log10(v)); if(d<best){ best=d; near=m; } });
+  setReadout($("scOut"),[["Scientific notation",`${sc.a.toFixed(1)} × 10${sup(sc.n)}`],["Ordinary number",sciPlain(sc.a,sc.n)],["Order of magnitude",`10${sup(om)}${sc.a>=5?" (a ≥ 5 rounds up to 10)":""}`],["Closest landmark",`${near[0]}, about ${String(near[1].toExponential(1)).replace(/e([+-]?\d+)/,(m,p)=>" × 10"+sup(+p))} m`]]); if(scC) scC.redraw(); }
+[["scA","a"],["scN","n"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ sc[k]=+e.target.value; scUpd(); }));
+
+/* ================= CREATE CANVASES ================= */
+let nsC=null, prC=null, raC=null, irC=null, roC=null, scC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const n=reduce?17:2+Math.floor(heroT*1.2)%30; drawSpiral(s.ctx,s.w,s.h,{n,compact:true}); }, 440);
+nsC = makeCanvas($("nsC"), 0.55, 280, s => drawSets(s.ctx,s.w,s.h,ns), 460);
+prC = makeCanvas($("prC"), 0.5, 260, s => drawVenn(s.ctx,s.w,s.h,pr), 420);
+raC = makeCanvas($("raC"), 0.32, 180, s => drawDec(s.ctx,s.w,s.h,ra), 260);
+irC = makeCanvas($("irC"), 0.6, 280, s => drawSpiral(s.ctx,s.w,s.h,ir), 480);
+roC = makeCanvas($("roC"), 0.32, 180, s => drawRound(s.ctx,s.w,s.h,ro), 260);
+scC = makeCanvas($("scC"), 0.36, 200, s => drawPow(s.ctx,s.w,s.h,sc), 300);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  sets:(s,o)=>drawSets(s.ctx,s.w,s.h,{...o,compact:true}),
+  venn:(s,o)=>drawVenn(s.ctx,s.w,s.h,{...o,compact:true}),
+  dec:(s,o)=>drawDec(s.ctx,s.w,s.h,{...o,compact:true}),
+  spiral:(s,o)=>drawSpiral(s.ctx,s.w,s.h,{...o,compact:true}),
+  rnd:(s,o)=>drawRound(s.ctx,s.w,s.h,{...o,compact:true}),
+  pow:(s,o)=>drawPow(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["dec",{p:3,q:8}], n2:["dec",{p:5,q:7}], n3:["dec",{irr:true}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+nsUpd(); prUpd(); raUpd(); irUpd(); roUpd(); scUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

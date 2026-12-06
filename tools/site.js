@@ -7,6 +7,7 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SUBJECTS = [
   ["physics", "Physics", "Chapters following the Real World Physics (2nd edition) structure: measurement, mechanics, light and more."],
+  ["maths", "Maths", "Higher Level, chapter by chapter in the order of Active Maths 4 (2nd edition) Book 1: algebra, functions, sequences, complex numbers and calculus."],
   ["applied-maths", "Applied Maths", "Chapter by chapter: units and vectors, uniform acceleration, projectiles and more."],
 ];
 const START = "<!--subj-nav-->", END = "<!--/subj-nav-->";
@@ -49,6 +50,12 @@ ${THEME_JS}
 `;
 }
 const card = (href, title, sub, extra="") => `<a class="panel tcard" href="${href}" style="text-decoration:none;color:inherit;display:grid;gap:6px;padding:18px"><h3>${title}</h3><p style="color:var(--muted)">${sub}</p>${extra}<span class="pill t" style="justify-self:start">Open →</span></a>`;
+// Subjects whose hub lists every chapter of the book (built or not), from <subject>/chapters.json
+const CHAPTER_HUBS = ["maths"];
+const chapterCount = id => { const f=path.join(ROOT,id,"chapters.json"); return fs.existsSync(f)? JSON.parse(fs.readFileSync(f,"utf8")).length : 0; };
+function chapterHub(dir){ const CH=JSON.parse(fs.readFileSync(path.join(dir,"chapters.json"),"utf8"));
+  return `<div class="topics">${CH.map(c=>{ const built=fs.existsSync(path.join(dir,c.file)), tag=built?"a":"div";
+    return `<${tag} class="panel tcard"${built?` href="${c.file}"`:""} style="text-decoration:none;color:inherit;display:grid;gap:8px;padding:18px;align-content:start${built?"":";opacity:.85"}"><span class="pill${built?" t":""}" style="justify-self:start">Chapter ${c.n}</span><h3>${esc(c.title)}</h3><ul style="margin:0;padding-left:1.1em;color:var(--muted);font-size:.88rem;display:grid;gap:2px">${c.sections.map(([n,t])=>`<li>${n} ${esc(t)}</li>`).join("")}</ul><span class="pill${built?" t":""}" style="justify-self:start">${built?"Open →":"Coming soon"}</span></${tag}>`; }).join("\n")}</div>`; }
 // 1–2. subject pages and hubs
 for(const [id,name,blurb] of SUBJECTS){
   const dir=path.join(ROOT,id); if(!fs.existsSync(dir)) continue;
@@ -56,15 +63,15 @@ for(const [id,name,blurb] of SUBJECTS){
   const generated = !fs.existsSync(hub) || fs.readFileSync(hub,"utf8").includes("<!-- generated-hub -->");
   if(generated){
     const body = `<!-- generated-hub -->
-<section class="hero" style="grid-template-columns:1fr"><div><span class="pill t">Leaving Cert ${name}</span><h1 style="margin-top:12px">${name}</h1><p class="lede">${blurb} ${pages.length? `${pages.length} interactive page${pages.length===1?"":"s"} so far; more are added every week.` : "The first chapter is on its way."}</p></div></section>
-${pages.length? `<div class="topics">${pages.map(p=>card(p.f, p.title, p.sub)).join("\n")}</div>` : `<div class="panel pad"><p>No pages yet. Check back soon.</p></div>`}`;
+<section class="hero" style="grid-template-columns:1fr"><div><span class="pill t">Leaving Cert ${name}</span><h1 style="margin-top:12px">${name}</h1><p class="lede">${blurb} ${pages.length? `${pages.length} interactive page${pages.length===1?"":"s"} so far; more are added every week.` : CHAPTER_HUBS.includes(id)? `All ${chapterCount(id)} chapters of the book are listed below; each one will become an interactive page.` : "The first chapter is on its way."}</p></div></section>
+${CHAPTER_HUBS.includes(id)&&chapterCount(id)? chapterHub(dir) : pages.length? `<div class="topics">${pages.map(p=>card(p.f, p.title, p.sub)).join("\n")}</div>` : `<div class="panel pad"><p>No pages yet. Check back soon.</p></div>`}`;
     fs.writeFileSync(hub, shell(`${name} · Leaving Cert`, `Leaving Cert ${name}`, "Interactive study pages", id, "../", body));
   }
   for(const f of fs.readdirSync(dir).filter(f=>f.endsWith(".html"))) inject(path.join(dir,f), id, "../");
 }
 // 3. home page
 const homeBody = `<section class="hero" style="grid-template-columns:1fr"><div><span class="pill t">Free · Interactive · Leaving Certificate</span><h1 style="margin-top:12px">Study the Leaving Cert<br><em>by doing, not just reading.</em></h1><p class="lede">Visual notes, labs and simulations, flashcards, quizzes and exam practice for each chapter. Pick a subject.</p></div></section>
-<div class="topics">${SUBJECTS.filter(([id])=>fs.existsSync(path.join(ROOT,id))).map(([id,name,blurb])=>{ const ps=pagesOf(id); return card(`${id}/index.html`, name, blurb, ps.length? `<p style="font-size:.88rem"><b>${ps.length}</b> page${ps.length===1?"":"s"}: ${ps.slice(0,4).map(p=>p.title).join(" · ")}${ps.length>4?" …":""}</p>` : `<p style="font-size:.88rem">Coming soon</p>`); }).join("\n")}</div>
+<div class="topics">${SUBJECTS.filter(([id])=>fs.existsSync(path.join(ROOT,id))).map(([id,name,blurb])=>{ const ps=pagesOf(id); return card(`${id}/index.html`, name, blurb, ps.length? `<p style="font-size:.88rem"><b>${ps.length}</b> page${ps.length===1?"":"s"}: ${ps.slice(0,4).map(p=>p.title).join(" · ")}${ps.length>4?" …":""}</p>` : `<p style="font-size:.88rem">${chapterCount(id)? chapterCount(id)+" chapters listed; pages coming soon" : "Coming soon"}</p>`); }).join("\n")}</div>
 <p class="result">Practice questions on these pages are not official SEC papers. Scenarios and figures in labs are illustrative.</p>`;
 fs.writeFileSync(path.join(ROOT,"index.html"), shell("LC Ram", "LC Ram", "All subjects", "home", "", homeBody));
 console.log("site updated:", SUBJECTS.map(([id])=>`${id} ${fs.existsSync(path.join(ROOT,id))?pagesOf(id).length:0}`).join(", "));

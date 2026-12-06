@@ -1,0 +1,586 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:11@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 11</span>
+          <h1 style="margin-top:12px">Proof by induction.<br>Knock over one,<br><em>knock over them all.</em></h1>
+          <p class="lede">How to prove a statement for every whole number at once. Sigma notation for sums, the four steps of induction, and how to use them to prove formulas for series, divisibility results and inequalities.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated row of dominoes falling one after another"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/6</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Six sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 11 (Proof by Induction) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 10 Financial Mathematics. Next: Chapter 12 Complex Numbers.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Test the statements, then see why they're true for every n.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="intro">
+        <div class="labhead"><span class="pill t">The domino idea</span><p class="goal">To knock over every domino you need two things: push the first one (the base case), and set them up so each falling domino knocks over the next (the inductive step). Turn each one on and off.</p></div>
+        <div class="panel sim">
+          <canvas id="dmC" aria-label="A row of dominoes, standing or fallen"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Base case</span><div class="btns"><button id="dmBase" aria-pressed="true">Push the first one</button></div></div>
+            <div class="ctl"><span class="lbl">Inductive step</span><div class="btns"><button id="dmStep" aria-pressed="true">Each one knocks the next</button></div></div>
+            <div class="ctl"><label for="dmN">Dominoes <output id="dmNo">12</output></label><input type="range" id="dmN" min="5" max="20" step="1" value="12"></div>
+          </div>
+          <div class="readout" id="dmOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Turn off the base case. Does anything fall?</div><div class="try"><b>2</b>Turn off the step. How many fall?</div><div class="try"><b>3</b>Why does checking 100 cases not prove it for all n?</div></div>
+      </div>
+
+      <div class="lab" data-lab="sigma" hidden>
+        <div class="labhead"><span class="pill t">Sigma notation</span><p class="goal">Σ (sigma) means "add up". Σ from r = 1 to n of f(r) means f(1) + f(2) + … + f(n). Pick a term and see the terms, the running total and the formula that gives the total in one step.</p></div>
+        <div class="panel sim">
+          <canvas id="sgC" aria-label="Bars of each term with the running total"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Term f(r)</span><div class="btns" id="sgPick"></div></div>
+            <div class="ctl"><label for="sgN">n <output id="sgNo">6</output></label><input type="range" id="sgN" min="1" max="12" step="1" value="6"></div>
+          </div>
+          <div class="readout" id="sgOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Check Σ r³ = (Σ r)² for a few n.</div><div class="try"><b>2</b>How would you find Σ from r = 5 to 10?</div><div class="try"><b>3</b>Write 2 + 4 + 6 + … + 40 in sigma notation.</div></div>
+      </div>
+
+      <div class="lab" data-lab="steps" hidden>
+        <div class="labhead"><span class="pill t">The four steps</span><p class="goal">Every induction proof has the same shape: 1. prove P(1); 2. assume P(k); 3. use it to prove P(k + 1); 4. conclude it's true for all n. Step through a proof and check the statement numerically.</p></div>
+        <div class="panel sim">
+          <canvas id="spC" aria-label="The steps of the induction proof, one per line"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Statement</span><div class="btns" id="spPick"></div></div>
+            <div class="ctl"><span class="lbl">Step</span><div class="btns"><button id="spBack">← Back</button><button class="primary" id="spStep">Next step →</button></div></div>
+          </div>
+          <div class="readout" id="spOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where exactly is the assumption P(k) used?</div><div class="try"><b>2</b>Write P(k + 1) before you try to prove it.</div><div class="try"><b>3</b>Prove the third statement on paper.</div></div>
+      </div>
+
+      <div class="lab" data-lab="series" hidden>
+        <div class="labhead"><span class="pill t">Add the next term</span><p class="goal">The inductive step for a series is: (sum of the first k terms) + (term k + 1) = formula with k + 1. The pictures show it: k² dots plus the next L-shape of 2k + 1 make (k + 1)²; two staircases make a k × (k + 1) rectangle.</p></div>
+        <div class="panel sim">
+          <canvas id="srC" aria-label="Dot picture of the sum for k, with the next term added in another colour"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Series</span><div class="btns" id="srPick"><button data-i="0" aria-pressed="true">1 + 3 + … + (2n − 1)</button><button data-i="1" aria-pressed="false">1 + 2 + … + n</button></div></div>
+            <div class="ctl"><label for="srK">k <output id="srKo">4</output></label><input type="range" id="srK" min="1" max="10" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="srOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Write the algebra that matches the picture.</div><div class="try"><b>2</b>Why is the new L-shape 2k + 1 dots?</div><div class="try"><b>3</b>Use the rectangle to explain n(n + 1)/2.</div></div>
+      </div>
+
+      <div class="lab" data-lab="divis" hidden>
+        <div class="labhead"><span class="pill t">Always divisible</span><p class="goal">To prove f(n) is always divisible by d, write f(k + 1) as (something) × f(k) + (a multiple of d). If f(k) is divisible by d, so is f(k + 1). The table checks the first few values.</p></div>
+        <div class="panel sim">
+          <canvas id="dvC" aria-label="Table of n, f of n and f of n divided by d"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Statement</span><div class="btns" id="dvPick"></div></div>
+            <div class="ctl"><label for="dvN">Highlight n <output id="dvNo">3</output></label><input type="range" id="dvN" min="1" max="8" step="1" value="3"></div>
+          </div>
+          <div class="readout" id="dvOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Check the key identity with k = 2.</div><div class="try"><b>2</b>Why is 5ⁿ − 1 always even and divisible by 4?</div><div class="try"><b>3</b>Find a divisor that always works for 9ⁿ − 1.</div></div>
+      </div>
+
+      <div class="lab" data-lab="ineq" hidden>
+        <div class="labhead"><span class="pill t">From some n onwards</span><p class="goal">Some inequalities only start being true at a certain n. Find where they start (the base case), then show the inductive step keeps them true. The graph uses a log scale so fast-growing sides fit.</p></div>
+        <div class="panel sim">
+          <canvas id="iqC" aria-label="Both sides of the inequality plotted for n from 1 to 12 on a log scale"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Inequality</span><div class="btns" id="iqPick"></div></div>
+            <div class="ctl"><label for="iqN">n <output id="iqNo">5</output></label><input type="range" id="iqN" min="1" max="12" step="1" value="5"></div>
+          </div>
+          <div class="readout" id="iqOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where does 2ⁿ &gt; n² start being true for good?</div><div class="try"><b>2</b>Why isn't n = 1 a good base case for it?</div><div class="try"><b>3</b>Explain the step for n! &gt; 2ⁿ in words.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Proof by Induction"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>The shape of every proof</h2></div><p>Same skeleton, different algebra.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Proofs without words</p><h2>Pictures behind the formulas</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Odd numbers</h3><p>Add up to a square.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>1 + 2 + … + n</h3><p>Half a rectangle.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Dominoes</h3><p>Base case + step.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Σ r³ = (Σ r)²</p><h2>A surprising identity</h2></div><p>Both sides, n = 1 to 6.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Induction around you</p><h2>Where it's used</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Induction</h3>
+          <ol class="tips">
+            <li>Label every step: P(1) true; assume P(k); prove P(k + 1); conclusion. Marks are given for each.</li>
+            <li>Write out P(k + 1) in full before you start: you then know what you're aiming for.</li>
+            <li>Series: add the (k + 1)th term to both sides of P(k), then factorise.</li>
+            <li>Divisibility: write f(k + 1) as a × f(k) + (multiple of d).</li>
+            <li>Inequalities: start from the left side of P(k + 1), use P(k), and finish with a simple fact like k ≥ 1.</li>
+            <li>Finish with the standard conclusion: true for n = 1, and true for k + 1 whenever true for k, so true for all n.</li>
+            <li>Induction also proves De Moivre's theorem (Chapter 12) and results in calculus.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in induction questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Induction on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Step 1</span><span class="big">Prove P(1) (or the first n needed)</span></div>
+        <div class="panel fcell"><span class="pill">Step 2</span><span class="big">Assume P(k) is true</span></div>
+        <div class="panel fcell"><span class="pill">Step 3</span><span class="big">Use P(k) to prove P(k + 1)</span></div>
+        <div class="panel fcell"><span class="pill">Step 4</span><span class="big">True for 1, and k ⇒ k + 1, so true for all n</span></div>
+        <div class="panel fcell"><span class="pill">Σ r</span><span class="big">n(n + 1)/2</span></div>
+        <div class="panel fcell"><span class="pill">Σ r²</span><span class="big">n(n + 1)(2n + 1)/6</span></div>
+        <div class="panel fcell"><span class="pill">Σ r³</span><span class="big">[n(n + 1)/2]²</span></div>
+        <div class="panel fcell"><span class="pill">Ranges</span><span class="big">Σ from m to n = Sₙ − Sₘ₋₁</span></div>
+        <div class="panel fcell"><span class="pill a">Divisibility trick</span><span class="big">aᵏ⁺¹ − c = a(aᵏ − c) + c(a − 1)</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 11 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  intro:'<path d="M4 20l3-12M9 20l3-12M14 20l3-12"/><path d="M19 20h3"/>',
+  sigma:'<path d="M18 5H6l6 7-6 7h12"/>',
+  steps:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',
+  series:'<circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="18" cy="12" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/>',
+  divis:'<circle cx="12" cy="5" r="1.6"/><path d="M4 12h16"/><circle cx="12" cy="19" r="1.6"/>',
+  ineq:'<path d="M4 20q10 0 16-16"/><path d="M4 20l16-6" stroke-dasharray="3 3"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"intro", name:"The idea of induction", short:"Base case plus inductive step: the domino effect.", tint:"var(--blush)"},
+  {id:"sigma", name:"Summations", short:"Σ notation and the standard sums.", tint:"var(--apricot)"},
+  {id:"steps", name:"Proof by induction", short:"Prove P(1), assume P(k), prove P(k + 1), conclude.", tint:"var(--sage)"},
+  {id:"series", name:"Proofs with series", short:"Add the next term to both sides.", tint:"var(--cream)"},
+  {id:"divis", name:"Proofs with divisibility", short:"f(k + 1) = a·f(k) + multiple of d.", tint:"var(--blush)"},
+  {id:"ineq", name:"Proofs with inequalities", short:"Find the base case; keep the inequality going.", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["intro","explain why a base case and an inductive step prove a statement for all n"],
+  ["sigma","read and write sigma notation, and use the standard sums"],
+  ["steps","set out a proof by induction with all four steps"],
+  ["series","prove formulas for the sums of series"],
+  ["divis","prove divisibility results by induction"],
+  ["ineq","prove inequalities by induction"],
+];
+const LO_HEAD = {intro:"11.1",sigma:"11.2",steps:"11.3",series:"11.4",divis:"11.5",ineq:"11.6"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Proof","","An argument that shows a statement must be true.","intro"],
+  ["Natural numbers","ℕ","1, 2, 3, …","intro"],
+  ["Proof by induction","","Proving P(n) for all n by a base case and an inductive step.","intro"],
+  ["Base case","","Showing the statement is true for the first value, usually n = 1.","intro"],
+  ["Inductive step","","Showing that if P(k) is true then P(k + 1) is true.","intro"],
+  ["Counterexample","","One case where a statement fails, which disproves it.","intro"],
+  ["Sigma notation","Σ","Shorthand for a sum: Σ from r = 1 to n of f(r).","sigma"],
+  ["Index of summation","r","The variable that counts through the terms.","sigma"],
+  ["Limits of a sum","","The first and last values of r.","sigma"],
+  ["P(n)","","The statement being proved, for the number n.","steps"],
+  ["Inductive hypothesis","","The assumption that P(k) is true.","steps"],
+  ["Conclusion","","The final sentence: true for all n by induction.","steps"],
+  ["Series","","A sum of terms.","series"],
+  ["Triangular number","","1 + 2 + … + n = n(n + 1)/2.","series"],
+  ["Divisible","","a is divisible by d if a = d × (a whole number).","divis"],
+  ["Multiple","","d × (a whole number).","divis"],
+  ["Factorial","n!","n × (n − 1) × … × 2 × 1.","ineq"],
+  ["Inequality","","A statement using <, >, ≤ or ≥.","ineq"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["base case","Base case"],["inductive step","Inductive step"],["factorial","Factorial"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const nice = v => { const p=10**Math.floor(Math.log10(v)), m=v/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+const fact = n => n<=1?1:n*fact(n-1);
+const big = v => v<1e9? v.toLocaleString("en-IE") : v.toExponential(2).replace("e+"," × 10^");
+function drawLines(ctx,x0,w,h,L,cp){ const n=Math.max(L.length,5), rh=Math.min((h-16)/n, cp?24:48), longest=Math.max(...L.map(s=>s[0].length));
+  const fs=Math.min(cp?11:18, (w-28)/(longest*0.56));
+  L.forEach((s,i)=>{ const y=8+i*rh, last=i===L.length-1; if(last){ rr(ctx,x0+6,y+2,w-12,rh-4,cp?5:9); ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=C.apricot; ctx.fill(); ctx.restore(); }
+    const two=!cp&&s[1]&&rh>=40; text(ctx,s[0],x0+(cp?12:22),y+(two?rh*0.42:rh/2)+fs*0.36,C.ink,F(fs,800),"left"); if(two) text(ctx,s[1],x0+22,y+rh*0.42+fs*0.36+15,C.muted,F(12,700),"left"); }); }
+// Dominoes
+function drawDM(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, n=o.n, gap=(w-30)/n, dh=Math.min(h*0.5,gap*2.6), dw=Math.max(3,gap*0.28), by=h*0.78;
+  line(ctx,8,by,w-8,by,C.ink,2);
+  for(let k=0;k<n;k++){ const fallen = o.base && (o.step || k===0) && k<o.fall, x=18+k*gap, ang=fallen? Math.min(1.25, Math.atan2(gap,dh)*1.0+0.15) : 0;
+    ctx.save(); ctx.translate(x+dw,by); ctx.rotate(ang); ctx.fillStyle=k===0?C.terra:fallen?C.apricot:C.sage; ctx.fillRect(-dw,-dh,dw,dh); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.strokeRect(-dw,-dh,dw,dh); ctx.restore();
+    if(!cp&&(n<=12||k%2===0)) text(ctx,String(k+1),x+dw/2,by+18,C.muted,F(11,700),"center"); }
+  if(o.base){ arrowHead(ctx,12,by-dh*0.8,1,0,C.terra,cp?6:10); line(ctx,0,by-dh*0.8,10,by-dh*0.8,C.terra,2); } }
+// Sigma
+const SIG = [
+  {t:"r", f:r=>r, S:n=>n*(n+1)/2, fs:"n(n + 1)/2"},
+  {t:"2r − 1", f:r=>2*r-1, S:n=>n*n, fs:"n²"},
+  {t:"r²", f:r=>r*r, S:n=>n*(n+1)*(2*n+1)/6, fs:"n(n + 1)(2n + 1)/6"},
+  {t:"r³", f:r=>r**3, S:n=>(n*(n+1)/2)**2, fs:"[n(n + 1)/2]²"},
+  {t:"2ʳ", f:r=>2**r, S:n=>2**(n+1)-2, fs:"2ⁿ⁺¹ − 2"},
+];
+function drawSG(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, S=SIG[o.s], n=o.n, L=cp?10:24, T=cp?20:44, B=cp?14:28, total=S.S(n), cw=(w-2*L)/12, Y=v=>h-B-v/total*(h-T-B);
+  let run=0; for(let r=1;r<=n;r++){ const v=S.f(r), x=L+(r-1)*cw; ctx.save(); ctx.globalAlpha=0.35; ctx.fillStyle=C.sage; ctx.fillRect(x+cw*0.1,Y(run),cw*0.8,Y(0)-Y(run)); ctx.restore(); ctx.fillStyle=C.terra; ctx.fillRect(x+cw*0.1,Y(run+v),cw*0.8,Y(run)-Y(run+v)); run+=v;
+    if(!cp) text(ctx,String(r),x+cw/2,h-B+16,C.muted,F(11,700),"center"); }
+  const s=`Σ ${S.t} (r = 1 to ${n}) = ${big(total)} = ${S.fs}`; text(ctx,s,w/2,cp?13:26,C.ink,F(fitF(s,cp?11:19,w-20),800),"center"); }
+// Proof stepper
+const PROOFS = [
+  {t:"1 + 3 + … + (2n − 1) = n²", L:n=>{let s=0; for(let r=1;r<=n;r++) s+=2*r-1; return s;}, R:n=>n*n, lines:[["P(1): LHS = 1, RHS = 1² = 1 ✓","base case"],["Assume 1 + 3 + … + (2k − 1) = k²","inductive hypothesis"],["Aim: … + (2k + 1) = (k + 1)²","write out P(k + 1)"],["LHS = k² + (2k + 1)","use the assumption, add the next term"],["= (k + 1)² = RHS ✓","factorise"],["True for n = 1 and k ⇒ k + 1: true for all n","conclusion"]]},
+  {t:"1 + 2 + … + n = n(n + 1)/2", L:n=>n*(n+1)/2, R:n=>n*(n+1)/2, lines:[["P(1): LHS = 1, RHS = 1(2)/2 = 1 ✓","base case"],["Assume 1 + … + k = k(k + 1)/2","inductive hypothesis"],["Aim: 1 + … + (k + 1) = (k + 1)(k + 2)/2","write out P(k + 1)"],["LHS = k(k + 1)/2 + (k + 1)","use the assumption"],["= (k + 1)(k + 2)/2 ✓","take out (k + 1)"],["True for n = 1 and k ⇒ k + 1: true for all n","conclusion"]]},
+  {t:"6ⁿ − 1 is divisible by 5", L:n=>6**n-1, R:n=>5, div:true, lines:[["P(1): 6 − 1 = 5 ✓","base case"],["Assume 6ᵏ − 1 = 5m","inductive hypothesis"],["6ᵏ⁺¹ − 1 = 6·6ᵏ − 1","write out P(k + 1)"],["= 6(6ᵏ − 1) + 5","the key rearrangement"],["= 30m + 5 = 5(6m + 1) ✓","use the assumption"],["True for n = 1 and k ⇒ k + 1: true for all n","conclusion"]]},
+  {t:"2ⁿ > n for all n ≥ 1", L:n=>2**n, R:n=>n, ineq:true, lines:[["P(1): 2 > 1 ✓","base case"],["Assume 2ᵏ > k","inductive hypothesis"],["Aim: 2ᵏ⁺¹ > k + 1","write out P(k + 1)"],["2ᵏ⁺¹ = 2·2ᵏ > 2k","use the assumption"],["2k = k + k ≥ k + 1 ✓","since k ≥ 1"],["True for n = 1 and k ⇒ k + 1: true for all n","conclusion"]]},
+];
+function drawSP(ctx,w,h,o){ bg(ctx,w,h,o.bgc); drawLines(ctx,0,w,h,PROOFS[o.p].lines.slice(0,o.step+1),o.compact||w<440); }
+// Picture proofs
+function drawSR(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, k=o.k;
+  if(o.s===0){ const m=k+1, g=Math.min((h-30)/m,(w*0.55)/m, cp?16:40), r=Math.max(2,g*0.32), x0=w*0.06, y0=(h-m*g)/2+g/2;
+    for(let i=0;i<m;i++) for(let j=0;j<m;j++) circle(ctx,x0+j*g,y0+i*g,r,(i===k||j===k)?C.terra:C.sage,C.ink,1);
+    if(!cp){ const tx=x0+m*g+24; [[`${k}² dots`,C.sage],[`+ ${2*k+1} new dots (2k + 1)`,C.terra],[`= ${m*m} = (k + 1)²`,C.ink]].forEach(([s,c],i)=>text(ctx,s,tx,h*0.35+i*30,c,F(fitF(s,17,w-tx-8),800),"left")); } return; }
+  const g=Math.min((h-30)/(k+1),(w*0.55)/(k+1), cp?16:40), x0=w*0.06, y0=(h-(k)*g)/2;
+  for(let i=0;i<k;i++) for(let j=0;j<=k;j++){ const mine=j<=i; ctx.fillStyle=mine?C.terra:C.sage; ctx.globalAlpha=mine?1:0.55; ctx.fillRect(x0+j*g+1,y0+i*g+1,g-2,g-2); ctx.globalAlpha=1; }
+  if(!cp){ const tx=x0+(k+1)*g+24; [[`two staircases of 1 + … + ${k}`,C.ink],[`make a ${k} × ${k+1} rectangle`,C.ink],[`so 1 + … + ${k} = ${k}×${k+1}/2 = ${k*(k+1)/2}`,C.terra]].forEach(([s,c],i)=>text(ctx,s,tx,h*0.35+i*30,c,F(fitF(s,16,w-tx-8),800),"left")); } }
+// Divisibility
+const DIVS = [
+  {t:"5ⁿ − 1, by 4", a:5, c:1, d:4},
+  {t:"6ⁿ − 1, by 5", a:6, c:1, d:5},
+  {t:"7ⁿ − 3, by 4", a:7, c:3, d:4},
+  {t:"11ⁿ − 6, by 5", a:11, c:6, d:5},
+  {t:"n³ − n, by 6", cube:true, d:6},
+];
+const dvF = (D,n) => D.cube? n**3-n : D.a**n-D.c;
+function drawDV(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, D=DIVS[o.dv], rows=8, rh=(h-(cp?16:30))/(rows+1), cx=[w*0.12,w*0.42,w*0.78], fs=cp?9:15;
+  ["n","f(n)",`f(n) ÷ ${D.d}`].forEach((s,i)=>text(ctx,s,cx[i],rh*0.7,C.muted,F(fs,800),"center"));
+  for(let n=1;n<=rows;n++){ const y=rh*(n+0.7), v=dvF(D,n), on=n===o.n; if(on){ rr(ctx,8,y-rh*0.62,w-16,rh*0.85,6); ctx.fillStyle=C.apricot; ctx.globalAlpha=0.5; ctx.fill(); ctx.globalAlpha=1; }
+    [String(n),big(v),big(v/D.d)+" ✓"].forEach((s,i)=>text(ctx,s,cx[i],y,i===2?C.good:C.ink,F(fitF(s,fs,w*0.3),800),"center")); } }
+// Inequalities
+const INEQ = [
+  {t:"2ⁿ > n²", L:n=>2**n, R:n=>n*n, lt:"2ⁿ", rt:"n²", step:"2ᵏ⁺¹ = 2·2ᵏ > 2k² ≥ (k + 1)² when k ≥ 3"},
+  {t:"n! > 2ⁿ", L:fact, R:n=>2**n, lt:"n!", rt:"2ⁿ", step:"(k + 1)! = (k + 1)·k! > (k + 1)·2ᵏ > 2·2ᵏ when k ≥ 2"},
+  {t:"3ⁿ > n³", L:n=>3**n, R:n=>n**3, lt:"3ⁿ", rt:"n³", step:"3ᵏ⁺¹ = 3·3ᵏ > 3k³ ≥ (k + 1)³ when k ≥ 3"},
+  {t:"2ⁿ ≥ n + 1", L:n=>2**n, R:n=>n+1, ge:true, lt:"2ⁿ", rt:"n + 1", step:"2ᵏ⁺¹ = 2·2ᵏ ≥ 2(k + 1) = 2k + 2 ≥ k + 2"},
+];
+const iqHolds = (I,n) => I.ge? I.L(n)>=I.R(n) : I.L(n)>I.R(n);
+const iqStart = I => { let last=0; for(let n=1;n<=40;n++) if(!iqHolds(I,n)) last=n; return last+1; };
+function drawIQ(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, I=INEQ[o.q], ns=[...Array(12)].map((_,i)=>i+1), lg=v=>Math.log10(v), top=Math.max(...ns.map(n=>Math.max(lg(I.L(n)),lg(I.R(n))))), st=iqStart(I);
+  const fr=frame(ctx,w,h,{x0:0,x1:12.8,y0:-0.2,y1:top*1.08+0.2,xl:"n",yl:"log₁₀",compact:cp,xt:1,yt:nice(top/4)});
+  ctx.save(); ctx.globalAlpha=0.18; ctx.fillStyle=C.good; ctx.fillRect(fr.X(st-0.5),fr.T,fr.X(12.8)-fr.X(st-0.5),h-fr.T-fr.B); ctx.restore();
+  [[I.L,C.terra],[I.R,C.olive]].forEach(([f,col])=>{ ctx.strokeStyle=col; ctx.lineWidth=cp?1.5:2.5; ctx.beginPath(); ns.forEach((n,i)=>{ const x=fr.X(n), y=fr.Y(lg(f(n))); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke(); ns.forEach(n=>circle(ctx,fr.X(n),fr.Y(lg(f(n))),n===o.n?(cp?4:7):(cp?2:3.5),col,C.ink,1)); });
+  if(!cp){ text(ctx,I.lt,fr.X(12)+4,fr.Y(lg(I.L(12)))-8,C.terra,F(13,800),"right"); text(ctx,I.rt,fr.X(12)+4,fr.Y(lg(I.R(12)))+18,C.olive,F(13,800),"right"); text(ctx,`true from n = ${st}`,fr.X(st-0.4),fr.T+16,C.good,F(13,800),"left"); } }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  intro:{ vis:[["dm",{n:12,base:true,step:true,fall:12}]], cap:"Push the first domino, and make sure each one knocks the next: then they all fall.",
+    keys:[["1","Base case: show it's true for n = 1."],["k → k + 1","Inductive step: if it's true for k, it's true for k + 1."],["∀n","Together they prove it for every natural number."]],
+    f:"P(1) and [P(k) ⇒ P(k + 1)]", mistake:"Thinking that checking lots of examples is a proof." },
+  sigma:{ vis:[["sg",{s:0,n:6}]], cap:"Σ r from 1 to 6 = 1 + 2 + 3 + 4 + 5 + 6 = 21 = 6 × 7 ÷ 2.",
+    keys:[["Σ","Σ f(r) from r = 1 to n means f(1) + f(2) + … + f(n)."],["n(n+1)/2","Learn Σ r, Σ r² and Σ r³."],["Sₙ − Sₘ₋₁","For a sum from m to n, subtract."]],
+    f:"Σ r = n(n + 1)/2", mistake:"Using Sₙ − Sₘ instead of Sₙ − Sₘ₋₁ for a sum starting at m." },
+  steps:{ vis:[["sp",{p:0,step:5}]], cap:"The four steps for 1 + 3 + … + (2n − 1) = n².",
+    keys:[["P(1)","Prove the base case."],["assume","Assume P(k) and write out P(k + 1)."],["∴","Use P(k) to reach P(k + 1); then write the conclusion."]],
+    f:"base · assume · prove · conclude", mistake:"Assuming P(k + 1), the thing you're trying to prove." },
+  series:{ vis:[["sr",{s:0,k:4}]], cap:"16 dots plus an L of 9 make 25: k² + (2k + 1) = (k + 1)².",
+    keys:[["+ Tₖ₊₁","Add the (k + 1)th term to both sides of P(k)."],["factorise","Take out the common factor, often (k + 1)."],["match","Show it matches the formula with k + 1."]],
+    f:"Sₖ + Tₖ₊₁ = Sₖ₊₁", mistake:"Adding the kth term again instead of the (k + 1)th." },
+  divis:{ vis:[["dv",{dv:1,n:3}]], cap:"6ⁿ − 1 for n = 1 to 8: every value is a multiple of 5.",
+    keys:[["= dm","Write the assumption as f(k) = d × m."],["a·f(k) + …","Rearrange f(k + 1) as a × f(k) + something."],["d | both","If d divides both parts, it divides f(k + 1)."]],
+    f:"aᵏ⁺¹ − c = a(aᵏ − c) + c(a − 1)", mistake:"Forgetting to show the leftover part is a multiple of d." },
+  ineq:{ vis:[["iq",{q:0,n:5}]], cap:"2ⁿ > n² fails at n = 2, 3, 4 but is true from n = 5 onwards.",
+    keys:[["n₀","Find the first n where it holds and stays true: that's the base case."],["chain","Start from one side of P(k + 1), use P(k), then a simple fact."],["≥","Use k ≥ n₀ to finish the step."]],
+    f:"LHS(k + 1) > … ≥ RHS(k + 1)", mistake:"Starting the induction at n = 1 when the statement is false there." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["steps","The four steps","var(--sage)",["1. Prove P(1)","2. Assume P(k)","3. Prove P(k + 1) using P(k)","4. Conclude: true for all n ≥ 1","Label each step for full marks"]],
+  ["divis","Three kinds of proof","var(--apricot)",["Series: add the next term","Divisibility: a × f(k) + multiple of d","Inequality: chain of > and ≥","De Moivre (Chapter 12)","Derivatives of xⁿ (Chapter 13)"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,3,4,5,6].map(n=>{ const v=(n*(n+1)/2)**2; return `<div class="barrow"><span><b>n = ${n}</b></span><div class="track"><i style="width:${(v/441*100).toFixed(1)}%;background:var(--sage)"></i></div><span class="v">${v} = ${n*(n+1)/2}²</span></div>`; }).join("") + `<p class="result">1³ + 2³ + … + n³ always equals (1 + 2 + … + n)². You can prove it by induction.</p>`;
+const AROUND = [
+  ["phone","Computer science","Induction proves that loops and recursive programs give the right answer every time.",[["Recursion","real"]],"var(--blush)"],
+  ["chart","Number theory","Divisibility results and formulas for sums are proved by induction.",[["Divisibility","neutral"]],"var(--apricot)"],
+  ["bridge","Towers and puzzles","The Tower of Hanoi needs 2ⁿ − 1 moves: proved by induction.",[["2ⁿ − 1","neutral"]],"var(--sage)"],
+  ["pin","Olympiad maths","Induction is one of the most-used tools in competition proofs.",[["Proof","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"intro",label:"Dominoes",col:"var(--blush)",leaves:[["Base case","Push the first."],["Step","Each knocks the next."]]},
+  {id:"sigma",label:"Σ notation",col:"var(--apricot)",leaves:[["Σ r","n(n + 1)/2."],["Σ r²","n(n+1)(2n+1)/6."]]},
+  {id:"steps",label:"Four steps",col:"var(--sage)",leaves:[["Assume P(k)","Hypothesis."],["Conclude","All n."]]},
+  {id:"series",label:"Series",col:"var(--cream)",leaves:[["+ next term","Both sides."],["Factorise","Match."]]},
+  {id:"divis",label:"Divisibility",col:"var(--blush)",leaves:[["f(k) = dm","Assume."],["a·f(k) + …","Rearrange."]]},
+  {id:"ineq",label:"Inequalities",col:"var(--apricot)",leaves:[["n₀","Start point."],["Chain",">, ≥."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["intro","What two things does an induction proof need?","A base case and an inductive step."],
+  ["intro","Why aren't examples a proof?","The next case might fail; examples only check finitely many."],
+  ["sigma","Σ r from 1 to n?","n(n + 1)/2."],
+  ["sigma","Σ r² from 1 to n?","n(n + 1)(2n + 1)/6."],
+  ["sigma","Σ r³ from 1 to n?","[n(n + 1)/2]²."],
+  ["sigma","Σ r from 11 to 20?","S₂₀ − S₁₀ = 210 − 55 = 155."],
+  ["steps","The four steps?","Prove P(1); assume P(k); prove P(k + 1); conclude."],
+  ["steps","What is the inductive hypothesis?","The assumption that P(k) is true."],
+  ["steps","Standard conclusion?","P(1) true, and P(k) true ⇒ P(k + 1) true, so P(n) true for all n ∈ ℕ."],
+  ["series","Key move for a series proof?","Add the (k + 1)th term to both sides of P(k)."],
+  ["series","k(k + 1)/2 + (k + 1) = ?","(k + 1)(k + 2)/2."],
+  ["divis","Rewrite 5ᵏ⁺¹ − 1 using 5ᵏ − 1.","5(5ᵏ − 1) + 4."],
+  ["divis","Rewrite 7ᵏ⁺¹ − 3 using 7ᵏ − 3.","7(7ᵏ − 3) + 18."],
+  ["divis","n³ − n is always divisible by…","6 (it's (n − 1)n(n + 1))."],
+  ["ineq","Base case for 2ⁿ > n²?","n = 5 (32 > 25)."],
+  ["ineq","Base case for n! > 2ⁿ?","n = 4 (24 > 16)."],
+  ["ineq","Step idea for n! > 2ⁿ?","(k + 1)! = (k + 1)k! > (k + 1)2ᵏ > 2·2ᵏ."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["intro","The base case shows the statement is true for:",["every n","the first value","n = k","n = k + 1"],1,"Usually n = 1."],
+  ["intro","In the inductive step you assume:",["P(1)","P(k)","P(k + 1)","nothing"],1,"Then prove P(k + 1)."],
+  ["sigma","Σ r from 1 to 10 =",["55","45","100","110"],0,"10 × 11 ÷ 2."],
+  ["sigma","Σ r² from 1 to 4 =",["30","16","20","100"],0,"1 + 4 + 9 + 16."],
+  ["sigma","Σ (2r − 1) from 1 to 9 =",["81","90","72","45"],0,"Sum of odd numbers = n²."],
+  ["steps","Which is NOT one of the steps?",["prove P(1)","assume P(k)","assume P(k + 1)","prove P(k + 1)"],2,"Never assume what you're proving."],
+  ["series","k² + (2k + 1) =",["(k + 1)²","k² + 1","(2k + 1)²","2k²"],0,"Perfect square."],
+  ["divis","6ᵏ⁺¹ − 1 = 6(6ᵏ − 1) + ?",["1","5","6","0"],1,"6·6ᵏ − 6 + 5."],
+  ["divis","4ⁿ − 1 is always divisible by:",["2 only","3","5","4"],1,"4 ≡ 1 (mod 3)."],
+  ["ineq","2ⁿ > n² is true for all n ≥",["1","3","5","4"],2,"Fails at 2, 3, 4."],
+  ["ineq","n! > 2ⁿ first holds at n =",["3","4","5","2"],1,"24 > 16."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Prove by induction","All four steps, clearly labelled.","Prove by induction that Σ r = n(n + 1)/2."],
+  ["Show that … is divisible by","Write f(k + 1) in terms of f(k).","Show 8ⁿ − 1 is divisible by 7."],
+  ["for all n ≥ …","The base case is that value, not 1.","Prove 2ⁿ > n² for all n ≥ 5."],
+  ["Write in sigma notation","Find the general term and the limits.","Write 3 + 6 + 9 + … + 60 using Σ."],
+  ["Evaluate","Use a standard sum formula.","Evaluate Σ r² from r = 1 to 20."],
+  ["Hence","Use the result just proved.","Hence find 1 + 3 + … + 99."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const lin = (p,q) => `${p===1?"":p}r ${q<0?"−":"+"} ${Math.abs(q)}`.replace(" + 0","");
+const PTYPES = {
+  sigq:{ name:"Σ linear", gen(){ const p=rnd(1,6), q=rnd(-5,8), n=rnd(8,40), ans=p*n*(n+1)/2+q*n;
+      return { q:`Evaluate <b>Σ (${lin(p,q)})</b> from r = 1 to <b>${n}</b>.`, ans, tol:0.4, unit:"", steps:[`= ${p} Σ r ${q<0?"−":"+"} ${Math.abs(q)} Σ 1`,`= ${p} × ${n}(${n+1})/2 ${q<0?"−":"+"} ${Math.abs(q)} × ${n}`,`= ${ans}`] }; } },
+  sqq:{ name:"Σ r² range", gen(){ const m=rnd(2,10), n=m+rnd(4,20), S=k=>k*(k+1)*(2*k+1)/6, ans=S(n)-S(m-1);
+      return { q:`Evaluate <b>Σ r²</b> from r = <b>${m}</b> to <b>${n}</b>.`, ans, tol:0.4, unit:"", steps:[`= S(${n}) − S(${m-1}) with S(k) = k(k + 1)(2k + 1)/6`,`= ${S(n)} − ${S(m-1)}`,`= ${ans}`] }; } },
+  cubeq:{ name:"Σ r³", gen(){ const n=rnd(5,25), ans=(n*(n+1)/2)**2;
+      return { q:`Evaluate <b>1³ + 2³ + … + ${n}³</b>.`, ans, tol:0.4, unit:"", steps:[`Σ r³ = [n(n + 1)/2]²`,`= (${n} × ${n+1} ÷ 2)² = ${n*(n+1)/2}²`,`= ${ans}`] }; } },
+  divq:{ name:"Divisibility step", gen(){ const a=rnd(3,12), c=rnd(1,a-1), ans=c*(a-1);
+      return { q:`In proving <b>${a}ⁿ − ${c}</b> is divisible by a fixed number, we write <b>${a}ᵏ⁺¹ − ${c} = ${a}(${a}ᵏ − ${c}) + N</b>. Find N.`, ans, tol:0.4, unit:"", steps:[`${a}(${a}ᵏ − ${c}) = ${a}ᵏ⁺¹ − ${a*c}`,`N = ${a*c} − ${c}`,`= ${ans}`] }; } },
+  baseq:{ name:"Base case", gen(){ const I=pick([{t:a=>`2ⁿ > ${a}n`,L:n=>2**n,R:(n,a)=>a*n,a:[3,4,5,6,8,10]},{t:a=>`2ⁿ > n² + ${a}`,L:n=>2**n,R:(n,a)=>n*n+a,a:[1,2,5,10,20]},{t:a=>`n! > ${a}ⁿ`,L:fact,R:(n,a)=>a**n,a:[2,3]},{t:a=>`3ⁿ > ${a}n²`,L:n=>3**n,R:(n,a)=>a*n*n,a:[2,4,5,10]}]), a=pick(I.a);
+      let last=0; for(let n=1;n<=30;n++) if(!(I.L(n)>I.R(n,a))) last=n; const ans=last+1;
+      return { q:`Find the smallest whole number n₀ such that <b>${I.t(a)}</b> for every n ≥ n₀.`, ans, tol:0.4, unit:"", steps:[`Try n = 1, 2, 3, … and note where it fails`,last? `It fails at n = ${last} and holds from n = ${ans} on` : `It holds from n = 1`,`n₀ = ${ans}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["Checking a statement for n = 1 to 100 proves it for all n.",0,"It could fail at n = 101."],
+  ["In the inductive step we assume P(k) is true.",1,"That's the inductive hypothesis."],
+  ["In the inductive step we assume P(k + 1) is true.",0,"That's what we prove."],
+  ["Σ r from 1 to n = n(n + 1)/2.",1,"The triangular numbers."],
+  ["Σ r from 5 to 10 = S₁₀ − S₅.",0,"It's S₁₀ − S₄."],
+  ["Every induction proof must start at n = 1.",0,"It starts at the first n the statement claims."],
+  ["n³ − n is divisible by 6 for every n ≥ 1.",1,"Product of three consecutive numbers."],
+  ["2ⁿ > n² for every n ≥ 1.",0,"Fails at n = 2, 3, 4."],
+  ["Without a base case, the inductive step proves nothing.",1,"No first domino is pushed."],
+  ["1 + 3 + 5 + … + 19 = 100.",1,"10 odd numbers: 10²."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Induction with a series", intro:"Prove by induction that 1 + 3 + 5 + … + (2n − 1) = n² for all n ∈ ℕ.",
+    parts:[["a","Show the statement is true for n = 1, 2 and 3.",3,"1 = 1, 1 + 3 = 4, 1 + 3 + 5 = 9 (3)."],
+      ["b","State the inductive hypothesis and write out P(k + 1).",4,"Assume 1 + … + (2k − 1) = k² (2); P(k + 1): 1 + … + (2k − 1) + (2k + 1) = (k + 1)² (2)."],
+      ["c","Prove the inductive step.",8,"LHS = k² + (2k + 1) using the assumption (4) = (k + 1)² (4)."],
+      ["d","Write the conclusion.",3,"True for n = 1; if true for k then true for k + 1; so true for all n ∈ ℕ (3)."]] },
+  { title:"Induction with divisibility", intro:"",
+    parts:[["a","Show that 6ⁿ − 1 is divisible by 5 when n = 1.",2,"6 − 1 = 5 (2)."],
+      ["b","Show that 6ᵏ⁺¹ − 1 = 6(6ᵏ − 1) + 5.",4,"6(6ᵏ − 1) + 5 = 6ᵏ⁺¹ − 6 + 5 = 6ᵏ⁺¹ − 1 (4)."],
+      ["c","Hence prove by induction that 6ⁿ − 1 is divisible by 5 for all n ∈ ℕ.",8,"Assume 6ᵏ − 1 = 5m (2); 6ᵏ⁺¹ − 1 = 30m + 5 = 5(6m + 1) (4); conclusion (2)."],
+      ["d","Show that n³ + 2n is divisible by 3 when n = 1, 2 and 3.",3,"3, 12, 33 are all multiples of 3 (3)."]] },
+  { title:"Induction with an inequality", intro:"",
+    parts:[["a","Copy and complete a table of 2ⁿ and n² for n = 1 to 6.",4,"2, 4, 8, 16, 32, 64 against 1, 4, 9, 16, 25, 36 (4)."],
+      ["b","Hence state the smallest n₀ for which 2ⁿ > n² for all n ≥ n₀.",2,"n₀ = 5 (2)."],
+      ["c","Prove by induction that 2ⁿ > n² for all n ≥ 5. (You may use 2k² ≥ (k + 1)² for k ≥ 3.)",10,"Base: 32 > 25 (2); assume 2ᵏ > k² (2); 2ᵏ⁺¹ = 2·2ᵏ > 2k² (3) ≥ (k + 1)² (2); conclusion (1)."],
+      ["d","Prove that 2k² ≥ (k + 1)² for k ≥ 3.",4,"2k² − (k + 1)² = k² − 2k − 1 = (k − 1)² − 2 (2) ≥ 4 − 2 > 0 for k ≥ 3 (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Why induction works","Sigma notation and standard sums","Setting out the four steps","Series proofs","Divisibility proofs","Inequality proofs"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Write P(k + 1)","Know your target before you start.","The four steps lab"],["Add the next term","For series, add Tₖ₊₁ to both sides.","Add the next term lab"],["a·f(k) + …","Rearrange for divisibility.","Always divisible lab"],["Find n₀","Test values to find the base case.","From some n onwards lab"],["Conclude properly","Always finish with the standard sentence.","The domino idea lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+// Dominoes
+const dm = {n:12,base:true,step:true,fall:12};
+["dmBase","dmStep"].forEach(id=>$(id).addEventListener("click",()=>{ const k=id==="dmBase"?"base":"step"; dm[k]=!dm[k]; $(id).setAttribute("aria-pressed",dm[k]); dmUpd(); }));
+function dmUpd(){ $("dmNo").textContent=dm.n; dm.fall=dm.n; const fallen = dm.base? (dm.step? dm.n : 1) : 0;
+  setReadout($("dmOut"),[["Base case",dm.base?"on: domino 1 falls":"off: nothing starts"],["Inductive step",dm.step?"on: each one knocks the next":"off: a fall doesn't pass on"],["Fallen",`${fallen} of ${dm.n}`],["Proof?",dm.base&&dm.step?"yes: true for every n":"no: you need both parts"]]); if(dmC) dmC.redraw(); }
+slide([["dmN","n"]], dm, dmUpd);
+// Sigma
+const sg = {s:0,n:6};
+btnPick("sgPick", SIG.map(s=>s.t), sg, "s", ()=>sgUpd());
+function sgUpd(){ $("sgNo").textContent=sg.n; const S=SIG[sg.s], terms=[...Array(sg.n)].map((_,i)=>S.f(i+1));
+  setReadout($("sgOut"),[["Terms",terms.slice(0,6).map(big).join(" + ")+(sg.n>6?" + …":"")],["Sum",big(terms.reduce((a,b)=>a+b,0))],["Formula",`${S.fs} = ${big(S.S(sg.n))} ✓`],["Next term added",`+ f(${sg.n+1}) = ${big(S.f(sg.n+1))} → ${big(S.S(sg.n+1))}`]]); if(sgC) sgC.redraw(); }
+slide([["sgN","n"]], sg, sgUpd);
+// Proof steps
+const sp = {p:0,step:0};
+btnPick("spPick", PROOFS.map(p=>p.t), sp, "p", ()=>{ sp.step=0; spUpd(); });
+function spUpd(){ const P=PROOFS[sp.p], s=P.lines[sp.step], chk=[1,2,3,4,5,6].map(n=>P.div? `${big(P.L(n))}` : P.ineq? `${big(P.L(n))}>${n}` : `${P.L(n)}`).join(", ");
+  setReadout($("spOut"),[["Statement",P.t],["Step",`${sp.step+1} of ${P.lines.length}: ${s[1]}`],["Numeric check (n = 1–6)",chk]]); if(spC) spC.redraw(); }
+$("spStep").addEventListener("click",()=>{ sp.step=Math.min(PROOFS[sp.p].lines.length-1,sp.step+1); spUpd(); });
+$("spBack").addEventListener("click",()=>{ sp.step=Math.max(0,sp.step-1); spUpd(); });
+// Picture proofs
+const sr = {s:0,k:4};
+$("srPick").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; sr.s=+b.dataset.i; pressGroup([...$("srPick").querySelectorAll("button")],b); srUpd(); });
+function srUpd(){ $("srKo").textContent=sr.k; const k=sr.k;
+  setReadout($("srOut"), sr.s===0? [["P(k)",`1 + 3 + … + ${2*k-1} = ${k}² = ${k*k}`],["Next term",`2(k + 1) − 1 = ${2*k+1}`],["P(k + 1)",`${k*k} + ${2*k+1} = ${(k+1)**2} = ${k+1}² ✓`],["Algebra","k² + 2k + 1 = (k + 1)²"]]
+    : [["P(k)",`1 + … + ${k} = ${k}(${k+1})/2 = ${k*(k+1)/2}`],["Next term",`k + 1 = ${k+1}`],["P(k + 1)",`${k*(k+1)/2} + ${k+1} = ${(k+1)*(k+2)/2} = ${k+1}(${k+2})/2 ✓`],["Algebra","k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2"]]); if(srC) srC.redraw(); }
+slide([["srK","k"]], sr, srUpd);
+// Divisibility
+const dv = {dv:0,n:3};
+btnPick("dvPick", DIVS.map(d=>d.t), dv, "dv", ()=>dvUpd());
+function dvUpd(){ $("dvNo").textContent=dv.n; const D=DIVS[dv.dv], k=dv.n, v=dvF(D,k);
+  const key = D.cube? `(k + 1)³ − (k + 1) = (k³ − k) + 3k(k + 1)` : `${D.a}ᵏ⁺¹ − ${D.c} = ${D.a}(${D.a}ᵏ − ${D.c}) + ${D.c*(D.a-1)}`;
+  const why = D.cube? "3k(k + 1) is 3 × (an even number): a multiple of 6" : `${D.c*(D.a-1)} = ${D.d} × ${D.c*(D.a-1)/D.d}`;
+  setReadout($("dvOut"),[["Statement",`f(n) = ${D.t.split(",")[0]} is divisible by ${D.d}`],[`f(${k})`,`${big(v)} = ${D.d} × ${big(v/D.d)}`],["Key identity",key],["Leftover part",why],["Check at k = "+k, D.cube? `${big(dvF(D,k+1))} = ${big(v)} + ${3*k*(k+1)}` : `${big(dvF(D,k+1))} = ${D.a} × ${big(v)} + ${D.c*(D.a-1)}`]]); if(dvC) dvC.redraw(); }
+slide([["dvN","n"]], dv, dvUpd);
+// Inequalities
+const iq = {q:0,n:5};
+btnPick("iqPick", INEQ.map(i=>i.t), iq, "q", ()=>iqUpd());
+function iqUpd(){ $("iqNo").textContent=iq.n; const I=INEQ[iq.q], n=iq.n, ok=iqHolds(I,n), st=iqStart(I);
+  setReadout($("iqOut"),[[`At n = ${n}`,`${I.lt} = ${big(I.L(n))}, ${I.rt} = ${big(I.R(n))}: ${ok?"true":"false"}`],["True for good from",`n = ${st} (base case)`],["Inductive step",I.step],["So",`${I.t} for all n ≥ ${st}`]]); if(iqC) iqC.redraw(); }
+slide([["iqN","n"]], iq, iqUpd);
+
+/* ================= CREATE CANVASES ================= */
+let dmC=null, sgC=null, spC=null, srC=null, dvC=null, iqC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const f=reduce?14:Math.floor((heroT*4)%22); drawDM(s.ctx,s.w,s.h,{n:14,base:true,step:true,fall:f,compact:true}); }, 440);
+dmC = makeCanvas($("dmC"), 0.4, 200, s => drawDM(s.ctx,s.w,s.h,dm), 340);
+sgC = makeCanvas($("sgC"), 0.45, 240, s => drawSG(s.ctx,s.w,s.h,sg), 400);
+spC = makeCanvas($("spC"), 0.48, 240, s => drawSP(s.ctx,s.w,s.h,sp), 420);
+srC = makeCanvas($("srC"), 0.5, 260, s => drawSR(s.ctx,s.w,s.h,sr), 440);
+dvC = makeCanvas($("dvC"), 0.48, 240, s => drawDV(s.ctx,s.w,s.h,dv), 420);
+iqC = makeCanvas($("iqC"), 0.5, 260, s => drawIQ(s.ctx,s.w,s.h,iq), 440);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  dm:(s,o)=>drawDM(s.ctx,s.w,s.h,{...o,compact:true}), sg:(s,o)=>drawSG(s.ctx,s.w,s.h,{...o,compact:true}), sp:(s,o)=>drawSP(s.ctx,s.w,s.h,{...o,compact:true}),
+  sr:(s,o)=>drawSR(s.ctx,s.w,s.h,{...o,compact:true}), dv:(s,o)=>drawDV(s.ctx,s.w,s.h,{...o,compact:true}), iq:(s,o)=>drawIQ(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["sr",{s:0,k:4}], n2:["sr",{s:1,k:5}], n3:["dm",{n:10,base:true,step:true,fall:10}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+dmUpd(); sgUpd(); spUpd(); srUpd(); dvUpd(); iqUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

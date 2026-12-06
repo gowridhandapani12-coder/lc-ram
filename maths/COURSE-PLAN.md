@@ -17,7 +17,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Done (2026-12-06) |
 | 9 | Arithmetic (4) | `ch9-arithmetic.html` | Done (2026-12-06) |
 | 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Done (2026-12-06) |
-| 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Not started |
+| 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Done (2026-12-06) |
 | 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Not started |
 | 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Not started |
 | 14 | Differential Calculus II (5) | `ch14-differential-calculus-ii.html` | Not started |
@@ -91,6 +91,10 @@ Labs: tolerance band and percentage error on a number line, job costing bars (ma
 
 Labs: present value bars (P growing to F), compound vs simple interest with equivalent monthly rate and doubling time, reducing-balance depreciation bars, savings plan (each payment's growth) and loan repayments (balance and interest/capital split). Trainer: present value, compound, equivalent rate (AER), depreciation, savings plan, loan repayment.
 
+## Chapter 11 contents
+
+Labs: domino chain (base case + inductive step), sigma sums with partial-sum bars, step-by-step proof builder (four statements), standard series (Σr, Σr², Σr³) checked numerically, divisibility table with the key identity, and inequality chart showing where the base case starts. Trainer: Σ linear, Σ r² over a range, Σ r³, divisibility step, smallest base case.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -105,3 +109,4 @@ Labs: present value bars (P growing to F), compound vs simple interest with equi
 | 2026-12-06 | Chapter 8 Number Patterns, Sequences and Series | (same session) |
 | 2026-12-06 | Chapter 9 Arithmetic | (same session) |
 | 2026-12-06 | Chapter 10 Financial Mathematics | (same session) |
+| 2026-12-06 | Chapter 11 Proof by Induction | (same session) |

@@ -15,7 +15,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 6 | Functions (11) | `ch6-functions.html` | Done (2026-12-06) |
 | 7 | Indices and Logarithms (6) | `ch7-indices-and-logarithms.html` | Done (2026-12-06) |
 | 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Done (2026-12-06) |
-| 9 | Arithmetic (4) | `ch9-arithmetic.html` | Not started |
+| 9 | Arithmetic (4) | `ch9-arithmetic.html` | Done (2026-12-06) |
 | 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Not started |
 | 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Not started |
 | 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Not started |
@@ -83,6 +83,10 @@ Labs: power ladder (zero and negative indices), index-law tiles (multiply, divid
 
 Labs: growing patterns with difference tables, arithmetic sequence steps on a line, arithmetic series pairing (forwards + backwards rectangle), quadratic sequences (second difference 2a), geometric terms and running totals, infinite series filling a bar a/(1 − r). Trainer: arithmetic term, arithmetic sum, quadratic sequence, geometric term, geometric sum, sum to infinity.
 
+## Chapter 9 contents
+
+Labs: tolerance band and percentage error on a number line, job costing bars (materials, wastage, labour, markup), income tax waterfall (cut-off point, two rates, credits, net income), VAT add/remove with the wrong-method marker. Tax figures are labelled as examples. Trainer: % error, tolerance, costing, income tax, VAT.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -95,3 +99,4 @@ Labs: growing patterns with difference tables, arithmetic sequence steps on a li
 | 2026-12-06 | Chapter 6 Functions | (same session) |
 | 2026-12-06 | Chapter 7 Indices and Logarithms | (same session) |
 | 2026-12-06 | Chapter 8 Number Patterns, Sequences and Series | (same session) |
+| 2026-12-06 | Chapter 9 Arithmetic | (same session) |

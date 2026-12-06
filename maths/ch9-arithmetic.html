@@ -1,0 +1,1379 @@
+<title>Arithmetic · LC Ram</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Lexend:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a study app. Sticky top bar (brand + view tabs), course sidebar on the left (strands, then this chapter's topics),
+   one view visible at a time. Palette: terracotta, blush, apricot, cream, sage, olive. */
+:root{
+  --bg:#f7efe5; --surface:#fffaf4; --surface-2:#f2e3d2; --ink:#3b2b21; --muted:#7a6555; --line:#e4d3c0; --grid:#efe2d3;
+  --terra:#b4673f; --terra-ink:#9a5130; --blush:#dfc0aa; --apricot:#d4956a; --cream:#f2e3d2; --sage:#cacbbc; --olive:#9d9a80; --olive-ink:#6b6850;
+  --accent:var(--terra); --on-accent:#fffaf4;
+  --ray:#b4532b; --ray2:#5f6f3a; --ray3:#c9832f; --img:#946a84;
+  --glass:rgba(157,154,128,.2); --glass-edge:#8f8b6c;
+  --good:#5d7a35; --bad:#b0442a; --warn:#c08022;
+  --f-display:"Fredoka", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#211b16; --surface:#2a231d; --surface-2:#342b23; --ink:#f2e3d2; --muted:#bca996; --line:#463a30; --grid:#382e26;
+  --terra:#de8a5e; --terra-ink:#e9a079; --blush:#dfc0aa; --apricot:#e3a77c; --cream:#f2e3d2; --sage:#cacbbc; --olive:#b5b297; --olive-ink:#cacbbc;
+  --on-accent:#211b16;
+  --ray:#ec8a5c; --ray2:#b8c287; --ray3:#ebb673; --img:#d6a6c2;
+  --glass:rgba(202,203,188,.13); --glass-edge:#a9a68a;
+  --good:#a9c27a; --bad:#ef8d70; --warn:#ebb673; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#211b16; --surface:#2a231d; --surface-2:#342b23; --ink:#f2e3d2; --muted:#bca996; --line:#463a30; --grid:#382e26;
+  --terra:#de8a5e; --terra-ink:#e9a079; --blush:#dfc0aa; --apricot:#e3a77c; --cream:#f2e3d2; --sage:#cacbbc; --olive:#b5b297; --olive-ink:#cacbbc;
+  --on-accent:#211b16;
+  --ray:#ec8a5c; --ray2:#b8c287; --ray3:#ebb673; --img:#d6a6c2;
+  --glass:rgba(202,203,188,.13); --glass-edge:#a9a68a;
+  --good:#a9c27a; --bad:#ef8d70; --warn:#ebb673; color-scheme:dark;
+}
+/* Font pairings (switchable in the top bar) */
+:root[data-font="easy"]{ --f-display:"Lexend", system-ui, sans-serif; --f-body:"Lexend", system-ui, sans-serif; }
+:root[data-font="clear"]{ --f-display:"Bricolage Grotesque", system-ui, sans-serif; --f-body:"Atkinson Hyperlegible", system-ui, sans-serif; }
+:root[data-font="notebook"]{ --f-display:"Caveat", "Segoe Print", cursive; --f-body:"Nunito", system-ui, sans-serif; }
+:root[data-font="notebook"] h1, :root[data-font="notebook"] h2{ letter-spacing:0; font-size:calc(var(--hs,1)*1.25em) }
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h2{font-size:clamp(1.45rem,2.6vw,1.95rem)}
+h3{font-size:1.12rem}
+p{margin:0}
+a{color:var(--terra-ink)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2.5px solid var(--terra);outline-offset:2px;border-radius:6px}
+button,select{font:inherit}
+button{font-size:.9rem;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
+button:hover{border-color:var(--terra)}
+button.primary{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+button.ghost{background:transparent}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font-size:.9rem;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--terra)}
+[hidden]{display:none!important}
+
+/* ---------- Top bar ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--terra);display:grid;place-items:center;color:var(--on-accent);flex:none}
+.brand b{font-family:var(--f-display);font-size:1.15rem;display:block;line-height:1.1}
+.brand span{font-size:.78rem;color:var(--muted);display:block}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools label{font-size:.78rem;color:var(--muted)}
+#menuBtn{display:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tabs a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:999px}
+.tabs a svg{width:18px;height:18px}
+.tabs a:hover{color:var(--ink);background:var(--surface-2)}
+.tabs a.on{background:var(--terra);color:var(--on-accent)}
+
+/* ---------- Shell ---------- */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1360px;margin:0 auto;padding-block:22px 60px}
+.side{position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;display:grid;gap:18px;padding-right:4px}
+.side h4{margin:0 0 6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.topiclist{display:grid;gap:3px}
+.topiclist button{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:12px;padding:8px 10px;background:transparent;font-weight:700;font-size:.92rem;color:var(--ink)}
+.topiclist button svg{width:22px;height:22px;flex:none;color:var(--terra)}
+.topiclist button:hover{background:var(--surface-2)}
+.topiclist button.on{background:var(--blush);color:#3b2b21}
+.topiclist button.on svg{color:#9a5130}
+.course details{border-radius:12px}
+.course summary{cursor:pointer;font-weight:800;font-size:.88rem;padding:6px 8px;border-radius:10px;list-style:none;display:flex;justify-content:space-between;gap:6px}
+.course summary::-webkit-details-marker{display:none}
+.course summary::after{content:"+";color:var(--muted)}
+.course details[open] summary::after{content:"–"}
+.course summary:hover{background:var(--surface-2)}
+.course ol{list-style:none;margin:2px 0 8px;padding:0 0 0 8px;display:grid;gap:1px}
+.course li{font-size:.83rem;color:var(--muted);padding:3px 8px;border-radius:8px;display:flex;gap:8px}
+.course li .mono{font-size:.72rem;min-width:2.1em;padding-top:2px}
+.course li.here{background:var(--terra);color:var(--on-accent);font-weight:800}
+.course li.here .mono{color:var(--on-accent)}
+.soon{font-size:.72rem;color:var(--muted);padding:0 8px}
+.course li a{display:flex;gap:8px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.course li.link{color:var(--ink);font-weight:700}
+.course li.link:hover{background:var(--surface-2)}
+.scrim{display:none}
+
+/* ---------- Generic blocks ---------- */
+.view{display:grid;gap:28px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.pad{padding:20px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
+.head p{color:var(--muted);max-width:60ch}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--sage);color:#3b2b21}
+.pill.t{background:var(--blush)} .pill.a{background:var(--apricot);color:#3b2b21}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;font-weight:800;padding:3px 11px;border-radius:999px;border:1.5px solid currentColor}
+.chip.real{color:var(--good)} .chip.virtual{color:var(--img)} .chip.neutral{color:var(--muted)} .chip.alert{color:var(--bad)}
+.formula{font-family:var(--f-mono);font-size:1rem;background:var(--surface-2);border-radius:12px;padding:10px 14px;display:inline-block}
+canvas{display:block;width:100%;touch-action:none}
+
+/* ---------- Overview ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero .lede{font-size:1.1rem;color:var(--muted);margin-top:12px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.herobox{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{padding:16px 18px;display:grid;gap:6px}
+.stat b{font-family:var(--f-display);font-size:2rem;line-height:1}
+.stat span{font-size:.85rem;color:var(--muted)}
+.prog{height:8px;border-radius:999px;background:var(--grid);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--terra);border-radius:999px;transition:width .3s}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcard{padding:18px;display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.tcard .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#3b2b21}
+.tcard .ico svg{width:28px;height:28px}
+.tcard p{color:var(--muted);font-size:.93rem}
+.tcard .row{display:flex;gap:6px;flex-wrap:wrap}
+.tcard button{font-size:.82rem;padding:6px 12px}
+.lo-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lo-list label{display:grid;grid-template-columns:22px 3.3em minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.lo-list input{width:19px;height:19px;margin-top:3px;accent-color:var(--good)}
+.lo-list .mono{font-size:.78rem;color:var(--terra-ink);padding-top:3px}
+
+/* ---------- Learn ---------- */
+.learn{display:grid;gap:20px}
+.lcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;overflow:hidden;scroll-margin-top:130px}
+.lcard .vis{background:var(--surface-2);display:grid;gap:8px;padding:14px;align-content:center}
+.lcard .vis canvas{border-radius:12px;background:var(--surface)}
+.lcard .vis .cap{font-size:.8rem;color:var(--muted);text-align:center}
+.lcard .txt{padding:20px 22px;display:grid;gap:14px;align-content:start}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.keys li i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:var(--f-display);color:#3b2b21}
+.mistake{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.mistake b{color:var(--bad)}
+.vis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vis2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* ---------- Labs ---------- */
+.labtabs{display:flex;gap:6px;flex-wrap:wrap}
+.labtabs button{display:flex;align-items:center;gap:8px}
+.labtabs button svg{width:18px;height:18px}
+.labtabs button.on{background:var(--terra);color:var(--on-accent);border-color:var(--terra)}
+.lab{display:grid;gap:14px}
+.labhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.labhead .goal{font-size:.98rem;color:var(--muted);max-width:70ch}
+.sim{overflow:hidden}
+.sim canvas{cursor:crosshair}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px;padding:16px;border-top:1px solid var(--line);background:var(--surface-2)}
+.ctl{display:grid;gap:5px;min-width:0}
+.ctl label,.ctl .lbl{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ctl output{font-family:var(--f-mono);color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{font-size:.83rem;padding:6px 12px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.readout div{background:var(--surface);padding:10px 14px;display:grid;gap:2px}
+.readout span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.readout b{font-family:var(--f-mono);font-size:1.04rem;font-weight:600}
+.simchips{padding:12px 16px;border-top:1px solid var(--line)}
+.working{font-family:var(--f-mono);font-size:.86rem;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);overflow-x:auto;white-space:nowrap}
+.working b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+.legend button{display:flex;align-items:center;gap:7px;font-size:.8rem;padding:4px 11px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.legend button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.legend button[aria-pressed=false]{opacity:.45}
+.tries{display:flex;flex-wrap:wrap;gap:8px}
+.try{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px dashed var(--olive);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.try b{font-family:var(--f-display);color:var(--terra-ink)}
+.exp-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px}
+.screen-view{border-left:1px solid var(--line);display:grid;align-content:start;gap:8px;padding:12px;background:var(--surface-2)}
+.screen-view canvas{border-radius:10px;cursor:default}
+.meter{height:9px;border-radius:999px;background:var(--grid);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .15s}
+.datapanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.tablewrap{overflow:auto;max-height:260px;border-right:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:6px 10px;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-family:var(--f-body);font-weight:800;color:var(--muted);font-size:.75rem;position:sticky;top:0;background:var(--surface)}
+td button{padding:1px 8px;font-size:.75rem}
+.empty{padding:20px 16px;color:var(--muted);font-size:.9rem}
+.graphbox{padding:10px;display:grid;gap:6px}
+.graphbox canvas{cursor:default}
+.result{font-size:.88rem;color:var(--muted)}
+.result b{color:var(--ink);font-family:var(--f-mono)}
+
+/* ---------- Mind map ---------- */
+.mmwrap{overflow-x:auto}
+#mm{width:100%;min-width:760px;display:block}
+#mm .link{fill:none;stroke-width:3;stroke-linecap:round}
+#mm .node{cursor:pointer}
+#mm .node rect{stroke-width:1.5}
+#mm .node text{font-family:var(--f-body);fill:var(--ink);font-size:14px;font-weight:700}
+#mm .branch text{font-family:var(--f-display);font-size:17px;fill:#3b2b21}
+#mm .center text{font-family:var(--f-display);font-size:22px;fill:var(--on-accent)}
+#mm .node:hover rect,#mm .node:focus rect{stroke:var(--ink)}
+#mm .node.sel rect{stroke:var(--ink);stroke-width:2.5}
+.mmdetail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.mmdetail .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#3b2b21}
+.mmdetail .ico svg{width:26px;height:26px}
+
+/* ---------- Infographics ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.case{padding:12px;display:grid;gap:8px;align-content:start}
+.case canvas{border-radius:10px;background:var(--surface-2);cursor:default}
+.case h3{font-size:1rem}
+.case .use{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.case .use svg{width:22px;height:22px;color:var(--terra)}
+.boundary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boundary .case p{font-size:.9rem;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:.9rem}
+.barrow .track{height:22px;background:var(--grid);border-radius:8px;overflow:hidden}
+.barrow .track i{display:block;height:100%;border-radius:8px;background:var(--apricot)}
+.barrow .v{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);text-align:right}
+.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.around .panel{padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.around .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#3b2b21}
+.around .ico svg{width:30px;height:30px}
+.around p{font-size:.88rem;color:var(--muted)}
+.around .chips{margin-top:6px}
+.around .chip{font-size:.72rem;padding:2px 8px}
+
+/* ---------- Flashcards ---------- */
+.fc-wrap{display:grid;gap:16px;justify-items:center}
+.fc-filter{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.fc-filter button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.deck{perspective:1400px;width:min(560px,100%);aspect-ratio:3/2;max-width:100%}
+.card3d{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card3d.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px;display:grid;align-content:center;gap:12px;text-align:center;border:1px solid var(--line);box-shadow:0 10px 30px rgba(59,43,33,.12)}
+.face.front{background:var(--surface)}
+.face.back{background:var(--blush);color:#3b2b21;transform:rotateY(180deg)}
+.face .tag{justify-self:center}
+.face h3{font-size:clamp(1.3rem,3.2vw,1.9rem)}
+.face .ans{font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.45}
+.face .hint{font-size:.78rem;color:var(--muted);position:absolute;bottom:14px;left:0;right:0}
+.face.back .hint{color:#6b5545}
+.fc-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fc-meta{font-size:.9rem;color:var(--muted);text-align:center}
+button.got{background:var(--good);border-color:var(--good);color:var(--on-accent)}
+button.again{border-color:var(--bad);color:var(--bad)}
+
+/* ---------- Quiz ---------- */
+.qz{max-width:760px;width:100%;margin:0 auto;display:grid;gap:16px}
+.qz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--grid);display:block}
+.dots i.cur{background:var(--ink)} .dots i.ok{background:var(--good)} .dots i.no{background:var(--bad)}
+.qcard{padding:24px;display:grid;gap:14px}
+.qcard h3{font-size:1.3rem}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border-radius:14px;padding:12px 14px;font-weight:700;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.opts button span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);font-family:var(--f-display)}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.why{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.final{padding:28px;display:grid;gap:14px;justify-items:center;text-align:center}
+.ring{width:150px;height:150px}
+.review{width:100%;display:grid;gap:8px;text-align:left}
+.review div{background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:.92rem}
+
+/* ---------- Formulae ---------- */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fcell{padding:18px;display:grid;gap:10px;align-content:start}
+.fcell .big{font-family:var(--f-mono);font-size:1.35rem;font-weight:600}
+.fcell dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:.88rem}
+.fcell dt{font-family:var(--f-mono);font-weight:600;color:var(--terra-ink)}
+.fcell dd{margin:0;color:var(--muted)}
+.fcell .ex{font-size:.86rem;background:var(--surface-2);border-radius:10px;padding:8px 10px;font-family:var(--f-mono)}
+footer{color:var(--muted);font-size:.84rem;display:grid;gap:4px;padding-top:10px}
+
+/* ---------- Glossary ---------- */
+.glbar{display:grid;gap:12px}
+input[type=search],input[type=text]{font:inherit;font-size:1rem;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;min-width:0}
+input:focus{outline:none;border-color:var(--terra)}
+#glTopics button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters button{width:32px;height:32px;padding:0;border-radius:9px;font-size:.85rem}
+.letters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.letters button:disabled{opacity:.3;cursor:default}
+.gllist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gl-item{padding:16px 18px;display:grid;gap:8px;align-content:start;scroll-margin-top:130px}
+.gl-item header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.gl-item h3{font-size:1.2rem}
+.gl-item .aka{font-family:var(--f-mono);font-size:.78rem;color:var(--terra-ink)}
+.gl-item p{font-size:.95rem}
+.gl-item .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gl-item .foot button{font-size:.78rem;padding:4px 10px}
+.gl-item.flash{outline:3px solid var(--apricot)}
+.gl{all:unset;cursor:help;border-bottom:2px dotted var(--terra);font-weight:800;color:inherit}
+.gl:focus-visible{outline:2px solid var(--terra)}
+#glPop{position:absolute;z-index:50;max-width:min(340px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.25);display:grid;gap:6px}
+#glPop b{font-family:var(--f-display);font-size:1.05rem}
+#glPop button{justify-self:start;font-size:.78rem;padding:3px 10px;background:transparent;color:var(--bg);border-color:var(--bg)}
+
+/* ---------- Exam prep ---------- */
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.donutbox{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.donut{width:150px;height:150px}
+.dn1{font:700 24px var(--f-display);fill:var(--ink)} .dn2{font:600 11px var(--f-body);fill:var(--muted)}
+.splits{display:grid;gap:12px}
+.splits>div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px}
+.splits i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.splits p{font-size:.88rem;color:var(--muted)}
+.tips{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:.94rem}
+.cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmd{background:var(--surface-2);border-radius:14px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.cmd b{font-family:var(--f-display);font-size:1.1rem;color:var(--terra-ink)}
+.cmd p{font-size:.88rem}
+.cmd em{font-style:normal;font-size:.82rem;color:var(--muted)}
+.practice,.predict{display:grid;gap:12px}
+#prType button.on{background:var(--terra);border-color:var(--terra);color:var(--on-accent)}
+.pq{font-size:1.08rem;background:var(--surface-2);border-radius:14px;padding:14px 16px;min-height:72px}
+.pa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pa input{flex:1 1 140px;width:auto}
+.fb{border-radius:12px;padding:12px 14px;font-size:.94rem;display:grid;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,var(--surface))}
+.fb.no{background:color-mix(in srgb,var(--bad) 13%,var(--surface))}
+.fb .steps{font-family:var(--f-mono);font-size:.86rem;display:grid;gap:2px;overflow-x:auto}
+.predict canvas{border-radius:12px;background:var(--surface-2);cursor:default}
+.predopts{display:grid;gap:8px}
+.predopts button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.longqs{display:grid;gap:14px}
+.lq{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lq>header{background:var(--surface-2);padding:14px 16px;display:grid;gap:6px}
+.lq table{font-size:.86rem;width:auto}
+.lq .parts{display:grid}
+.lq .part{padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.lq .part .q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.lq .part .q b{font-family:var(--f-display)}
+.lq .marks{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.lq details summary{font-size:.86rem;font-weight:800;color:var(--terra-ink);cursor:pointer}
+.lq .ms{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:6px;display:grid;gap:4px}
+.rag,.skills{display:grid;gap:6px}
+.ragrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+.ragrow .btns button{width:30px;height:30px;padding:0;border-radius:50%}
+.ragrow button[data-c="r"]{border-color:var(--bad)} .ragrow button[data-c="a"]{border-color:var(--warn)} .ragrow button[data-c="g"]{border-color:var(--good)}
+.ragrow button.r{background:var(--bad);border-color:var(--bad)} .ragrow button.a{background:var(--warn);border-color:var(--warn)} .ragrow button.g{background:var(--good);border-color:var(--good)}
+.skills label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:12px;background:var(--surface-2);font-size:.92rem;cursor:pointer}
+.skills input{width:18px;height:18px;margin-top:2px;accent-color:var(--good)}
+.skills small{display:block;color:var(--muted);font-size:.82rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){ .topics,.cases,.around,.cmds{grid-template-columns:repeat(2,minmax(0,1fr))} .exgrid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:680px){ .gllist,.cmds{grid-template-columns:minmax(0,1fr)} .donutbox{grid-template-columns:minmax(0,1fr);justify-items:center} }
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  #menuBtn{display:inline-flex}
+  .side{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);max-height:none;z-index:40;background:var(--surface);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 24px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s}
+  body.menu .side{transform:none}
+  body.menu .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(33,27,22,.4)}
+  .hero,.lcard{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .topics,.cases,.around,.boundary,.stats{grid-template-columns:minmax(0,1fr)}
+  .exp-grid{grid-template-columns:minmax(0,1fr)}
+  .screen-view{border-left:0;border-top:1px solid var(--line);grid-template-columns:110px minmax(0,1fr);align-items:center}
+  .datapanel{grid-template-columns:minmax(0,1fr)}
+  .tablewrap{border-right:0;border-bottom:1px solid var(--line)}
+  .barrow{grid-template-columns:90px minmax(0,1fr);}
+  .barrow .v{grid-column:2;text-align:left;margin-top:-6px}
+  .mmdetail{grid-template-columns:auto minmax(0,1fr)}
+  .mmdetail button{grid-column:1/-1}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.course li a{display:flex;gap:8px;color:inherit;text-decoration:none;flex:1;min-width:0}
+.course li.link{color:var(--ink);font-weight:700}
+.course li.link:hover{background:var(--surface-2)}
+.sh-card{display:grid;gap:8px;padding:16px;align-content:start}
+.sh-card .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#3b2b21}
+.sh-card .ico svg{width:24px;height:24px}
+.sh-card p{font-size:.9rem;margin:0}
+.sh-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;gap:3px}
+.fbbox{padding:0 16px 14px}
+.predopts .btns button{min-width:100px}
+.ctl button[disabled]{opacity:.5}
+</style>
+
+<!-- ================= TOP BAR ================= -->
+<!--subj-nav--><style id="subj-css">
+.subj{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0;margin-right:auto}
+.subj::-webkit-scrollbar{display:none}
+.subj a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:999px;border:1.5px solid transparent}
+.subj a:hover{color:var(--ink);background:var(--surface-2)}
+.subj a.on{color:var(--ink);background:color-mix(in srgb,var(--terra) 16%,transparent);border-color:color-mix(in srgb,var(--terra) 40%,transparent)}
+@media (max-width:1180px){.subj{order:3;flex-basis:100%;margin-right:0}}
+</style><!--/subj-nav-->
+<header class="top">
+  <div class="gut">
+    <div class="brandrow" style="max-width:1360px;margin:0 auto">
+      <div class="brand">
+        <button id="menuBtn" class="ghost" aria-label="Open course menu" style="padding:6px 10px">☰</button>
+        <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 01-14.3 4.9M4 12a8 8 0 0114.3-4.9"/><path d="M18 3v4.5h-4.5M6 21v-4.5h4.5"/></svg></div>
+        <div style="min-width:0"><b>Arithmetic</b><span>LC Ram Maths · Chapter 9</span></div>
+      </div>
+      
+      
+      
+      <!--subj-nav--><nav class="subj" aria-label="Subjects"><a href="../index.html">Home</a><a href="../physics/index.html">Physics</a><a href="../maths/index.html" class="on" aria-current="page">Maths</a><a href="../applied-maths/index.html">Applied Maths</a></nav><!--/subj-nav-->
+      <div class="tools">
+        <label for="fontSel">Font</label>
+        <select id="fontSel">
+          <option value="playful">Playful: Fredoka + Nunito</option>
+          <option value="easy">Easy-read: Lexend</option>
+          <option value="clear">Clear: Bricolage + Atkinson</option>
+          <option value="notebook">Notebook: Caveat + Nunito</option>
+        </select>
+        <button id="themeBtn" class="ghost" aria-label="Change colour theme" title="Theme">◐ <span id="themeLbl">Auto</span></button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Views" style="max-width:1360px;margin:0 auto">
+      <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Overview</a>
+      <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Learn</a>
+      <a href="#labs" data-v="labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4 19a1 1 0 001 2h14a1 1 0 001-2l-6-10V3"/></svg>Labs</a>
+      <a href="#mindmap" data-v="mindmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>Mind map</a>
+      <a href="#infographics" data-v="infographics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Infographics</a>
+      <a href="#flashcards" data-v="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/></svg>Flashcards</a>
+      <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>Quiz</a>
+      <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 13l2 2 4-4"/></svg>Exam prep</a>
+      <a href="#glossary" data-v="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M8 9h6M8 13h4"/></svg>Glossary</a>
+      <a href="#formulae" data-v="formulae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Formulae</a>
+    </nav>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="gut">
+<div class="shell">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+      <details><summary>1 · Algebra I</summary><ol><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.1</span>Expressions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.2</span>Factorising</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.3</span>Algebraic Fractions I: Addition and Subtraction</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.4</span>Algebraic Fractions II: Multiplication and Division</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.5</span>Binomial Expansions</a></li><li class="link"><a href="ch1-algebra-i.html"><span class="mono">1.6</span>Long Division in Algebra</a></li></ol></details>
+      <details><summary>2 · Algebra II</summary><ol><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.1</span>Solving Linear Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.2</span>Solving Simultaneous Linear Equations in Two Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.3</span>Solving Simultaneous Equations in Three Variables</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.4</span>Solving Quadratic Equations</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.5</span>Simultaneous Equations: One Linear and One Non-Linear</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.6</span>The Factor Theorem</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.7</span>Manipulation of Formulae</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.8</span>Unknown Coefficients</a></li><li class="link"><a href="ch2-algebra-ii.html"><span class="mono">2.9</span>Problem Solving Using Algebra</a></li></ol></details>
+      <details><summary>3 · Algebra III</summary><ol><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.1</span>Surd Equations</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.2</span>Linear Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.3</span>Quadratic and Rational Inequalities</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.4</span>Absolute Value (Modulus)</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.5</span>Inequalities: Proofs</a></li><li class="link"><a href="ch3-algebra-iii.html"><span class="mono">3.6</span>Discriminants</a></li></ol></details>
+      <details><summary>4 · Length, Area and Volume</summary><ol><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.1</span>Two-Dimensional (2D) Shapes</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.2</span>Rectangular Solids and Prisms</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.3</span>Cylinders, Cones, Spheres and Hemispheres</a></li><li class="link"><a href="ch4-length-area-and-volume.html"><span class="mono">4.4</span>Trapezoidal Rule</a></li></ol></details>
+      <details><summary>5 · Real Numbers</summary><ol><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.1</span>Introduction</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.2</span>Factors, Multiples and Prime Factors</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.3</span>Integers and Rational Numbers</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.4</span>Irrational Numbers</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.5</span>Rounding and Significant Figures</a></li><li class="link"><a href="ch5-real-numbers.html"><span class="mono">5.6</span>Orders of Magnitude and Scientific Notation</a></li></ol></details>
+      <details><summary>6 · Functions</summary><ol><li class="link"><a href="ch6-functions.html"><span class="mono">6.1</span>Introduction</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.2</span>Functions as Mappings from One Set to Another</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.3</span>Composite Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.4</span>Linear and Quadratic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.5</span>Expressing Quadratic Functions in Completed Square Form (Vertex Form)</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.6</span>Cubic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.7</span>Exponential Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.8</span>Graphing Logarithmic Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.9</span>Injective, Surjective and Bijective Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.10</span>Inverse Functions</a></li><li class="link"><a href="ch6-functions.html"><span class="mono">6.11</span>Graphs of Functions and their Inverses</a></li></ol></details>
+      <details><summary>7 · Indices and Logarithms</summary><ol><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.1</span>Indices (Exponents)</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.2</span>Laws of Indices (Exponents)</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.3</span>Equations with x as an Index</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.4</span>Surds</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.5</span>Logarithms</a></li><li class="link"><a href="ch7-indices-and-logarithms.html"><span class="mono">7.6</span>Using Logarithms to Solve Practical Problems</a></li></ol></details>
+      <details><summary>8 · Number Patterns, Sequences and Series</summary><ol><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.1</span>Patterns</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.2</span>Arithmetic Sequences</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.3</span>Arithmetic Series</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.4</span>Some Non-Linear Sequences</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.5</span>Geometric Sequences and Series</a></li><li class="link"><a href="ch8-number-patterns-sequences-and-series.html"><span class="mono">8.6</span>Infinite Series</a></li></ol></details>
+      <details open><summary>9 · Arithmetic</summary><ol><li><span class="mono">9.1</span>Approximation, Percentage Error and Tolerance</li><li><span class="mono">9.2</span>Costing: Materials, Labour and Wastage</li><li><span class="mono">9.3</span>Income Tax</li><li><span class="mono">9.4</span>VAT: Value-Added Tax</li></ol></details>
+      <details><summary>10 · Financial Mathematics</summary><ol><li><span class="mono">10.1</span>Present Value</li><li><span class="mono">10.2</span>Compound Interest: Loans and Investments</li><li><span class="mono">10.3</span>Depreciation (Reducing-Balance Method)</li><li><span class="mono">10.4</span>Applications and Problems Involving Geometric Series</li></ol></details>
+      <details><summary>11 · Proof by Induction</summary><ol><li><span class="mono">11.1</span>Introduction</li><li><span class="mono">11.2</span>Summations</li><li><span class="mono">11.3</span>Proof by Induction</li><li><span class="mono">11.4</span>Proofs Involving Series</li><li><span class="mono">11.5</span>Proofs Involving Divisibility</li><li><span class="mono">11.6</span>Inequalities</li></ol></details>
+      <details><summary>12 · Complex Numbers</summary><ol><li><span class="mono">12.1</span>Introduction</li><li><span class="mono">12.2</span>The Argand Diagram and the Modulus of a Complex Number</li><li><span class="mono">12.3</span>Addition and Subtraction of Complex Numbers; Multiplication by a Real Number</li><li><span class="mono">12.4</span>Multiplication of Complex Numbers</li><li><span class="mono">12.5</span>Division of Complex Numbers</li><li><span class="mono">12.6</span>Quadratic Equations with Complex Roots</li><li><span class="mono">12.7</span>Polynomials with Complex Roots</li><li><span class="mono">12.8</span>Polar Form of a Complex Number</li><li><span class="mono">12.9</span>De Moivre’s Theorem and Applications</li><li><span class="mono">12.10</span>De Moivre’s Theorem for n∈Q</li></ol></details>
+      <details><summary>13 · Differential Calculus I</summary><ol><li><span class="mono">13.1</span>Calculus</li><li><span class="mono">13.2</span>Limits and Continuity</li><li><span class="mono">13.3</span>Differentiation from First Principles</li><li><span class="mono">13.4</span>Differentiating Polynomial Functions and Functions with Rational Powers</li><li><span class="mono">13.5</span>The Chain Rule</li><li><span class="mono">13.6</span>The Product Rule and Quotient Rule</li><li><span class="mono">13.7</span>Trigonometric Functions</li><li><span class="mono">13.8</span>Differentiation of Inverse Trigonometric Functions</li><li><span class="mono">13.9</span>The Exponential Function and the Natural Logarithm Function</li><li><span class="mono">13.10</span>Implicit Differentiation</li></ol></details>
+      <details><summary>14 · Differential Calculus II</summary><ol><li><span class="mono">14.1</span>The Second Derivative</li><li><span class="mono">14.2</span>Increasing and Decreasing Functions</li><li><span class="mono">14.3</span>Turning Points and Points of Inflection</li><li><span class="mono">14.4</span>Maximum and Minimum Problems</li><li><span class="mono">14.5</span>Rates of Change</li></ol></details>
+      <details><summary>15 · Integral Calculus</summary><ol><li><span class="mono">15.1</span>Antiderivatives and the Indefinite Integral</li><li><span class="mono">15.2</span>Integrating Sums, Differences and Constant Multiples of Functions of the Form xᵃ Where a∈Q</li><li><span class="mono">15.3</span>Integrating Exponential and Trigonometric Functions</li><li><span class="mono">15.4</span>Definite Integrals</li><li><span class="mono">15.5</span>Area Under a Graph</li><li><span class="mono">15.6</span>Intersecting Curves and the Trapezoidal Rule</li><li><span class="mono">15.7</span>Average Value of a Function</li></ol></details>
+      <p class="soon">Chapters and sections follow Active Maths 4, Book 1 (2nd edition). Each chapter is one page.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 9</span>
+          <h1 style="margin-top:12px">Arithmetic.<br>Everyday maths<br><em>with real money.</em></h1>
+          <p class="lede">How accurate is an estimate? Percentage error and tolerance. What does a job really cost, once you count materials, labour and wastage? And the two taxes everyone meets: income tax and VAT.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated income tax bar: income split at the standard rate cut-off point"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/4</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Four sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 9 (Arithmetic) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Tax rates, bands and credits change every Budget: the figures here are examples, and exam questions always give you the figures to use. Before: Chapter 8 Sequences and Series. Next: Chapter 10 Financial Mathematics.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the figures and watch the money move.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="approx">
+        <div class="labhead"><span class="pill t">How far off?</span><p class="goal">Tolerance is the allowed range around a nominal value: 100 ± 2 means anything from 98 to 102 passes. Percentage error compares an estimate with the true value: |estimate − true| ÷ true × 100%.</p></div>
+        <div class="panel sim">
+          <canvas id="apC" aria-label="Number line with the tolerance band or the gap between estimate and true value"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Show</span><div class="btns" id="apMode"><button data-m="tol" aria-pressed="true">Tolerance</button><button data-m="err" aria-pressed="false">Percentage error</button></div></div>
+            <div class="ctl"><label for="apS1"><span id="apL1">Nominal value</span> <output id="apS1o">100</output></label><input type="range" id="apS1" min="50" max="200" step="1" value="100"></div>
+            <div class="ctl"><label for="apS2"><span id="apL2">Tolerance ±</span> <output id="apS2o">2</output></label><input type="range" id="apS2" min="0.5" max="10" step="0.5" value="2"></div>
+            <div class="ctl"><label for="apS3">Actual − nominal <output id="apS3o">1.5</output></label><input type="range" id="apS3" min="-15" max="15" step="0.5" value="1.5"></div>
+          </div>
+          <div class="readout" id="apOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Write the tolerance as a percentage of the nominal value.</div><div class="try"><b>2</b>Estimate 250 as 240. What's the percentage error?</div><div class="try"><b>3</b>Is the error bigger when you over- or under-estimate by the same amount?</div></div>
+      </div>
+
+      <div class="lab" data-lab="costing" hidden>
+        <div class="labhead"><span class="pill t">What a job costs</span><p class="goal">Cost = materials + wastage + labour. Wastage is extra material you have to buy because some is cut off or spoiled. Add a markup on the cost to get the selling price.</p></div>
+        <div class="panel sim">
+          <canvas id="coC" aria-label="Stacked bars: materials, wastage and labour make the cost; cost plus profit makes the price"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="coM">Materials (€) <output id="coMo">240</output></label><input type="range" id="coM" min="20" max="600" step="10" value="240"></div>
+            <div class="ctl"><label for="coW">Wastage (%) <output id="coWo">10</output></label><input type="range" id="coW" min="0" max="30" step="1" value="10"></div>
+            <div class="ctl"><label for="coH">Labour hours <output id="coHo">6</output></label><input type="range" id="coH" min="1" max="20" step="0.5" value="6"></div>
+            <div class="ctl"><label for="coR">Rate (€ per hour) <output id="coRo">22</output></label><input type="range" id="coR" min="12" max="45" step="1" value="22"></div>
+            <div class="ctl"><label for="coP">Markup (%) <output id="coPo">25</output></label><input type="range" id="coP" min="0" max="80" step="5" value="25"></div>
+          </div>
+          <div class="readout" id="coOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Which change raises the price most: 5% more wastage or 1 more hour?</div><div class="try"><b>2</b>Find the markup that makes €100 profit.</div><div class="try"><b>3</b>Markup is on cost. What percentage of the price is profit?</div></div>
+      </div>
+
+      <div class="lab" data-lab="tax" hidden>
+        <div class="labhead"><span class="pill t">Two rates, then credits</span><p class="goal">Income up to the standard rate cut-off point (SRCOP) is taxed at the standard rate (20% here); the rest at the higher rate (40%). That's gross tax. Subtract tax credits to get the tax you pay. Net income = gross income − deductions.</p></div>
+        <div class="panel sim">
+          <canvas id="txC" aria-label="Bars showing gross income split at the cut-off point, the gross tax, the tax credits, tax payable and net income"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="txG">Gross income (€) <output id="txGo">58,000</output></label><input type="range" id="txG" min="10000" max="120000" step="1000" value="58000"></div>
+            <div class="ctl"><label for="txS">Cut-off point (€) <output id="txSo">44,000</output></label><input type="range" id="txS" min="30000" max="50000" step="500" value="44000"></div>
+            <div class="ctl"><label for="txC2">Tax credits (€) <output id="txC2o">4,000</output></label><input type="range" id="txC2" min="0" max="7000" step="125" value="4000"></div>
+          </div>
+          <div class="readout" id="txOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Below what income is tax payable zero?</div><div class="try"><b>2</b>Earn €1,000 more above the cut-off. How much more tax?</div><div class="try"><b>3</b>Does a credit of €1 save €1 of tax, or 20c?</div></div>
+      </div>
+
+      <div class="lab" data-lab="vat" hidden>
+        <div class="labhead"><span class="pill t">100% plus the rate</span><p class="goal">VAT is added to the price before VAT: at 23% you pay 123% of it, so multiply by 1.23. To go back, divide by 1.23. Taking 23% off the VAT-inclusive price is the classic mistake.</p></div>
+        <div class="panel sim">
+          <canvas id="vtC" aria-label="Bar of 100 percent for the price before VAT plus the VAT rate on the end"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Direction</span><div class="btns" id="vtMode"><button data-m="add" aria-pressed="true">Add VAT</button><button data-m="rem" aria-pressed="false">Remove VAT</button></div></div>
+            <div class="ctl"><span class="lbl">Rate</span><div class="btns" id="vtRate"></div></div>
+            <div class="ctl"><label for="vtP"><span id="vtLP">Price before VAT (€)</span> <output id="vtPo">200</output></label><input type="range" id="vtP" min="10" max="1000" step="5" value="200"></div>
+          </div>
+          <div class="readout" id="vtOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>A phone costs €369 including 23% VAT. Find the price before VAT.</div><div class="try"><b>2</b>How wrong is taking 23% off?</div><div class="try"><b>3</b>What single multiplier adds 13.5% VAT?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Arithmetic"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Step by step</h2></div><p>The order matters.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">VAT rates</p><h2>Three multipliers</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>23%</h3><p>× 1.23</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>13.5%</h3><p>× 1.135</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>9%</h3><p>× 1.09</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Example figures: cut-off €44,000, credits €4,000</p><h2>Share of income paid in tax</h2></div><p>Tax payable ÷ gross income.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Arithmetic around you</p><h2>Where you'll use it</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+<!-- ================= FLASHCARDS ================= -->
+    <section class="view" data-view="flashcards" hidden>
+      <div class="head"><div><p class="eyebrow">Spaced practice</p><h2>Flashcards</h2></div><p>Tap the card (or press Space) to flip it. Mark it "Got it" or "Again". Cards you know are saved.</p></div>
+      <div class="fc-wrap">
+        <div class="fc-filter" id="fcFilter"></div>
+        <div class="deck"><div class="card3d" id="fcCard" tabindex="0" role="button" aria-label="Flashcard, press to flip">
+          <div class="face front"><span class="pill tag" id="fcTag"></span><h3 id="fcQ"></h3><span class="hint">Tap to flip</span></div>
+          <div class="face back"><span class="pill tag a" id="fcTag2"></span><p class="ans" id="fcA"></p><span class="hint">Did you get it?</span></div>
+        </div></div>
+        <div class="fc-controls"><button id="fcPrev" aria-label="Previous card">←</button><button class="again" id="fcAgain">Again</button><button class="got" id="fcGot">Got it</button><button id="fcNext" aria-label="Next card">→</button></div>
+        <p class="fc-meta" id="fcMeta"></p>
+        <div class="fc-controls"><button class="ghost" id="fcShuffle">Shuffle</button><button class="ghost" id="fcUnknown">Only cards I don't know</button><button class="ghost" id="fcReset">Reset progress</button></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="view" data-view="quiz" hidden>
+      <div class="qz" id="qz"></div>
+    </section>
+
+    <!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Arithmetic</h3>
+          <ol class="tips">
+            <li>Percentage error: divide by the true value, not the estimate.</li>
+            <li>Tolerance: write both limits, nominal − t and nominal + t.</li>
+            <li>Costing: add wastage to the materials before adding labour; markup goes on the total cost.</li>
+            <li>Income tax: standard rate on income up to the cut-off, higher rate on the rest, then subtract credits.</li>
+            <li>Tax payable can't be negative: if credits are bigger than gross tax, it's 0.</li>
+            <li>VAT: multiply by (1 + rate) to add it, divide to remove it. Never take the rate off the total.</li>
+            <li>Money answers to the nearest cent. Don't round in the middle of a calculation.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in arithmetic questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+<div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions in exam style (not official SEC papers)</p><h2>Long questions with marking guides</h2></div><p>Try each part on paper first, then open the marking guide and mark yourself.</p></div>
+        <div class="longqs" id="longqs"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad">
+          <div class="head" style="margin-bottom:12px"><div><p class="eyebrow">Self-check</p><h2>Revision checklist</h2></div></div>
+          <p class="result" style="margin-bottom:10px">Rate yourself on each one: red = not yet, amber = nearly, green = confident. Saved on this device.</p>
+          <div class="rag" id="rag"></div>
+        </div>
+        <div class="panel pad">
+          <div class="head" style="margin-bottom:12px"><div><p class="eyebrow">Habits that earn marks</p><h2>Exam skills</h2></div></div>
+          <p class="result" style="margin-bottom:10px">What examiners reward in Higher Level answers. Tick them off as you practise.</p>
+          <div class="skills" id="skills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section class="view" data-view="glossary" hidden>
+      <div class="head"><div><p class="eyebrow">Key words</p><h2>Glossary</h2></div><p>Every term and symbol in this chapter. Precise words earn marks in "define" and "explain" questions.</p></div>
+      <div class="panel pad glbar">
+        <input id="glSearch" type="search" placeholder="Search: tolerance, tax credit, VAT…" aria-label="Search the glossary" autocomplete="off">
+        <div class="btns" id="glTopics"></div>
+        <div class="letters" id="glLetters"></div>
+      </div>
+      <p class="result" id="glCount"></p>
+      <div class="gllist" id="glList"></div>
+    </section>
+
+    <!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Arithmetic on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Error</span><span class="big">error = |estimate − true value|</span></div>
+        <div class="panel fcell"><span class="pill">Percentage error</span><span class="big">error ÷ true value × 100%</span><dl><dt>Relative error</dt><dd>error ÷ true value</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Tolerance</span><span class="big">nominal ± t → [nominal − t, nominal + t]</span></div>
+        <div class="panel fcell"><span class="pill">Cost</span><span class="big">materials × (1 + wastage %) + hours × rate</span></div>
+        <div class="panel fcell"><span class="pill">Selling price</span><span class="big">cost × (1 + markup %)</span><dl><dt>Margin</dt><dd>profit ÷ selling price</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Gross tax</span><span class="big">20% × income up to SRCOP + 40% × the rest</span></div>
+        <div class="panel fcell"><span class="pill">Tax payable</span><span class="big">gross tax − tax credits (not below 0)</span></div>
+        <div class="panel fcell"><span class="pill">Net income</span><span class="big">gross income − all deductions</span></div>
+        <div class="panel fcell"><span class="pill a">VAT</span><span class="big">with VAT = before × (1 + r) · before = with ÷ (1 + r)</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 9 of Active Maths 4, Book 1 (2nd edition). Rates and figures are examples. All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} } };
+
+/* ---------- theme + font ---------- */
+const root = document.documentElement;
+const C = {};
+function readColors(){
+  const cs = getComputedStyle(root);
+  ["--bg","--surface","--surface-2","--ink","--muted","--line","--grid","--terra","--terra-ink","--blush","--apricot","--sage","--olive","--olive-ink","--ray","--ray2","--ray3","--img","--glass","--glass-edge","--good","--bad","--warn","--on-accent"].forEach(k=>C[k.slice(2)]=cs.getPropertyValue(k).trim());
+  C.fb = cs.getPropertyValue("--f-body").trim(); C.fd = cs.getPropertyValue("--f-display").trim(); C.fm = cs.getPropertyValue("--f-mono").trim();
+}
+const F = (size,w=700) => `${w} ${size}px ${C.fb}`;
+const M = size => `${size}px ${C.fm}`;
+let theme = store.get("lr-theme","auto"), font = store.get("lr-font","playful");
+function applyTheme(){ if(theme==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",theme); $("themeLbl").textContent = theme==="auto"?"Auto":theme==="light"?"Light":"Dark"; }
+function applyFont(){ if(font==="playful") root.removeAttribute("data-font"); else root.setAttribute("data-font",font); $("fontSel").value=font; }
+applyTheme(); applyFont(); readColors();
+$("themeBtn").addEventListener("click",()=>{ theme = theme==="auto"?"light":theme==="light"?"dark":"auto"; store.set("lr-theme",theme); applyTheme(); });
+$("fontSel").addEventListener("change",e=>{ font=e.target.value; store.set("lr-font",font); applyFont(); });
+
+/* ---------- icons + topics ---------- */
+const ICON = {
+  approx:'<path d="M2 14h20"/><path d="M8 10v8M16 10v8"/><path d="M12 6v4"/>',
+  costing:'<rect x="3" y="8" width="6" height="12" rx="1"/><rect x="9" y="12" width="6" height="8" rx="1"/><rect x="15" y="4" width="6" height="16" rx="1"/>',
+  tax:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  vat:'<path d="M3 7h12l4 5-4 5H3z"/><circle cx="7" cy="12" r="1.4"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"approx", name:"Approximation, error and tolerance", short:"Percentage error and the limits of a tolerance.", tint:"var(--blush)"},
+  {id:"costing", name:"Costing", short:"Materials, wastage, labour, markup.", tint:"var(--apricot)"},
+  {id:"tax", name:"Income tax", short:"Two rates, a cut-off point, then tax credits.", tint:"var(--sage)"},
+  {id:"vat", name:"VAT", short:"Multiply by 1 + rate; divide to remove it.", tint:"var(--cream)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["approx","estimate answers, find percentage errors and work with tolerance"],
+  ["costing","cost a job including materials, labour and wastage, and set a selling price"],
+  ["tax","calculate gross tax, tax payable and net income"],
+  ["vat","add VAT to a price and find the price before VAT"],
+];
+const LO_HEAD = {approx:"9.1",costing:"9.2",tax:"9.3",vat:"9.4"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Estimate","","A rough value, often from rounded numbers.","approx"],
+  ["Error","","The difference between an estimate and the true value.","approx"],
+  ["Percentage error","","Error ÷ true value × 100%.","approx"],
+  ["Relative error","","Error ÷ true value, as a decimal or fraction.","approx"],
+  ["Tolerance","","The allowed variation either side of a nominal value.","approx"],
+  ["Nominal value","","The intended or stated value.","approx"],
+  ["Upper and lower limits","","The largest and smallest values within tolerance.","approx"],
+  ["Materials","","What a job is made from.","costing"],
+  ["Wastage","","Material lost in cutting or spoiling, so extra must be bought.","costing"],
+  ["Labour","","The cost of the work: hours × hourly rate.","costing"],
+  ["Overheads","","Running costs like rent, heat and insurance.","costing"],
+  ["Markup","","Profit as a percentage of the cost.","costing"],
+  ["Margin","","Profit as a percentage of the selling price.","costing"],
+  ["Gross income","","Income before any deductions.","tax"],
+  ["Net income","","Take-home pay: gross income minus deductions.","tax"],
+  ["Standard rate","","The lower rate of income tax.","tax"],
+  ["Higher rate","","The rate on income above the cut-off point.","tax"],
+  ["Standard rate cut-off point","SRCOP","The amount of income taxed at the standard rate.","tax"],
+  ["Gross tax","","Tax before tax credits are subtracted.","tax"],
+  ["Tax credit","","An amount subtracted from gross tax.","tax"],
+  ["Tax payable","","Gross tax − tax credits.","tax"],
+  ["PRSI and USC","","Other deductions from pay (social insurance and the universal social charge).","tax"],
+  ["VAT","Value-Added Tax","A tax added to the price of goods and services.","vat"],
+  ["VAT-exclusive price","","The price before VAT.","vat"],
+  ["VAT-inclusive price","","The price after VAT is added.","vat"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["tolerance","Tolerance"],["wastage","Wastage"],["tax credits","Tax credit"],["markup","Markup"]];
+function autoLink(str){
+  const tokens=[];
+  GL_LINKS.forEach(([pat,key,cs])=>{ if(!glossBy(key)) return;
+    const re=new RegExp(`(^|[^\\w\\u0000])(${pat.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})(?![\\w])`, cs?"":"i");
+    str=str.replace(re,(m,pre,word)=>{ tokens.push(`<button class="gl" data-g="${key}">${word}</button>`); return pre+"\u0000"+(tokens.length-1)+"\u0000"; });
+  });
+  return str.replace(/\u0000(\d+)\u0000/g,(m,i)=>tokens[+i]);
+}
+
+/* ---------- canvas helpers ---------- */
+const sims = [];
+function makeCanvas(el, ratio, minH, draw, maxH=10000){
+  const ctx = el.getContext("2d");
+  const s = { el, ctx, w:0, h:0, draw };
+  const fit = () => {
+    const w = el.clientWidth || el.parentElement.clientWidth;
+    if(w<20) return;
+    const h = Math.min(maxH, Math.max(minH, Math.round(w*ratio)));
+    const dpr = Math.min(window.devicePixelRatio||1, 2.5);
+    el.style.height = h+"px"; el.width = Math.round(w*dpr); el.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); s.w=w; s.h=h; draw(s);
+  };
+  s.fit = fit; s.redraw = () => { if(s.w<20) return fit(); ctx.save(); draw(s); ctx.restore(); };
+  new ResizeObserver(fit).observe(el.parentElement);
+  sims.push(s); fit(); return s;
+}
+function line(ctx,x1,y1,x2,y2,color,w=2,dash){ ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore(); }
+function text(ctx,t,x,y,color,font,align="left",base="alphabetic"){ ctx.save(); ctx.fillStyle=color; ctx.font=font||M(12); ctx.textAlign=align; ctx.textBaseline=base; ctx.fillText(t,x,y); ctx.restore(); }
+function bg(ctx,w,h,col){ ctx.clearRect(0,0,w,h); ctx.fillStyle=col||C.surface; ctx.fillRect(0,0,w,h); }
+function circle(ctx,x,y,r,fill,stroke,lw=2){ ctx.beginPath(); ctx.arc(x,y,r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); } }
+function rr(ctx,x,y,w,h,r){ if(w<0){ x+=w; w=-w; } if(h<0){ y+=h; h=-h; } r=Math.max(0,Math.min(r,h/2,w/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function arrowHead(ctx,x,y,dx,dy,col,s=8){ ctx.save(); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x+dx*s,y+dy*s); ctx.lineTo(x-dx*s*0.6-dy*s*0.7,y-dy*s*0.6+dx*s*0.7); ctx.lineTo(x-dx*s*0.6+dy*s*0.7,y-dy*s*0.6-dx*s*0.7); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function setReadout(el, items){ el.innerHTML = items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join(""); }
+function pressGroup(btns, active){ btns.forEach(b=>b.setAttribute("aria-pressed", b===active?"true":"false")); }
+const chipsHTML = list => list.map(([t,c])=>`<span class="chip ${c}">${t}</span>`).join("");
+const nf = (x,d=0) => { const s=(Math.round(x*10**d)/10**d).toFixed(d); const [i,f]=s.split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g," ")+(f?"."+f:""); };
+const eur = x => "€"+nf(x, Math.abs(x-Math.round(x))>0.004?2:0);
+const niceStep = (range,n) => { const r=range/Math.max(1,n), p=10**Math.floor(Math.log10(r)), m=r/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; };
+const tick = v => String(+v.toFixed(6));
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+// Axes: returns mapping functions. o: x0,x1,y0,y1,xl,yl,compact
+function frame(ctx,w,h,o){
+  const cp=o.compact, L=cp?36:50, R=12, T=cp?12:16, B=cp?24:34, fs=cp?9:11;
+  const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(w-L-R), Y=v=>h-B-(v-o.y0)/(o.y1-o.y0)*(h-B-T);
+  const xs=o.xt||niceStep(o.x1-o.x0, Math.max(3,Math.floor((w-L)/70))), ys=o.yt||niceStep(o.y1-o.y0, Math.max(3,Math.floor((h-B)/45)));
+  for(let v=Math.ceil(o.x0/xs)*xs; v<=o.x1+1e-9; v+=xs){ line(ctx,X(v),T,X(v),h-B,C.grid,1); text(ctx,tick(v),X(v),h-B+(cp?11:14),C.muted,M(fs),"center"); }
+  for(let v=Math.ceil(o.y0/ys)*ys; v<=o.y1+1e-9; v+=ys){ line(ctx,L,Y(v),w-R,Y(v),C.grid,1); text(ctx,tick(v),L-5,Y(v)+3,C.muted,M(fs),"right"); }
+  const y0=Y(Math.max(o.y0,Math.min(o.y1,0)));
+  line(ctx,L,y0,w-R,y0,C.ink,1.5); line(ctx,L,T,L,h-B,C.ink,1.5);
+  if(o.xl) text(ctx,o.xl,w-R,h-B+(cp?22:30),C.muted,F(cp?10:12),"right");
+  if(o.yl) text(ctx,o.yl,L+6,T+(cp?10:12),C.muted,F(cp?10:12),"left");
+  return {X,Y,L,R,T,B};
+}
+function curve(ctx,f,x0,x1,X,Y,col,lw=2.5,dash,clip){ ctx.save(); if(clip){ ctx.beginPath(); ctx.rect(clip[0],clip[1],clip[2],clip[3]); ctx.clip(); } ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.lineJoin="round"; if(dash) ctx.setLineDash(dash); ctx.beginPath(); const n=120; for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n, y=f(x); if(i) ctx.lineTo(X(x),Y(y)); else ctx.moveTo(X(x),Y(y)); } ctx.stroke(); ctx.restore(); }
+
+/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const euro = (v,c=true) => (v<0?"−":"")+"€"+Math.abs(v).toLocaleString("en-IE",c?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});
+const nice = v => { const p=10**Math.floor(Math.log10(v)), m=v/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+// One stacked horizontal bar: segs = [[value, colour, label]]
+function hstack(ctx,x0,y,bh,scale,segs,cp,dark){ let x=x0; segs.forEach(([v,col,lab])=>{ const pw=v*scale; if(pw<=0) return; ctx.fillStyle=col; ctx.fillRect(x,y,pw,bh); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.strokeRect(x,y,pw,bh);
+  if(lab&&pw>(cp?30:56)) text(ctx,lab,x+pw/2,y+bh/2+4,dark&&col===C.terra?(C["on-accent"]||"#fff"):C.ink,F(fitF(lab,cp?9:13,pw-6),800),"center"); x+=pw; }); return x; }
+// Number line helper
+function nline(ctx,w,y,lo,hi,cp){ const L=cp?14:34, R=w-(cp?14:34), X=v=>L+(v-lo)/(hi-lo)*(R-L), st=nice((hi-lo)/(cp?5:8)); line(ctx,L,y,R,y,C.ink,2);
+  for(let v=Math.ceil(lo/st)*st; v<=hi+1e-9; v+=st){ line(ctx,X(v),y,X(v),y+7,C.ink,1.2); text(ctx,dn(v),X(v),y+(cp?18:24),C.muted,F(cp?9:12,700),"center"); } return X; }
+// Approximation / tolerance
+function drawAP(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, y=h*0.6;
+  if(o.mode==="tol"){ const {L,t}=o, a=L+o.off, X=nline(ctx,w,y,L-16,L+16,cp), ok=Math.abs(o.off)<=t+1e-9;
+    ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=C.sage; ctx.fillRect(X(L-t),y-(cp?22:44),X(L+t)-X(L-t),cp?22:44); ctx.restore();
+    line(ctx,X(L),y-(cp?26:52),X(L),y,C.ink,1.5,[4,4]); text(ctx,`nominal ${dn(L)}`,X(L),y-(cp?30:60),C.ink,F(cp?9:13,800),"center");
+    if(!cp){ text(ctx,dn(L-t),X(L-t),y+44,C.good,F(12,800),"center"); text(ctx,dn(L+t),X(L+t),y+44,C.good,F(12,800),"center"); }
+    const ax=X(a); ctx.fillStyle=ok?C.good:C.bad; ctx.beginPath(); ctx.moveTo(ax,y-2); ctx.lineTo(ax-(cp?6:10),y-(cp?14:24)); ctx.lineTo(ax+(cp?6:10),y-(cp?14:24)); ctx.fill();
+    text(ctx,ok?"pass":"reject",ax,y-(cp?16:30)-(cp?0:2),ok?C.good:C.bad,F(cp?9:13,800),"center");
+    const s=`${dn(L)} ± ${dn(t)}  →  ${dn(L-t)} to ${dn(L+t)}`; text(ctx,s,w/2,cp?14:28,C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); return; }
+  const {tv,ev}=o, lo=Math.min(tv,ev)*0.85, hi=Math.max(tv,ev)*1.15, X=nline(ctx,w,y,lo,hi,cp), e=Math.abs(ev-tv), pe=e/tv*100;
+  rr(ctx,Math.min(X(tv),X(ev)),y-(cp?14:26),Math.max(2,Math.abs(X(ev)-X(tv))),cp?10:18,4); ctx.fillStyle=C.apricot; ctx.fill();
+  [[tv,C.terra,"true"],[ev,C.olive,"estimate"]].forEach(([v,col,lab],i)=>{ circle(ctx,X(v),y,cp?4:8,col,C.ink,1.2); text(ctx,`${lab} ${dn(v)}`,X(v),y-(cp?20:40)-(i? (cp?10:18):0),col,F(cp?9:13,800),"center"); });
+  const s=`|${dn(ev)} − ${dn(tv)}| ÷ ${dn(tv)} × 100 = ${dn(pe)}%`; text(ctx,s,w/2,cp?14:28,C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); }
+// Costing
+const coInfo = o => { const wst=o.m*o.w/100, lab=o.h*o.r, cost=o.m+wst+lab, prof=cost*o.p/100; return {wst,lab,cost,prof,price:cost+prof}; };
+function drawCO(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, I=coInfo(o), x0=cp?44:120, W=w-x0-(cp?10:24), sc=W/I.price, bh=cp?20:h*0.16, lf=F(cp?9:14,800);
+  const y1=h*0.18, y2=h*0.5; text(ctx,"Cost",x0-8,y1+bh/2+5,C.ink,lf,"right"); text(ctx,"Price",x0-8,y2+bh/2+5,C.ink,lf,"right");
+  hstack(ctx,x0,y1,bh,sc,[[o.m,C.apricot,cp?"":`materials ${euro(o.m,false)}`],[I.wst,C.blush,cp?"":`wastage ${euro(I.wst,false)}`],[I.lab,C.sage,cp?"":`labour ${euro(I.lab,false)}`]],cp);
+  hstack(ctx,x0,y2,bh,sc,[[I.cost,C.line,cp?"":`cost ${euro(I.cost)}`],[I.prof,C.terra,cp?"":`profit ${euro(I.prof)}`]],cp,true);
+  line(ctx,x0+I.cost*sc,y1+bh,x0+I.cost*sc,y2,C.ink,1.2,[4,4]);
+  const s=`price = ${euro(I.cost)} × ${dn(1+o.p/100,2)} = ${euro(I.price)}`; text(ctx,s,w/2,h-(cp?10:22),C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); }
+// Income tax
+const txInfo = o => { const std=Math.min(o.G,o.S), hi=Math.max(0,o.G-o.S), tS=0.2*std, tH=0.4*hi, gt=tS+tH, pay=Math.max(0,gt-o.Cr); return {std,hi,tS,tH,gt,pay,net:o.G-pay}; };
+function drawTX(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, I=txInfo(o), x0=cp?50:130, W=w-x0-(cp?10:24), sc=W/o.G, bh=cp?13:h*0.11, gap=(h-(cp?10:20))/5, lf=F(cp?8:13,800);
+  const rows=[["Gross income",[[I.std,C.sage,`${euro(I.std,false)} at 20%`],[I.hi,C.apricot,`${euro(I.hi,false)} at 40%`]]],["Gross tax",[[I.tS,C.sage,euro(I.tS,false)],[I.tH,C.apricot,euro(I.tH,false)]]],["− Tax credits",[[Math.min(o.Cr,I.gt),C.good,`− ${euro(o.Cr,false)}`]]],["Tax payable",[[I.pay,C.terra,euro(I.pay,false)]]],["Net income",[[I.net,C.olive,euro(I.net,false)]]]];
+  rows.forEach(([lab,segs],i)=>{ const y=(cp?6:12)+i*gap; text(ctx,cp?lab.replace("Gross income","Gross").replace("− Tax credits","Credits").replace("Tax payable","Tax").replace("Gross tax","Gross tax").replace("Net income","Net"):lab,x0-8,y+bh/2+4,C.ink,lf,"right"); hstack(ctx,x0,y,bh,sc,segs.map(s=>cp?[s[0],s[1],""]:s),cp,true);
+    if(i&&!cp){ const tot=segs.reduce((a,s)=>a+s[0],0); text(ctx,euro(i===2?o.Cr:tot,false),x0+tot*sc+8,y+bh/2+4,C.muted,F(12,700),"left"); } });
+  if(o.G>o.S){ const xs=x0+o.S*sc; line(ctx,xs,(cp?2:6),xs,(cp?6:12)+bh+4,C.ink,1.5,[3,3]); } }
+// VAT
+const VATS = [23,13.5,9];
+function drawVT(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, r=o.r/100, ex=o.mode==="add"? o.P : o.P/(1+r), inc=ex*(1+r), x0=cp?10:30, W=w-2*x0, sc=W/(inc*1.02), y=h*0.28, bh=cp?24:h*0.2;
+  hstack(ctx,x0,y,bh,sc,[[ex,C.sage,cp?"100%":`100%: ${euro(ex)}`],[ex*r,C.terra,cp?"":`${dn(o.r,1)}%: ${euro(ex*r)}`]],cp,true);
+  text(ctx,cp?`${dn(100+o.r,1)}%`:`${dn(100+o.r,1)}% = ${euro(inc)}`,x0+inc*sc,y-8,C.ink,F(cp?9:14,800),"right");
+  if(o.mode==="rem"){ const wrong=inc*(1-r), xw=x0+wrong*sc; line(ctx,xw,y+bh+4,xw,y+bh+(cp?18:40),C.bad,2,[4,3]); text(ctx,cp?"wrong":`wrong: ${euro(inc)} − ${dn(o.r,1)}% = ${euro(wrong)}`,xw,y+bh+(cp?28:58),C.bad,F(cp?8:13,800),"center"); }
+  const s = o.mode==="add"? `${euro(ex)} × ${dn(1+r,3)} = ${euro(inc)}` : `${euro(inc)} ÷ ${dn(1+r,3)} = ${euro(ex)}`; text(ctx,s,w/2,h-(cp?10:22),C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); }
+
+/* ================= ROUTER ================= */
+const VIEWS = ["overview","learn","labs","mindmap","infographics","flashcards","quiz","exam","glossary","formulae"];
+let view = "overview", lab = "approx", curTopic = null;
+function show(v, opts={}){
+  if(!VIEWS.includes(v)) v="overview";
+  view=v;
+  document.querySelectorAll(".view").forEach(s=>s.hidden = s.dataset.view!==v);
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on", a.dataset.v===v));
+  const on=document.querySelector("#tabs a.on"); if(on) on.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(!opts.keepScroll) window.scrollTo(0,0);
+  if(v==="labs") showLab(lab);
+  if(v==="mindmap") drawMindMap();
+  if(v==="overview") refreshStats();
+  fitVisible();
+  markTopics();
+  document.body.classList.remove("menu");
+}
+function showLab(id){
+  lab=id; curTopic=id;
+  document.querySelectorAll(".lab").forEach(l=>l.hidden = l.dataset.lab!==id);
+  document.querySelectorAll("#labTabs button").forEach(b=>b.classList.toggle("on", b.dataset.lab===id));
+  fitVisible();
+  markTopics();
+}
+function fitVisible(){ sims.forEach(s=>{ if(s.el.offsetParent) s.fit(); }); }
+function goTopic(id){
+  curTopic=id;
+  if(view==="labs") showLab(id);
+  else if(view==="flashcards") fcSetFilter(id);
+  else if(view==="quiz") qzStart(id);
+  else { if(view!=="learn") show("learn"); const el=$("l-"+id); if(el) el.scrollIntoView({behavior: reduce?"auto":"smooth"}); }
+  markTopics(); document.body.classList.remove("menu");
+}
+function markTopics(){ document.querySelectorAll("#topicList button").forEach(b=>b.classList.toggle("on", b.dataset.t===curTopic && ["labs","learn","flashcards","quiz"].includes(view))); }
+$("topicList").innerHTML = TOPICS.map(t=>`<button data-t="${t.id}">${svg(t.id)}${t.name}</button>`).join("");
+$("topicList").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) goTopic(b.dataset.t); });
+$("labTabs").innerHTML = TOPICS.map(t=>`<button data-lab="${t.id}">${svg(t.id)}${t.name}</button>`).join("");
+$("labTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) showLab(b.dataset.lab); });
+$("tabs").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; e.preventDefault(); history.replaceState(null,"","#"+a.dataset.v); show(a.dataset.v); });
+document.addEventListener("click",e=>{ const g=e.target.closest("[data-go]"); if(!g) return; const v=g.dataset.go; if(g.dataset.lab){ lab=g.dataset.lab; } if(g.dataset.topic){ curTopic=g.dataset.topic; } history.replaceState(null,"","#"+v); show(v); if(v==="learn"&&g.dataset.topic){ const el=$("l-"+g.dataset.topic); if(el) setTimeout(()=>el.scrollIntoView(),30); } if(v==="flashcards"&&g.dataset.topic) fcSetFilter(g.dataset.topic); });
+$("menuBtn").addEventListener("click",()=>document.body.classList.toggle("menu"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("menu"));
+
+/* ================= OVERVIEW ================= */
+$("topicCards").innerHTML = TOPICS.map(t=>`<div class="panel tcard"><div class="ico" style="background:${t.tint}">${svg(t.id)}</div><h3>${t.name}</h3><p>${t.short}</p><div class="row"><button data-go="learn" data-topic="${t.id}">Learn</button><button data-go="labs" data-lab="${t.id}">Lab</button><button data-go="flashcards" data-topic="${t.id}">Cards</button></div></div>`).join("");
+$("loList").innerHTML = LO.map(([t,s],i)=>`<li><label><input type="checkbox" id="lo${i}"><span class="mono">${i+1}</span><span>${s} <small style="color:var(--muted)">· ${LO_HEAD[t]}</small></span></label></li>`).join("");
+const loState=store.get("lrm9-lo",{});
+LO.forEach((x,i)=>{ const id="lo"+i; $(id).checked=!!loState[id]; $(id).addEventListener("change",()=>{ loState[id]=$(id).checked; store.set("lrm9-lo",loState); refreshStats(); }); });
+function refreshStats(){
+  const lo=LO.filter((x,i)=>$("lo"+i).checked).length; $("stLO").textContent=`${lo}/${LO.length}`; $("stLOb").style.width=(lo/LO.length*100)+"%";
+  const kn=Object.keys(fcKnown).length; $("stFC").textContent=`${kn}/${CARDS.length}`; $("stFCb").style.width=(kn/CARDS.length*100)+"%";
+  const best=store.get("lrm9-best",null); $("stQZ").textContent= best==null? "–" : best+"%"; $("stQZb").style.width=(best||0)+"%";
+}
+let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  approx:{ vis:[["ap",{mode:"err",tv:250,ev:240}]], cap:"Estimating 250 as 240: the error is 10, which is 4% of the true value.",
+    keys:[["≈","Round to 1 significant figure for a quick estimate."],["÷ true","Percentage error = error ÷ true value × 100%."],["±","Tolerance gives a lower and an upper limit."]],
+    f:"% error = |E − T| ÷ T × 100", mistake:"Dividing by the estimate instead of the true value." },
+  costing:{ vis:[["co",{m:240,w:10,h:6,r:22,p:25}]], cap:"€240 of materials, 10% wastage and 6 hours at €22: cost €396. A 25% markup gives €495.",
+    keys:[["+ w%","Wastage: buy extra material, materials × (1 + w%)."],["h × r","Labour = hours × hourly rate."],["× (1 + p%)","Markup goes on the full cost."]],
+    f:"price = cost × (1 + markup)", mistake:"Adding the markup to the materials only." },
+  tax:{ vis:[["tx",{G:58000,S:44000,Cr:4000}]], cap:"€58,000: €44,000 at 20% plus €14,000 at 40% is €14,400 gross tax. Minus €4,000 credits: €10,400.",
+    keys:[["20%","Standard rate on income up to the cut-off point."],["40%","Higher rate on everything above it."],["− credits","Credits come off the tax, not off the income."]],
+    f:"tax payable = gross tax − credits", mistake:"Taking 40% of the whole income when it's above the cut-off." },
+  vat:{ vis:[["vt",{mode:"rem",r:23,P:369}]], cap:"€369 including 23% VAT: 369 ÷ 1.23 = €300. Taking 23% off would give €284.13: wrong.",
+    keys:[["× 1.23","Adding 23% VAT multiplies by 1.23."],["÷ 1.23","Removing it divides by 1.23."],["123%","The VAT-inclusive price is 123% of the price before VAT."]],
+    f:"before = with ÷ (1 + r)", mistake:"Removing VAT by taking 23% off the VAT-inclusive price." },
+};
+$("learnList").innerHTML = TOPICS.map(t=>{ const L=LEARN[t.id];
+  const vis = L.vis.map((v,k)=>`<canvas class="mini" data-learn="${t.id}" data-k="${k}"></canvas>`).join("");
+  return `<article class="panel lcard" id="l-${t.id}">
+    <div class="vis"><div style="display:grid;gap:8px">${vis}</div><p class="cap">${L.cap}</p></div>
+    <div class="txt"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:${t.tint};color:#3b2b21">${svg(t.id,'width="24" height="24"')}</div><h2 style="font-size:1.5rem">${t.name}</h2></div>
+      <ul class="keys">${L.keys.map(([k,s])=>`<li><i style="background:${t.tint}">${k}</i><span>${autoLink(s)}</span></li>`).join("")}</ul>
+      <div><span class="formula">${L.f}</span></div>
+      <div class="mistake"><b>✕</b><span><b style="color:var(--bad)">Common mistake:</b> ${autoLink(L.mistake)}</span></div>
+      <div class="btns"><button class="primary" data-go="labs" data-lab="${t.id}">Open the lab</button><button data-go="flashcards" data-topic="${t.id}">Flashcards</button></div>
+    </div></article>`; }).join("");
+
+/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["tax","Income tax in four steps","var(--sage)",["1. Split income at the cut-off point","2. Standard rate on the first part, higher rate on the rest","3. Add: gross tax","4. Subtract credits: tax payable","Net income = gross − tax − other deductions"]],
+  ["costing","Costing a job","var(--apricot)",["1. Materials","2. Add wastage: × (1 + w%)","3. Add labour: hours × rate","4. Total cost","5. Selling price: × (1 + markup %), then VAT if needed"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [20000,30000,40000,50000,60000,80000,100000].map(G=>{ const I=txInfo({G,S:44000,Cr:4000}), p=I.pay/G*100; return `<div class="barrow"><span><b>${euro(G,false)}</b></span><div class="track"><i style="width:${(p/40*100).toFixed(1)}%;background:var(--terra)"></i></div><span class="v">${p.toFixed(1)}%</span></div>`; }).join("") + `<p class="result">Even above the cut-off point, the share paid stays well below 40%: only the income above the cut-off is taxed at the higher rate.</p>`;
+const AROUND = [
+  ["chart","Payslips","Gross pay, tax, PRSI, USC and net pay are on every payslip.",[["Income tax","real"]],"var(--blush)"],
+  ["pin","Shop receipts","Receipts show the VAT you paid; businesses claim back VAT on what they buy.",[["VAT","neutral"]],"var(--apricot)"],
+  ["bridge","Trades","Carpenters, tilers and builders cost jobs with materials, wastage and labour.",[["Costing","neutral"]],"var(--sage)"],
+  ["phone","Engineering","Parts are made to a tolerance: a bolt 10 mm ± 0.05 mm must fit every time.",[["Tolerance","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"approx",label:"Error",col:"var(--blush)",leaves:[["% error","÷ true value."],["Tolerance","± limits."],["Estimate","1 sig. fig."]]},
+  {id:"costing",label:"Costing",col:"var(--apricot)",leaves:[["Wastage","Buy extra."],["Labour","Hours × rate."],["Markup","On cost."]]},
+  {id:"tax",label:"Income tax",col:"var(--sage)",leaves:[["SRCOP","Cut-off."],["Credits","Off the tax."],["Net","Take-home."]]},
+  {id:"vat",label:"VAT",col:"var(--cream)",leaves:[["× 1.23","Add."],["÷ 1.23","Remove."]]},
+];
+let mmSel = {b:0,l:-1};
+function drawMindMap(){
+  const S=$("mm"), cx=550, cy=390, R1=200; let out="";
+  const nodes=[];
+  MM.forEach((b,k)=>{
+    const a=-Math.PI/2 + k*(2*Math.PI/MM.length);
+    const bx=cx+Math.cos(a)*R1*1.3, by=cy+Math.sin(a)*R1*0.85;
+    out+=`<path class="link" d="M${cx},${cy} Q${(cx+bx)/2+Math.sin(a)*30},${(cy+by)/2-Math.cos(a)*30} ${bx},${by}" stroke="${b.col}"/>`;
+    const n=b.leaves.length, side=Math.abs(Math.cos(a))>0.3;
+    b.leaves.forEach((lf,j)=>{
+      const off=j-(n-1)/2;
+      const lx = side? bx+Math.sign(Math.cos(a))*200 : bx+off*150;
+      const ly = side? by+off*40+Math.sin(a)*34 :by+Math.sign(Math.sin(a))*(78+(j%2)*40);
+      out+=`<path class="link" d="M${bx},${by} L${lx},${ly}" stroke="${b.col}" stroke-width="2" opacity=".85"/>`;
+      nodes.push({x:lx,y:ly,t:lf[0],b:k,l:j,cls:""});
+    });
+    nodes.push({x:bx,y:by,t:b.label,b:k,l:-1,cls:"branch",col:b.col});
+  });
+  nodes.forEach(nd=>{
+    const fs = nd.cls==="branch"?17:14, wdt = Math.max(60, nd.t.length*(fs*0.56)+24), ht = nd.cls==="branch"?42:32;
+    const x=Math.max(wdt/2+4,Math.min(1100-wdt/2-4,nd.x)), y=Math.max(ht/2+4,Math.min(776-ht/2,nd.y));
+    const sel = mmSel.b===nd.b && mmSel.l===nd.l;
+    const fill = nd.cls==="branch"? nd.col : "var(--surface)";
+    const stroke = nd.cls==="branch"? nd.col : MM[nd.b].col;
+    out+=`<g class="node ${nd.cls}${sel?" sel":""}" tabindex="0" role="button" data-b="${nd.b}" data-l="${nd.l}"><rect x="${x-wdt/2}" y="${y-ht/2}" width="${wdt}" height="${ht}" rx="${ht/2}" fill="${fill}" stroke="${stroke}"/><text x="${x}" y="${y+5}" text-anchor="middle">${nd.t}</text></g>`;
+  });
+  out+=`<g class="node center"><circle cx="${cx}" cy="${cy}" r="78" fill="var(--terra)"/><text x="${cx}" y="${cy-4}" text-anchor="middle">Arithmetic</text><text x="${cx}" y="${cy+22}" text-anchor="middle"></text></g>`;
+  S.innerHTML=out; mmDetail();
+}
+function mmDetail(){
+  const b=MM[mmSel.b], t=TOPICS.find(x=>x.id===b.id);
+  const title = mmSel.l<0? b.label : b.leaves[mmSel.l][0];
+  const body = mmSel.l<0? t.short + " Tap a smaller bubble for detail." : b.leaves[mmSel.l][1];
+  $("mmDetail").innerHTML = `<div class="ico" style="background:${b.col}">${svg(b.id)}</div><div><p class="eyebrow">${b.label}</p><h3 style="font-size:1.25rem">${title}</h3><p style="color:var(--muted)">${body}</p></div><button class="primary" data-go="labs" data-lab="${b.id}">Try the lab</button>`;
+}
+$("mm").addEventListener("click",e=>{ const g=e.target.closest(".node[data-b]"); if(!g) return; mmSel={b:+g.dataset.b,l:+g.dataset.l}; drawMindMap(); });
+$("mm").addEventListener("keydown",e=>{ if(e.key!=="Enter"&&e.key!==" ") return; const g=e.target.closest(".node[data-b]"); if(!g) return; e.preventDefault(); mmSel={b:+g.dataset.b,l:+g.dataset.l}; drawMindMap(); });
+
+/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["approx","Percentage error formula?","|estimate − true| ÷ true value × 100%."],
+  ["approx","True value 80, estimate 76. Percentage error?","4 ÷ 80 × 100 = 5%."],
+  ["approx","Limits of 45 cm ± 0.5 cm?","44.5 cm and 45.5 cm."],
+  ["approx","Limits of 200 g ± 3%?","194 g and 206 g."],
+  ["approx","Estimate 48.7 × 9.2 quickly.","50 × 9 = 450."],
+  ["costing","How do you allow for 15% wastage?","Multiply the materials by 1.15."],
+  ["costing","Labour: 7.5 hours at €24 an hour?","€180."],
+  ["costing","Markup or margin: which is profit ÷ cost?","Markup."],
+  ["costing","Cost €400, markup 30%. Selling price?","€520."],
+  ["tax","What is the SRCOP?","The amount of income taxed at the standard rate."],
+  ["tax","Gross tax on €50,000: cut-off €44,000, rates 20% and 40%?","8,800 + 2,400 = €11,200."],
+  ["tax","Gross tax €9,000, credits €3,750. Tax payable?","€5,250."],
+  ["tax","Do tax credits reduce income or tax?","Tax."],
+  ["tax","Net income?","Gross income minus all deductions."],
+  ["vat","Add 23% VAT to €80.","80 × 1.23 = €98.40."],
+  ["vat","€226 includes 13% VAT. Price before VAT?","226 ÷ 1.13 = €200."],
+  ["vat","Why not take 23% off a VAT-inclusive price?","The 23% was a percentage of the smaller, pre-VAT price."],
+  ["vat","VAT on €150 at 9%?","€13.50."],
+];
+let fcKnown = store.get("lrm9-fc",{}), fcFilter="all", fcOnlyUnknown=false, fcOrder=[], fcIdx=0;
+$("fcFilter").innerHTML = `<button data-f="all">All topics</button>` + TOPICS.map(t=>`<button data-f="${t.id}">${t.name}</button>`).join("");
+$("fcFilter").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) fcSetFilter(b.dataset.f); });
+function fcSetFilter(f){ fcFilter=f; curTopic = f==="all"? null : f; fcBuild(); markTopics(); }
+function fcBuild(){
+  fcOrder = CARDS.map((c,k)=>k).filter(k=>(fcFilter==="all"||CARDS[k][0]===fcFilter) && (!fcOnlyUnknown || !fcKnown[k]));
+  fcIdx=0; document.querySelectorAll("#fcFilter button").forEach(b=>b.classList.toggle("on", b.dataset.f===fcFilter));
+  $("fcUnknown").setAttribute("aria-pressed", fcOnlyUnknown); fcRender();
+}
+function fcRender(){
+  $("fcCard").classList.remove("flip");
+  if(!fcOrder.length){ $("fcTag").textContent="Done"; $("fcQ").textContent="You know every card in this set."; $("fcA").textContent="Reset progress or pick another topic."; $("fcTag2").textContent="Done"; $("fcMeta").textContent=""; return; }
+  const k=fcOrder[fcIdx], [t,q,a]=CARDS[k];
+  setTimeout(()=>{ $("fcA").textContent=a; $("fcTag2").textContent=tname(t); }, reduce?0:200);
+  $("fcTag").textContent=tname(t); $("fcQ").textContent=q;
+  const inSet=CARDS.filter(c=>fcFilter==="all"||c[0]===fcFilter), known=inSet.filter(c=>fcKnown[CARDS.indexOf(c)]).length;
+  $("fcMeta").textContent = `Card ${fcIdx+1} of ${fcOrder.length} · you know ${known} of ${inSet.length} in this set${fcKnown[k]?" · ✓ known":""}`;
+}
+function fcFlip(){ $("fcCard").classList.toggle("flip"); }
+function fcMove(d){ if(!fcOrder.length) return; fcIdx=(fcIdx+d+fcOrder.length)%fcOrder.length; fcRender(); }
+$("fcCard").addEventListener("click",fcFlip);
+$("fcCard").addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); fcFlip(); } });
+document.addEventListener("keydown",e=>{ if(view!=="flashcards"||e.target.tagName==="SELECT") return; if(e.key==="ArrowRight") fcMove(1); if(e.key==="ArrowLeft") fcMove(-1); if(e.key===" "&&e.target===document.body){ e.preventDefault(); fcFlip(); } });
+$("fcPrev").addEventListener("click",()=>fcMove(-1)); $("fcNext").addEventListener("click",()=>fcMove(1));
+$("fcGot").addEventListener("click",()=>{ if(!fcOrder.length) return; fcKnown[fcOrder[fcIdx]]=1; store.set("lrm9-fc",fcKnown); if(fcOnlyUnknown){ fcOrder.splice(fcIdx,1); if(fcIdx>=fcOrder.length) fcIdx=0; fcRender(); } else fcMove(1); });
+$("fcAgain").addEventListener("click",()=>{ if(!fcOrder.length) return; delete fcKnown[fcOrder[fcIdx]]; store.set("lrm9-fc",fcKnown); const k=fcOrder.splice(fcIdx,1)[0]; fcOrder.splice(Math.min(fcOrder.length, fcIdx+3),0,k); fcRender(); });
+$("fcShuffle").addEventListener("click",()=>{ for(let i=fcOrder.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]]; } fcIdx=0; fcRender(); });
+$("fcUnknown").addEventListener("click",()=>{ fcOnlyUnknown=!fcOnlyUnknown; fcBuild(); });
+$("fcReset").addEventListener("click",()=>{ fcKnown={}; store.set("lrm9-fc",fcKnown); fcBuild(); });
+fcBuild();
+
+/* ================= QUIZ ================= */
+const QUIZ = [
+  ["approx","True 50, estimate 52. Percentage error:",["4%","3.85%","2%","96%"],0,"2 ÷ 50."],
+  ["approx","Upper limit of 120 ± 2.5%:",["122.5","123","117","125"],1,"120 × 1.025."],
+  ["approx","Percentage error divides the error by:",["the estimate","the true value","100","the tolerance"],1,"Always the true value."],
+  ["costing","Materials €300, 10% wastage, labour €150. Cost:",["€480","€450","€465","€495"],0,"330 + 150."],
+  ["costing","Cost €200, selling price €250. Markup:",["20%","25%","50%","80%"],1,"50 ÷ 200."],
+  ["tax","Income €40,000, cut-off €44,000, 20%/40%. Gross tax:",["€8,000","€16,000","€8,800","€4,000"],0,"All at 20%."],
+  ["tax","Gross tax €12,000, credits €4,000. Tax payable:",["€16,000","€8,000","€4,000","€12,000"],1,"Subtract credits."],
+  ["tax","Income €60,000, cut-off €44,000. Income taxed at 40%:",["€60,000","€16,000","€44,000","€24,000"],1,"60,000 − 44,000."],
+  ["vat","€500 plus 23% VAT:",["€615","€523","€385","€650"],0,"500 × 1.23."],
+  ["vat","€246 includes 23% VAT. Before VAT:",["€189.42","€200","€223","€302.58"],1,"246 ÷ 1.23."],
+  ["vat","The VAT in €246 (23% included) is:",["€56.58","€46","€23","€50"],1,"246 − 200."],
+];
+let qz = { set:[], idx:0, ans:[], topic:"all" };
+function qzStart(topic="all"){
+  qz.topic=topic; curTopic = topic==="all"? null : topic;
+  qz.set = QUIZ.map((q,k)=>k).filter(k=>topic==="all"||QUIZ[k][0]===topic);
+  for(let i=qz.set.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [qz.set[i],qz.set[j]]=[qz.set[j],qz.set[i]]; }
+  qz.idx=0; qz.ans=[]; qzRender(); markTopics();
+}
+function qzRender(){
+  const el=$("qz"), n=qz.set.length;
+  const sel = `<select id="qzTopic" aria-label="Quiz topic"><option value="all">All topics (${QUIZ.length})</option>${TOPICS.map(t=>`<option value="${t.id}" ${qz.topic===t.id?"selected":""}>${t.name}</option>`).join("")}</select>`;
+  const dots = qz.set.map((k,i)=>`<i class="${i<qz.ans.length?(qz.ans[i]?"ok":"no"):i===qz.idx?"cur":""}"></i>`).join("");
+  if(qz.idx>=n){
+    const r=qz.ans.filter(Boolean).length, pct=Math.round(r/n*100);
+    if(qz.topic==="all"){ const best=store.get("lrm9-best",null); if(best==null||pct>best) store.set("lrm9-best",pct); }
+    const circ=2*Math.PI*62;
+    el.innerHTML = `<div class="qz-top"><h2>Quiz</h2>${sel}</div><div class="panel final">
+      <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--grid)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${pct>=70?"var(--good)":pct>=40?"var(--apricot)":"var(--bad)"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${circ*pct/100} ${circ}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" style="font:700 30px ${C.fd};fill:var(--ink)">${pct}%</text></svg>
+      <h3 style="font-size:1.5rem">${r} out of ${n} correct</h3><p style="color:var(--muted)">${pct>=80?"Excellent work. You're ready for exam questions.":pct>=50?"Good start. Review the ones you missed, then try again.":"Have another look at the Learn cards and labs, then try again."}</p>
+      <div class="btns"><button class="primary" id="qzAgain">Try again</button><button data-go="flashcards">Practise with flashcards</button></div>
+      <div class="review">${qz.set.map((k,i)=>qz.ans[i]?"":`<div><b>${QUIZ[k][1]}</b><br><span style="color:var(--good)">✓ ${QUIZ[k][2][QUIZ[k][3]]}</span> · ${QUIZ[k][4]}</div>`).join("")}</div></div>`;
+    $("qzAgain").addEventListener("click",()=>qzStart(qz.topic));
+  } else {
+    const k=qz.set[qz.idx], [t,q,opts]=QUIZ[k];
+    el.innerHTML = `<div class="qz-top"><div><p class="eyebrow">Question ${qz.idx+1} of ${n}</p><h2>Quiz</h2></div>${sel}</div><div class="dots">${dots}</div>
+      <div class="panel qcard"><span class="pill t" style="justify-self:start">${tname(t)}</span><h3>${q}</h3><div class="opts">${opts.map((o,j)=>`<button data-o="${j}"><span>${"ABCD"[j]}</span>${o}</button>`).join("")}</div><div id="qzWhy"></div></div>`;
+    el.querySelector(".opts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||qz.ans.length>qz.idx) return; const j=+b.dataset.o, right=QUIZ[k][3];
+      qz.ans.push(j===right);
+      el.querySelectorAll(".opts button").forEach((x,i)=>{ if(i===right) x.classList.add("right"); else if(i===j) x.classList.add("wrong"); x.disabled=true; });
+      $("qzWhy").innerHTML = `<div class="why"><b style="color:${j===right?"var(--good)":"var(--bad)"}">${j===right?"Correct!":"Not quite."}</b> ${QUIZ[k][4]}</div><div class="btns" style="margin-top:12px"><button class="primary" id="qzNext">${qz.idx+1<n?"Next question →":"See my score"}</button><button data-go="labs" data-lab="${t}">Open the lab</button></div>`;
+      el.querySelectorAll(".dots i")[qz.idx].className = j===right?"ok":"no";
+      $("qzNext").addEventListener("click",()=>{ qz.idx++; qzRender(); }); $("qzNext").focus(); });
+  }
+  $("qzTopic").addEventListener("change",e=>qzStart(e.target.value));
+}
+qzStart("all");
+
+/* ================= GLOSSARY ================= */
+let glTopic="all", glLetter=null;
+const glFirst = g => { const c=g.t[0].normalize("NFD")[0]; return /[A-Za-z]/.test(c) ? c.toUpperCase() : "#"; };
+GLOSS.sort((a,b)=>a.t.localeCompare(b.t));
+$("glTopics").innerHTML = `<button data-t="all">All</button>` + TOPICS.map(t=>`<button data-t="${t.id}">${t.name}</button>`).join("");
+$("glTopics").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; glTopic=b.dataset.t; glLetter=null; glRender(); });
+$("glLetters").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.disabled) return; glLetter = glLetter===b.dataset.l? null : b.dataset.l; glRender(); });
+$("glSearch").addEventListener("input",()=>{ glLetter=null; glRender(); });
+function glRender(){
+  const q=$("glSearch").value.trim().toLowerCase();
+  const base=GLOSS.filter(g=>(glTopic==="all"||g.topic===glTopic) && (!q || (g.t+" "+g.aka+" "+g.d+" "+(g.f||"")).toLowerCase().includes(q)));
+  const have=new Set(base.map(glFirst));
+  $("glLetters").innerHTML = ["#",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(l=>`<button data-l="${l}" ${have.has(l)?"":"disabled"} class="${glLetter===l?"on":""}">${l}</button>`).join("");
+  document.querySelectorAll("#glTopics button").forEach(b=>b.classList.toggle("on",b.dataset.t===glTopic));
+  const list=base.filter(g=>!glLetter||glFirst(g)===glLetter);
+  $("glCount").textContent = `${list.length} term${list.length===1?"":"s"}`;
+  $("glList").innerHTML = list.length? list.map(g=>`<article class="panel gl-item" id="${g.id}"><header><h3>${g.t}</h3>${g.aka?`<span class="aka">${g.aka}</span>`:""}</header><p>${g.d}</p>${g.f?`<div><span class="formula">${g.f}</span></div>`:""}<div class="foot"><span class="pill t">${tname(g.topic)}</span><button data-go="labs" data-lab="${g.topic}">Open the lab</button></div></article>`).join("")
+    : `<div class="panel pad empty">No terms match "${$("glSearch").value.replace(/</g,"&lt;")}". Try a shorter word or pick "All".</div>`;
+}
+glRender();
+function glJump(term){
+  const g=glossBy(term); if(!g) return;
+  $("glSearch").value=""; glTopic="all"; glLetter=null; glRender();
+  history.replaceState(null,"","#glossary"); show("glossary");
+  const el=$(g.id); if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1600); }
+}
+const glPop=document.createElement("div"); glPop.id="glPop"; glPop.hidden=true; glPop.setAttribute("role","dialog"); document.body.appendChild(glPop);
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".gl");
+  if(t){ e.preventDefault(); const g=glossBy(t.dataset.g); if(!g) return;
+    glPop.innerHTML=`<b>${g.t}${g.aka?` <span style="font:500 .8rem ${C.fm};opacity:.75">(${g.aka})</span>`:""}</b><span>${g.d}</span>${g.f?`<span class="mono">${g.f}</span>`:""}<button data-gj="${g.t}">Open in glossary</button>`;
+    glPop.hidden=false; const r=t.getBoundingClientRect(), pw=glPop.offsetWidth;
+    glPop.style.left=Math.max(16,Math.min(innerWidth-pw-16,r.left))+scrollX+"px"; glPop.style.top=r.bottom+scrollY+8+"px"; return; }
+  const j=e.target.closest("[data-gj]"); if(j){ glPop.hidden=true; glJump(j.dataset.gj); return; }
+  if(!e.target.closest("#glPop")) glPop.hidden=true;
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") glPop.hidden=true; });
+
+/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Estimate","Round each number (often to 1 s.f.) and work it out.","Estimate 6.82 × 31.4 ÷ 2.97."],
+  ["Find the percentage error","|estimate − true| ÷ true × 100%.","Correct to two decimal places."],
+  ["Find the range of values","Lower and upper limits from the tolerance.","A pipe is 2 m ± 1%."],
+  ["Calculate the cost","Materials with wastage, plus labour.","Include 12% wastage."],
+  ["Calculate the net income","Gross income minus every deduction listed.","She also pays PRSI at 4%."],
+  ["Find the price before VAT","Divide by 1 + rate.","A bill of €184.50 includes 23% VAT."],
+];
+$("cmds").innerHTML = CMDS.map(([w,m,e])=>`<div class="cmd"><b>${w}</b><p>${m}</p><em>e.g. "${e}"</em></div>`).join("");
+
+// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const PTYPES = {
+  perr:{ name:"% error", gen(){ const tv=rnd(20,900)+pick([0,0.5]); let ev; do{ ev=pick([Math.round(tv/10)*10, Math.round(tv/50)*50, tv+pick([-1,1])*rnd(1,30)]); }while(ev===tv||ev<=0); const ans=Math.abs(ev-tv)/tv*100;
+      return { q:`The true value is <b>${dn(tv)}</b> and the estimate is <b>${dn(ev)}</b>. Find the percentage error, to two decimal places.`, ans, tol:0.006, unit:"%", steps:[`Error = |${dn(ev)} − ${dn(tv)}| = ${dn(Math.abs(ev-tv))}`,`÷ true value: ${dn(Math.abs(ev-tv))} ÷ ${dn(tv)} × 100`,`= ${dn(ans)}%`] }; } },
+  toler:{ name:"Tolerance", gen(){ const N=rnd(20,500), pct=pick([0.5,1,2,2.5,4,5]), up=Math.random()<0.5, ans=N*(1+(up?1:-1)*pct/100);
+      return { q:`A part is made to <b>${N} mm ± ${pct}%</b>. Find the <b>${up?"upper":"lower"}</b> limit, in mm.`, ans, tol:0.006, unit:"mm", steps:[`${pct}% of ${N} = ${dn(N*pct/100,3)}`,`${N} ${up?"+":"−"} ${dn(N*pct/100,3)}`,`= ${dn(ans,3)} mm`] }; } },
+  costq:{ name:"Costing", gen(){ const m=rnd(4,40)*10, w=pick([5,10,12,15,20]), hr=rnd(2,12), rate=pick([15,18,20,22,25,30]), mk=pick([10,20,25,30,40,50]), cost=m*(1+w/100)+hr*rate, ans=cost*(1+mk/100);
+      return { q:`Materials cost <b>€${m}</b>, with <b>${w}%</b> extra for wastage. Labour is <b>${hr} hours at €${rate}</b> an hour. The price is the cost plus a <b>${mk}%</b> markup. Find the price.`, ans, tol:0.006, unit:"€", steps:[`Materials with wastage: ${m} × ${dn(1+w/100)} = ${euro(m*(1+w/100))}`,`Labour: ${hr} × ${rate} = ${euro(hr*rate)}; cost ${euro(cost)}`,`Price: ${euro(cost)} × ${dn(1+mk/100)} = ${euro(ans)}`] }; } },
+  taxq:{ name:"Income tax", gen(){ const G=rnd(20,110)*1000+pick([0,500]), S=pick([40000,42000,44000]), Cr=pick([3400,3750,4000,4500]), I=txInfo({G,S,Cr}), net=Math.random()<0.5, ans=net?I.net:I.pay;
+      return { q:`Gross income <b>${euro(G,false)}</b>. Cut-off point <b>${euro(S,false)}</b>, standard rate 20%, higher rate 40%, tax credits <b>${euro(Cr,false)}</b>. Find the <b>${net?"net income (ignore other deductions)":"tax payable"}</b>.`, ans, tol:0.006, unit:"€", steps:[`20% × ${euro(I.std,false)} = ${euro(I.tS)}; 40% × ${euro(I.hi,false)} = ${euro(I.tH)}`,`Gross tax ${euro(I.gt)} − credits ${euro(Cr,false)} = ${euro(I.pay)}${I.gt<Cr?" (can't go below 0)":""}`, net? `Net income = ${euro(G,false)} − ${euro(I.pay)} = ${euro(I.net)}` : `Tax payable = ${euro(I.pay)}`] }; } },
+  vatq:{ name:"VAT", gen(){ const r=pick([23,13.5,9]), add=Math.random()<0.5, P=rnd(10,2000)+pick([0,0.5,0.99]), ans=add? P*(1+r/100) : P/(1+r/100);
+      return { q: add? `An item costs <b>${euro(P)}</b> before VAT. Find the price including VAT at <b>${r}%</b>.` : `An item costs <b>${euro(P)}</b> including VAT at <b>${r}%</b>. Find the price before VAT.`, ans, tol:0.006, unit:"€", steps: add? [`Multiplier 1 + ${r}% = ${dn(1+r/100,3)}`,`${euro(P)} × ${dn(1+r/100,3)}`,`= ${euro(ans)}`] : [`The price is ${dn(100+r,1)}% of the price before VAT`,`${euro(P)} ÷ ${dn(1+r/100,3)}`,`= ${euro(ans)}`] }; } },
+};
+let pType="perr", pCur=null, pRight=0, pTried=0, pDone=false;
+$("prType").innerHTML = Object.entries(PTYPES).map(([k,v])=>`<button data-k="${k}">${v.name}</button>`).join("");
+$("prType").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; pType=b.dataset.k; pNew(); });
+function pNew(){ pCur=PTYPES[pType].gen(); pDone=false; $("pq").innerHTML=pCur.q; $("paUnit").textContent=pCur.unit; $("paIn").value=""; $("paFb").innerHTML="";
+  document.querySelectorAll("#prType button").forEach(b=>b.classList.toggle("on",b.dataset.k===pType)); }
+function pSteps(){ return `<div class="steps">${pCur.steps.map(s=>`<span>${s}</span>`).join("")}</div>`; }
+$("paCheck").addEventListener("click",()=>{
+  const raw=$("paIn").value.replace(/[^\d.,\-]/g,"").replace(/,(?=\d{3}(\D|$))/g,"").replace(",",".");
+  const x=parseFloat(raw);
+  if(!Number.isFinite(x)){ $("paFb").innerHTML=`<div class="fb no">Type a number first, for example 12.5 or 66.</div>`; return; }
+  const ok=Math.abs(x-pCur.ans) <= (pCur.tol!=null? pCur.tol : Math.max(0.051, Math.abs(pCur.ans)*0.005));
+  if(!pDone){ pTried++; if(ok) pRight++; pDone=true; }
+  $("paFb").innerHTML = ok? `<div class="fb ok"><b style="color:var(--good)">Correct!</b>${pSteps()}</div>`
+    : `<div class="fb no"><b style="color:var(--bad)">Not quite.</b> Divide by the true value, add wastage before labour, take credits off the tax, and divide to remove VAT. Try again or show the solution.</div>`;
+  $("paScore").textContent=`This session: ${pRight} correct out of ${pTried}.`;
+});
+$("paIn").addEventListener("keydown",e=>{ if(e.key==="Enter") $("paCheck").click(); });
+$("paShow").addEventListener("click",()=>{ if(!pDone){ pTried++; pDone=true; $("paScore").textContent=`This session: ${pRight} correct out of ${pTried}.`; } $("paFb").innerHTML=`<div class="fb"><b>Worked solution</b>${pSteps()}</div>`; });
+$("paNext").addEventListener("click",pNew);
+pNew();
+
+// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["Percentage error is found by dividing by the estimate.",0,"Divide by the true value."],
+  ["50 ± 2 allows any value from 48 to 52.",1,"Lower limit 48, upper limit 52."],
+  ["A tolerance of ±5% on 200 g allows 190 g to 210 g.",1,"5% of 200 is 10."],
+  ["Wastage makes a job cost more.",1,"You buy extra material."],
+  ["A 25% markup means profit is 25% of the selling price.",0,"Markup is on cost; that would be the margin."],
+  ["Tax credits are subtracted from gross income.",0,"They're subtracted from gross tax."],
+  ["Income above the cut-off point is taxed at the higher rate.",1,"Only that part."],
+  ["Tax payable can be negative if credits are large.",0,"It stops at 0."],
+  ["Adding 23% VAT is the same as multiplying by 1.23.",1,"100% + 23% = 123%."],
+  ["To remove 23% VAT, multiply by 0.77.",0,"Divide by 1.23."],
+  ["The VAT in a price of €123 (23% included) is €23.",1,"Before VAT €100."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Approximation and error", intro:"",
+    parts:[["a","Estimate 23.7 × 4.18 by rounding each number to the nearest whole number, and find the percentage error, to two decimal places.",6,"24 × 4 = 96 (2); true value 99.066 (2); 3.066 ÷ 99.066 × 100 = 3.09% (2)."],
+      ["b","A rod is 2.5 m ± 0.5%. Find the shortest and longest acceptable lengths.",4,"0.5% of 2.5 = 0.0125 (2); 2.4875 m and 2.5125 m (2)."],
+      ["c","A rectangle is measured as 12.4 cm by 8.6 cm, each to the nearest 0.1 cm. Find the greatest and least possible areas.",6,"Max 12.45 × 8.65 = 107.6925 cm² (3); min 12.35 × 8.55 = 105.5925 cm² (3)."],
+      ["d","Find the percentage error in using 12.4 × 8.6 if the true area is the greatest possible area.",4,"12.4 × 8.6 = 106.64 (1); 1.0525 ÷ 107.6925 × 100 (2) = 0.98% (1)."]] },
+  { title:"Costing", intro:"A carpenter makes 12 tables. Wood costs €85 per table, plus 15% for wastage. Each table takes 6 hours of labour at €28 an hour. Tables are sold at cost plus 25%.",
+    parts:[["a","Find the total cost of the wood, including wastage.",4,"12 × 85 × 1.15 (2) = €1,173 (2)."],
+      ["b","Find the total labour cost.",3,"12 × 6 × 28 (2) = €2,016 (1)."],
+      ["c","Find the selling price of one table.",6,"Total cost €3,189 (2); × 1.25 = €3,986.25 (2); ÷ 12 = €332.19 (2)."],
+      ["d","Find the price of one table including VAT at 23%.",4,"332.1875 × 1.23 (2) = €408.59 (2)."]] },
+  { title:"Income tax", intro:"Aoife earns €58,000 a year. Use a standard rate cut-off point of €44,000, rates of 20% and 40%, and tax credits of €4,000.",
+    parts:[["a","Find her gross tax.",6,"20% × 44,000 = 8,800 (2); 40% × 14,000 = 5,600 (2); €14,400 (2)."],
+      ["b","Find her tax payable.",3,"14,400 − 4,000 = €10,400 (3)."],
+      ["c","She also pays PRSI at 4% of her gross income. Find her net income.",5,"PRSI €2,320 (2); 58,000 − 10,400 − 2,320 (2) = €45,280 (1)."],
+      ["d","After a pay rise her tax payable is €12,000. Find her new gross income.",6,"Gross tax 16,000 (2); 8,800 + 0.4(G − 44,000) = 16,000 (2); G = €62,000 (2)."]] },
+];
+$("longqs").innerHTML = LONGQ.map((L,i)=>`<article class="lq"><header><p class="eyebrow">Question ${i+1} · ${L.parts.reduce((a,p)=>a+p[2],0)} marks</p><h3>${L.title}</h3><p>${L.intro}</p></header>
+  <div class="parts">${L.parts.map(([l,q,m,ms])=>`<div class="part"><div class="q"><b>(${l})</b><span>${q}</span><span class="marks">${m} marks</span></div><details><summary>Show marking guide</summary><div class="ms">${ms}</div></details></div>`).join("")}</div></article>`).join("");
+
+// Revision checklist (red / amber / green)
+const RAG = ["Estimates and percentage error","Tolerance limits","Costing with wastage and labour","Income tax and net income","Adding and removing VAT"];
+const ragState=store.get("lrm9-rag",{});
+function ragRender(){ $("rag").innerHTML = RAG.map((s,i)=>`<div class="ragrow"><span>${s}</span><div class="btns">${["r","a","g"].map(c=>`<button data-i="${i}" data-c="${c}" class="${ragState[i]===c?c:""}" aria-label="${{r:"Not yet",a:"Nearly",g:"Confident"}[c]}" aria-pressed="${ragState[i]===c}"></button>`).join("")}</div></div>`).join(""); }
+$("rag").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const i=b.dataset.i; ragState[i] = ragState[i]===b.dataset.c? undefined : b.dataset.c; store.set("lrm9-rag",ragState); ragRender(); });
+ragRender();
+const SKILLS = [["Divide by the truth","Percentage error uses the true value.","How far off lab"],["Both limits","Write lower and upper limits.","How far off lab"],["Wastage first","Add wastage to materials before labour.","What a job costs lab"],["Credits off tax","Credits are subtracted from gross tax.","Two rates lab"],["Divide to remove VAT","Never take the rate off the total.","100% plus the rate lab"]];
+const skState=store.get("lrm9-skills",{});
+$("skills").innerHTML = SKILLS.map(([t,d,w],i)=>`<label><input type="checkbox" data-i="${i}" ${skState[i]?"checked":""}><span><b>${t}</b><small>${d} Practise in: ${w}.</small></span></label>`).join("");
+$("skills").addEventListener("change",e=>{ skState[e.target.dataset.i]=e.target.checked; store.set("lrm9-skills",skState); });
+
+/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+const setSl = (id, lblId, d, st, key) => { const ctl=$(id).closest(".ctl"); ctl.hidden=!d; if(!d) return; const [l,mi,ma,step,v]=d; if(lblId) $(lblId).textContent=l; Object.assign($(id),{min:mi,max:ma,step}); $(id).value=v; st[key]=v; };
+// Approximation
+const ap = {mode:"tol",L:100,t:2,off:1.5,tv:250,ev:240};
+$("apMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; ap.mode=b.dataset.m; pressGroup([...$("apMode").querySelectorAll("button")],b);
+  if(ap.mode==="tol"){ setSl("apS1","apL1",["Nominal value",50,200,1,ap.L],ap,"L"); setSl("apS2","apL2",["Tolerance ±",0.5,10,0.5,ap.t],ap,"t"); setSl("apS3",null,["",-15,15,0.5,ap.off],ap,"off"); }
+  else { setSl("apS1","apL1",["True value",10,500,1,ap.tv],ap,"tv"); setSl("apS2","apL2",["Estimate",10,500,1,ap.ev],ap,"ev"); setSl("apS3",null,null); } apUpd(); });
+$("apS1").addEventListener("input",e=>{ ap[ap.mode==="tol"?"L":"tv"]=+e.target.value; apUpd(); });
+$("apS2").addEventListener("input",e=>{ ap[ap.mode==="tol"?"t":"ev"]=+e.target.value; apUpd(); });
+slide([["apS3","off"]], ap, ()=>apUpd());
+function apUpd(){ let rows;
+  if(ap.mode==="tol"){ $("apS1o").textContent=ap.L; $("apS2o").textContent=dn(ap.t); $("apS3o").textContent=dn(ap.off); const a=ap.L+ap.off, ok=Math.abs(ap.off)<=ap.t+1e-9;
+    rows=[["Limits",`${dn(ap.L-ap.t)} to ${dn(ap.L+ap.t)}`],["As a percentage",`± ${dn(ap.t/ap.L*100)}% of ${ap.L}`],["Actual value",`${dn(a)}: ${ok?"within tolerance, passes":"outside tolerance, rejected"}`],["Error",`${dn(Math.abs(ap.off))} = ${dn(Math.abs(ap.off)/ap.L*100)}% of nominal`]]; }
+  else { $("apS1o").textContent=ap.tv; $("apS2o").textContent=ap.ev; const e=Math.abs(ap.ev-ap.tv);
+    rows=[["Error",`|${ap.ev} − ${ap.tv}| = ${e}`],["Relative error",`${e} ÷ ${ap.tv} = ${dn(e/ap.tv,4)}`],["Percentage error",`${dn(e/ap.tv*100)}%`],["If you divided by the estimate",`${dn(e/ap.ev*100)}% (wrong)`]]; }
+  setReadout($("apOut"),rows); if(apC) apC.redraw(); }
+// Costing
+const co = {m:240,w:10,h:6,r:22,p:25};
+function coUpd(){ $("coMo").textContent=co.m; $("coWo").textContent=co.w; $("coHo").textContent=dn(co.h); $("coRo").textContent=co.r; $("coPo").textContent=co.p; const I=coInfo(co);
+  setReadout($("coOut"),[["Materials + wastage",`${euro(co.m)} × ${dn(1+co.w/100)} = ${euro(co.m+I.wst)}`],["Labour",`${dn(co.h)} × ${euro(co.r)} = ${euro(I.lab)}`],["Cost",euro(I.cost)],["Selling price",`${euro(I.cost)} × ${dn(1+co.p/100)} = ${euro(I.price)}`],["Profit",`${euro(I.prof)}: ${co.p}% of cost, ${dn(I.price?I.prof/I.price*100:0,1)}% of price`]]); if(coC) coC.redraw(); }
+slide([["coM","m"],["coW","w"],["coH","h"],["coR","r"],["coP","p"]], co, coUpd);
+// Income tax
+const tx = {G:58000,S:44000,Cr:4000};
+function txUpd(){ $("txGo").textContent=tx.G.toLocaleString("en-IE"); $("txSo").textContent=tx.S.toLocaleString("en-IE"); $("txC2o").textContent=tx.Cr.toLocaleString("en-IE"); const I=txInfo(tx);
+  setReadout($("txOut"),[["Standard rate",`20% × ${euro(I.std,false)} = ${euro(I.tS)}`],["Higher rate",`40% × ${euro(I.hi,false)} = ${euro(I.tH)}`],["Gross tax",euro(I.gt)],["Tax payable",`${euro(I.gt)} − ${euro(tx.Cr,false)} = ${euro(I.pay)}${I.gt<tx.Cr?" (stops at 0)":""}`],["Net income",`${euro(I.net)} (before PRSI and USC)`]]); if(txC) txC.redraw(); }
+slide([["txG","G"],["txS","S"],["txC2","Cr"]], tx, txUpd);
+// VAT
+const vt = {mode:"add",ri:0,r:23,P:200};
+btnPick("vtRate", VATS.map(v=>v+"%"), vt, "ri", ()=>{ vt.r=VATS[vt.ri]; vtUpd(); });
+$("vtMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; vt.mode=b.dataset.m; pressGroup([...$("vtMode").querySelectorAll("button")],b); $("vtLP").textContent=vt.mode==="add"?"Price before VAT (€)":"Price including VAT (€)"; vtUpd(); });
+function vtUpd(){ $("vtPo").textContent=vt.P; const r=vt.r/100, ex=vt.mode==="add"?vt.P:vt.P/(1+r), inc=ex*(1+r);
+  const rows=[["Multiplier",`1 + ${vt.r}% = ${dn(1+r,3)}`],["Before VAT",euro(ex)],["VAT",`${vt.r}% × ${euro(ex)} = ${euro(ex*r)}`],["Including VAT",euro(inc)]];
+  if(vt.mode==="rem") rows.push(["Wrong method",`${euro(inc)} − ${vt.r}% = ${euro(inc*(1-r))}: ${euro(ex-inc*(1-r))} too low`]);
+  setReadout($("vtOut"),rows); if(vtC) vtC.redraw(); }
+slide([["vtP","P"]], vt, vtUpd);
+
+/* ================= CREATE CANVASES ================= */
+let apC=null, coC=null, txC=null, vtC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const t=reduce?0.5:(Math.sin(heroT*0.4)+1)/2; drawTX(s.ctx,s.w,s.h,{G:Math.round(25000+70000*t),S:44000,Cr:4000,compact:true}); }, 440);
+apC = makeCanvas($("apC"), 0.42, 220, s => drawAP(s.ctx,s.w,s.h,ap), 360);
+coC = makeCanvas($("coC"), 0.42, 220, s => drawCO(s.ctx,s.w,s.h,co), 360);
+txC = makeCanvas($("txC"), 0.5, 260, s => drawTX(s.ctx,s.w,s.h,tx), 440);
+vtC = makeCanvas($("vtC"), 0.36, 200, s => drawVT(s.ctx,s.w,s.h,vt), 320);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  ap:(s,o)=>drawAP(s.ctx,s.w,s.h,{...o,compact:true}), co:(s,o)=>drawCO(s.ctx,s.w,s.h,{...o,compact:true}), tx:(s,o)=>drawTX(s.ctx,s.w,s.h,{...o,compact:true}), vt:(s,o)=>drawVT(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["vt",{mode:"add",r:23,P:100}], n2:["vt",{mode:"add",r:13.5,P:100}], n3:["vt",{mode:"add",r:9,P:100}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+apUpd(); coUpd(); txUpd(); vtUpd();
+
+/* ================= LOOP / THEME / START ================= */
+if(!reduce){ (function loop(t){ heroT=t/1000; if(view==="overview" && hero.el.offsetParent) hero.redraw(); requestAnimationFrame(loop); })(0); }
+const rerender=()=>{ readColors(); sims.forEach(s=>{ if(s.el.offsetParent) s.redraw(); else s.w=0; }); if(view==="mindmap") drawMindMap(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",rerender);
+new MutationObserver(rerender).observe(root,{attributes:true,attributeFilter:["data-theme","data-font"]});
+if(document.fonts) document.fonts.ready.then(rerender);
+const startHash = (location.hash||"").slice(1);
+show(VIEWS.includes(startHash)? startHash : "overview", {keepScroll:true});
+})();
+</script>
+

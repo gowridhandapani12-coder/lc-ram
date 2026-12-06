@@ -1,0 +1,524 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:9@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 9</span>
+          <h1 style="margin-top:12px">Arithmetic.<br>Everyday maths<br><em>with real money.</em></h1>
+          <p class="lede">How accurate is an estimate? Percentage error and tolerance. What does a job really cost, once you count materials, labour and wastage? And the two taxes everyone meets: income tax and VAT.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated income tax bar: income split at the standard rate cut-off point"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/4</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Four sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 9 (Arithmetic) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Tax rates, bands and credits change every Budget: the figures here are examples, and exam questions always give you the figures to use. Before: Chapter 8 Sequences and Series. Next: Chapter 10 Financial Mathematics.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the figures and watch the money move.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="approx">
+        <div class="labhead"><span class="pill t">How far off?</span><p class="goal">Tolerance is the allowed range around a nominal value: 100 ± 2 means anything from 98 to 102 passes. Percentage error compares an estimate with the true value: |estimate − true| ÷ true × 100%.</p></div>
+        <div class="panel sim">
+          <canvas id="apC" aria-label="Number line with the tolerance band or the gap between estimate and true value"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Show</span><div class="btns" id="apMode"><button data-m="tol" aria-pressed="true">Tolerance</button><button data-m="err" aria-pressed="false">Percentage error</button></div></div>
+            <div class="ctl"><label for="apS1"><span id="apL1">Nominal value</span> <output id="apS1o">100</output></label><input type="range" id="apS1" min="50" max="200" step="1" value="100"></div>
+            <div class="ctl"><label for="apS2"><span id="apL2">Tolerance ±</span> <output id="apS2o">2</output></label><input type="range" id="apS2" min="0.5" max="10" step="0.5" value="2"></div>
+            <div class="ctl"><label for="apS3">Actual − nominal <output id="apS3o">1.5</output></label><input type="range" id="apS3" min="-15" max="15" step="0.5" value="1.5"></div>
+          </div>
+          <div class="readout" id="apOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Write the tolerance as a percentage of the nominal value.</div><div class="try"><b>2</b>Estimate 250 as 240. What's the percentage error?</div><div class="try"><b>3</b>Is the error bigger when you over- or under-estimate by the same amount?</div></div>
+      </div>
+
+      <div class="lab" data-lab="costing" hidden>
+        <div class="labhead"><span class="pill t">What a job costs</span><p class="goal">Cost = materials + wastage + labour. Wastage is extra material you have to buy because some is cut off or spoiled. Add a markup on the cost to get the selling price.</p></div>
+        <div class="panel sim">
+          <canvas id="coC" aria-label="Stacked bars: materials, wastage and labour make the cost; cost plus profit makes the price"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="coM">Materials (€) <output id="coMo">240</output></label><input type="range" id="coM" min="20" max="600" step="10" value="240"></div>
+            <div class="ctl"><label for="coW">Wastage (%) <output id="coWo">10</output></label><input type="range" id="coW" min="0" max="30" step="1" value="10"></div>
+            <div class="ctl"><label for="coH">Labour hours <output id="coHo">6</output></label><input type="range" id="coH" min="1" max="20" step="0.5" value="6"></div>
+            <div class="ctl"><label for="coR">Rate (€ per hour) <output id="coRo">22</output></label><input type="range" id="coR" min="12" max="45" step="1" value="22"></div>
+            <div class="ctl"><label for="coP">Markup (%) <output id="coPo">25</output></label><input type="range" id="coP" min="0" max="80" step="5" value="25"></div>
+          </div>
+          <div class="readout" id="coOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Which change raises the price most: 5% more wastage or 1 more hour?</div><div class="try"><b>2</b>Find the markup that makes €100 profit.</div><div class="try"><b>3</b>Markup is on cost. What percentage of the price is profit?</div></div>
+      </div>
+
+      <div class="lab" data-lab="tax" hidden>
+        <div class="labhead"><span class="pill t">Two rates, then credits</span><p class="goal">Income up to the standard rate cut-off point (SRCOP) is taxed at the standard rate (20% here); the rest at the higher rate (40%). That's gross tax. Subtract tax credits to get the tax you pay. Net income = gross income − deductions.</p></div>
+        <div class="panel sim">
+          <canvas id="txC" aria-label="Bars showing gross income split at the cut-off point, the gross tax, the tax credits, tax payable and net income"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="txG">Gross income (€) <output id="txGo">58,000</output></label><input type="range" id="txG" min="10000" max="120000" step="1000" value="58000"></div>
+            <div class="ctl"><label for="txS">Cut-off point (€) <output id="txSo">44,000</output></label><input type="range" id="txS" min="30000" max="50000" step="500" value="44000"></div>
+            <div class="ctl"><label for="txC2">Tax credits (€) <output id="txC2o">4,000</output></label><input type="range" id="txC2" min="0" max="7000" step="125" value="4000"></div>
+          </div>
+          <div class="readout" id="txOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Below what income is tax payable zero?</div><div class="try"><b>2</b>Earn €1,000 more above the cut-off. How much more tax?</div><div class="try"><b>3</b>Does a credit of €1 save €1 of tax, or 20c?</div></div>
+      </div>
+
+      <div class="lab" data-lab="vat" hidden>
+        <div class="labhead"><span class="pill t">100% plus the rate</span><p class="goal">VAT is added to the price before VAT: at 23% you pay 123% of it, so multiply by 1.23. To go back, divide by 1.23. Taking 23% off the VAT-inclusive price is the classic mistake.</p></div>
+        <div class="panel sim">
+          <canvas id="vtC" aria-label="Bar of 100 percent for the price before VAT plus the VAT rate on the end"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Direction</span><div class="btns" id="vtMode"><button data-m="add" aria-pressed="true">Add VAT</button><button data-m="rem" aria-pressed="false">Remove VAT</button></div></div>
+            <div class="ctl"><span class="lbl">Rate</span><div class="btns" id="vtRate"></div></div>
+            <div class="ctl"><label for="vtP"><span id="vtLP">Price before VAT (€)</span> <output id="vtPo">200</output></label><input type="range" id="vtP" min="10" max="1000" step="5" value="200"></div>
+          </div>
+          <div class="readout" id="vtOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>A phone costs €369 including 23% VAT. Find the price before VAT.</div><div class="try"><b>2</b>How wrong is taking 23% off?</div><div class="try"><b>3</b>What single multiplier adds 13.5% VAT?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Arithmetic"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Step by step</h2></div><p>The order matters.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">VAT rates</p><h2>Three multipliers</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>23%</h3><p>× 1.23</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>13.5%</h3><p>× 1.135</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>9%</h3><p>× 1.09</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Example figures: cut-off €44,000, credits €4,000</p><h2>Share of income paid in tax</h2></div><p>Tax payable ÷ gross income.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Arithmetic around you</p><h2>Where you'll use it</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Arithmetic</h3>
+          <ol class="tips">
+            <li>Percentage error: divide by the true value, not the estimate.</li>
+            <li>Tolerance: write both limits, nominal − t and nominal + t.</li>
+            <li>Costing: add wastage to the materials before adding labour; markup goes on the total cost.</li>
+            <li>Income tax: standard rate on income up to the cut-off, higher rate on the rest, then subtract credits.</li>
+            <li>Tax payable can't be negative: if credits are bigger than gross tax, it's 0.</li>
+            <li>VAT: multiply by (1 + rate) to add it, divide to remove it. Never take the rate off the total.</li>
+            <li>Money answers to the nearest cent. Don't round in the middle of a calculation.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in arithmetic questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Arithmetic on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Error</span><span class="big">error = |estimate − true value|</span></div>
+        <div class="panel fcell"><span class="pill">Percentage error</span><span class="big">error ÷ true value × 100%</span><dl><dt>Relative error</dt><dd>error ÷ true value</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Tolerance</span><span class="big">nominal ± t → [nominal − t, nominal + t]</span></div>
+        <div class="panel fcell"><span class="pill">Cost</span><span class="big">materials × (1 + wastage %) + hours × rate</span></div>
+        <div class="panel fcell"><span class="pill">Selling price</span><span class="big">cost × (1 + markup %)</span><dl><dt>Margin</dt><dd>profit ÷ selling price</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Gross tax</span><span class="big">20% × income up to SRCOP + 40% × the rest</span></div>
+        <div class="panel fcell"><span class="pill">Tax payable</span><span class="big">gross tax − tax credits (not below 0)</span></div>
+        <div class="panel fcell"><span class="pill">Net income</span><span class="big">gross income − all deductions</span></div>
+        <div class="panel fcell"><span class="pill a">VAT</span><span class="big">with VAT = before × (1 + r) · before = with ÷ (1 + r)</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 9 of Active Maths 4, Book 1 (2nd edition). Rates and figures are examples. All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  approx:'<path d="M2 14h20"/><path d="M8 10v8M16 10v8"/><path d="M12 6v4"/>',
+  costing:'<rect x="3" y="8" width="6" height="12" rx="1"/><rect x="9" y="12" width="6" height="8" rx="1"/><rect x="15" y="4" width="6" height="16" rx="1"/>',
+  tax:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  vat:'<path d="M3 7h12l4 5-4 5H3z"/><circle cx="7" cy="12" r="1.4"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"approx", name:"Approximation, error and tolerance", short:"Percentage error and the limits of a tolerance.", tint:"var(--blush)"},
+  {id:"costing", name:"Costing", short:"Materials, wastage, labour, markup.", tint:"var(--apricot)"},
+  {id:"tax", name:"Income tax", short:"Two rates, a cut-off point, then tax credits.", tint:"var(--sage)"},
+  {id:"vat", name:"VAT", short:"Multiply by 1 + rate; divide to remove it.", tint:"var(--cream)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["approx","estimate answers, find percentage errors and work with tolerance"],
+  ["costing","cost a job including materials, labour and wastage, and set a selling price"],
+  ["tax","calculate gross tax, tax payable and net income"],
+  ["vat","add VAT to a price and find the price before VAT"],
+];
+const LO_HEAD = {approx:"9.1",costing:"9.2",tax:"9.3",vat:"9.4"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Estimate","","A rough value, often from rounded numbers.","approx"],
+  ["Error","","The difference between an estimate and the true value.","approx"],
+  ["Percentage error","","Error ÷ true value × 100%.","approx"],
+  ["Relative error","","Error ÷ true value, as a decimal or fraction.","approx"],
+  ["Tolerance","","The allowed variation either side of a nominal value.","approx"],
+  ["Nominal value","","The intended or stated value.","approx"],
+  ["Upper and lower limits","","The largest and smallest values within tolerance.","approx"],
+  ["Materials","","What a job is made from.","costing"],
+  ["Wastage","","Material lost in cutting or spoiling, so extra must be bought.","costing"],
+  ["Labour","","The cost of the work: hours × hourly rate.","costing"],
+  ["Overheads","","Running costs like rent, heat and insurance.","costing"],
+  ["Markup","","Profit as a percentage of the cost.","costing"],
+  ["Margin","","Profit as a percentage of the selling price.","costing"],
+  ["Gross income","","Income before any deductions.","tax"],
+  ["Net income","","Take-home pay: gross income minus deductions.","tax"],
+  ["Standard rate","","The lower rate of income tax.","tax"],
+  ["Higher rate","","The rate on income above the cut-off point.","tax"],
+  ["Standard rate cut-off point","SRCOP","The amount of income taxed at the standard rate.","tax"],
+  ["Gross tax","","Tax before tax credits are subtracted.","tax"],
+  ["Tax credit","","An amount subtracted from gross tax.","tax"],
+  ["Tax payable","","Gross tax − tax credits.","tax"],
+  ["PRSI and USC","","Other deductions from pay (social insurance and the universal social charge).","tax"],
+  ["VAT","Value-Added Tax","A tax added to the price of goods and services.","vat"],
+  ["VAT-exclusive price","","The price before VAT.","vat"],
+  ["VAT-inclusive price","","The price after VAT is added.","vat"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["tolerance","Tolerance"],["wastage","Wastage"],["tax credits","Tax credit"],["markup","Markup"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const euro = (v,c=true) => (v<0?"−":"")+"€"+Math.abs(v).toLocaleString("en-IE",c?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});
+const nice = v => { const p=10**Math.floor(Math.log10(v)), m=v/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+// One stacked horizontal bar: segs = [[value, colour, label]]
+function hstack(ctx,x0,y,bh,scale,segs,cp,dark){ let x=x0; segs.forEach(([v,col,lab])=>{ const pw=v*scale; if(pw<=0) return; ctx.fillStyle=col; ctx.fillRect(x,y,pw,bh); ctx.strokeStyle=C.ink; ctx.lineWidth=1; ctx.strokeRect(x,y,pw,bh);
+  if(lab&&pw>(cp?30:56)) text(ctx,lab,x+pw/2,y+bh/2+4,dark&&col===C.terra?(C["on-accent"]||"#fff"):C.ink,F(fitF(lab,cp?9:13,pw-6),800),"center"); x+=pw; }); return x; }
+// Number line helper
+function nline(ctx,w,y,lo,hi,cp){ const L=cp?14:34, R=w-(cp?14:34), X=v=>L+(v-lo)/(hi-lo)*(R-L), st=nice((hi-lo)/(cp?5:8)); line(ctx,L,y,R,y,C.ink,2);
+  for(let v=Math.ceil(lo/st)*st; v<=hi+1e-9; v+=st){ line(ctx,X(v),y,X(v),y+7,C.ink,1.2); text(ctx,dn(v),X(v),y+(cp?18:24),C.muted,F(cp?9:12,700),"center"); } return X; }
+// Approximation / tolerance
+function drawAP(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, y=h*0.6;
+  if(o.mode==="tol"){ const {L,t}=o, a=L+o.off, X=nline(ctx,w,y,L-16,L+16,cp), ok=Math.abs(o.off)<=t+1e-9;
+    ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=C.sage; ctx.fillRect(X(L-t),y-(cp?22:44),X(L+t)-X(L-t),cp?22:44); ctx.restore();
+    line(ctx,X(L),y-(cp?26:52),X(L),y,C.ink,1.5,[4,4]); text(ctx,`nominal ${dn(L)}`,X(L),y-(cp?30:60),C.ink,F(cp?9:13,800),"center");
+    if(!cp){ text(ctx,dn(L-t),X(L-t),y+44,C.good,F(12,800),"center"); text(ctx,dn(L+t),X(L+t),y+44,C.good,F(12,800),"center"); }
+    const ax=X(a); ctx.fillStyle=ok?C.good:C.bad; ctx.beginPath(); ctx.moveTo(ax,y-2); ctx.lineTo(ax-(cp?6:10),y-(cp?14:24)); ctx.lineTo(ax+(cp?6:10),y-(cp?14:24)); ctx.fill();
+    text(ctx,ok?"pass":"reject",ax,y-(cp?16:30)-(cp?0:2),ok?C.good:C.bad,F(cp?9:13,800),"center");
+    const s=`${dn(L)} ± ${dn(t)}  →  ${dn(L-t)} to ${dn(L+t)}`; text(ctx,s,w/2,cp?14:28,C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); return; }
+  const {tv,ev}=o, lo=Math.min(tv,ev)*0.85, hi=Math.max(tv,ev)*1.15, X=nline(ctx,w,y,lo,hi,cp), e=Math.abs(ev-tv), pe=e/tv*100;
+  rr(ctx,Math.min(X(tv),X(ev)),y-(cp?14:26),Math.max(2,Math.abs(X(ev)-X(tv))),cp?10:18,4); ctx.fillStyle=C.apricot; ctx.fill();
+  [[tv,C.terra,"true"],[ev,C.olive,"estimate"]].forEach(([v,col,lab],i)=>{ circle(ctx,X(v),y,cp?4:8,col,C.ink,1.2); text(ctx,`${lab} ${dn(v)}`,X(v),y-(cp?20:40)-(i? (cp?10:18):0),col,F(cp?9:13,800),"center"); });
+  const s=`|${dn(ev)} − ${dn(tv)}| ÷ ${dn(tv)} × 100 = ${dn(pe)}%`; text(ctx,s,w/2,cp?14:28,C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); }
+// Costing
+const coInfo = o => { const wst=o.m*o.w/100, lab=o.h*o.r, cost=o.m+wst+lab, prof=cost*o.p/100; return {wst,lab,cost,prof,price:cost+prof}; };
+function drawCO(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, I=coInfo(o), x0=cp?44:120, W=w-x0-(cp?10:24), sc=W/I.price, bh=cp?20:h*0.16, lf=F(cp?9:14,800);
+  const y1=h*0.18, y2=h*0.5; text(ctx,"Cost",x0-8,y1+bh/2+5,C.ink,lf,"right"); text(ctx,"Price",x0-8,y2+bh/2+5,C.ink,lf,"right");
+  hstack(ctx,x0,y1,bh,sc,[[o.m,C.apricot,cp?"":`materials ${euro(o.m,false)}`],[I.wst,C.blush,cp?"":`wastage ${euro(I.wst,false)}`],[I.lab,C.sage,cp?"":`labour ${euro(I.lab,false)}`]],cp);
+  hstack(ctx,x0,y2,bh,sc,[[I.cost,C.line,cp?"":`cost ${euro(I.cost)}`],[I.prof,C.terra,cp?"":`profit ${euro(I.prof)}`]],cp,true);
+  line(ctx,x0+I.cost*sc,y1+bh,x0+I.cost*sc,y2,C.ink,1.2,[4,4]);
+  const s=`price = ${euro(I.cost)} × ${dn(1+o.p/100,2)} = ${euro(I.price)}`; text(ctx,s,w/2,h-(cp?10:22),C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); }
+// Income tax
+const txInfo = o => { const std=Math.min(o.G,o.S), hi=Math.max(0,o.G-o.S), tS=0.2*std, tH=0.4*hi, gt=tS+tH, pay=Math.max(0,gt-o.Cr); return {std,hi,tS,tH,gt,pay,net:o.G-pay}; };
+function drawTX(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, I=txInfo(o), x0=cp?50:130, W=w-x0-(cp?10:24), sc=W/o.G, bh=cp?13:h*0.11, gap=(h-(cp?10:20))/5, lf=F(cp?8:13,800);
+  const rows=[["Gross income",[[I.std,C.sage,`${euro(I.std,false)} at 20%`],[I.hi,C.apricot,`${euro(I.hi,false)} at 40%`]]],["Gross tax",[[I.tS,C.sage,euro(I.tS,false)],[I.tH,C.apricot,euro(I.tH,false)]]],["− Tax credits",[[Math.min(o.Cr,I.gt),C.good,`− ${euro(o.Cr,false)}`]]],["Tax payable",[[I.pay,C.terra,euro(I.pay,false)]]],["Net income",[[I.net,C.olive,euro(I.net,false)]]]];
+  rows.forEach(([lab,segs],i)=>{ const y=(cp?6:12)+i*gap; text(ctx,cp?lab.replace("Gross income","Gross").replace("− Tax credits","Credits").replace("Tax payable","Tax").replace("Gross tax","Gross tax").replace("Net income","Net"):lab,x0-8,y+bh/2+4,C.ink,lf,"right"); hstack(ctx,x0,y,bh,sc,segs.map(s=>cp?[s[0],s[1],""]:s),cp,true);
+    if(i&&!cp){ const tot=segs.reduce((a,s)=>a+s[0],0); text(ctx,euro(i===2?o.Cr:tot,false),x0+tot*sc+8,y+bh/2+4,C.muted,F(12,700),"left"); } });
+  if(o.G>o.S){ const xs=x0+o.S*sc; line(ctx,xs,(cp?2:6),xs,(cp?6:12)+bh+4,C.ink,1.5,[3,3]); } }
+// VAT
+const VATS = [23,13.5,9];
+function drawVT(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, r=o.r/100, ex=o.mode==="add"? o.P : o.P/(1+r), inc=ex*(1+r), x0=cp?10:30, W=w-2*x0, sc=W/(inc*1.02), y=h*0.28, bh=cp?24:h*0.2;
+  hstack(ctx,x0,y,bh,sc,[[ex,C.sage,cp?"100%":`100%: ${euro(ex)}`],[ex*r,C.terra,cp?"":`${dn(o.r,1)}%: ${euro(ex*r)}`]],cp,true);
+  text(ctx,cp?`${dn(100+o.r,1)}%`:`${dn(100+o.r,1)}% = ${euro(inc)}`,x0+inc*sc,y-8,C.ink,F(cp?9:14,800),"right");
+  if(o.mode==="rem"){ const wrong=inc*(1-r), xw=x0+wrong*sc; line(ctx,xw,y+bh+4,xw,y+bh+(cp?18:40),C.bad,2,[4,3]); text(ctx,cp?"wrong":`wrong: ${euro(inc)} − ${dn(o.r,1)}% = ${euro(wrong)}`,xw,y+bh+(cp?28:58),C.bad,F(cp?8:13,800),"center"); }
+  const s = o.mode==="add"? `${euro(ex)} × ${dn(1+r,3)} = ${euro(inc)}` : `${euro(inc)} ÷ ${dn(1+r,3)} = ${euro(ex)}`; text(ctx,s,w/2,h-(cp?10:22),C.ink,F(fitF(s,cp?12:20,w-20),800),"center"); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  approx:{ vis:[["ap",{mode:"err",tv:250,ev:240}]], cap:"Estimating 250 as 240: the error is 10, which is 4% of the true value.",
+    keys:[["≈","Round to 1 significant figure for a quick estimate."],["÷ true","Percentage error = error ÷ true value × 100%."],["±","Tolerance gives a lower and an upper limit."]],
+    f:"% error = |E − T| ÷ T × 100", mistake:"Dividing by the estimate instead of the true value." },
+  costing:{ vis:[["co",{m:240,w:10,h:6,r:22,p:25}]], cap:"€240 of materials, 10% wastage and 6 hours at €22: cost €396. A 25% markup gives €495.",
+    keys:[["+ w%","Wastage: buy extra material, materials × (1 + w%)."],["h × r","Labour = hours × hourly rate."],["× (1 + p%)","Markup goes on the full cost."]],
+    f:"price = cost × (1 + markup)", mistake:"Adding the markup to the materials only." },
+  tax:{ vis:[["tx",{G:58000,S:44000,Cr:4000}]], cap:"€58,000: €44,000 at 20% plus €14,000 at 40% is €14,400 gross tax. Minus €4,000 credits: €10,400.",
+    keys:[["20%","Standard rate on income up to the cut-off point."],["40%","Higher rate on everything above it."],["− credits","Credits come off the tax, not off the income."]],
+    f:"tax payable = gross tax − credits", mistake:"Taking 40% of the whole income when it's above the cut-off." },
+  vat:{ vis:[["vt",{mode:"rem",r:23,P:369}]], cap:"€369 including 23% VAT: 369 ÷ 1.23 = €300. Taking 23% off would give €284.13: wrong.",
+    keys:[["× 1.23","Adding 23% VAT multiplies by 1.23."],["÷ 1.23","Removing it divides by 1.23."],["123%","The VAT-inclusive price is 123% of the price before VAT."]],
+    f:"before = with ÷ (1 + r)", mistake:"Removing VAT by taking 23% off the VAT-inclusive price." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["tax","Income tax in four steps","var(--sage)",["1. Split income at the cut-off point","2. Standard rate on the first part, higher rate on the rest","3. Add: gross tax","4. Subtract credits: tax payable","Net income = gross − tax − other deductions"]],
+  ["costing","Costing a job","var(--apricot)",["1. Materials","2. Add wastage: × (1 + w%)","3. Add labour: hours × rate","4. Total cost","5. Selling price: × (1 + markup %), then VAT if needed"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [20000,30000,40000,50000,60000,80000,100000].map(G=>{ const I=txInfo({G,S:44000,Cr:4000}), p=I.pay/G*100; return `<div class="barrow"><span><b>${euro(G,false)}</b></span><div class="track"><i style="width:${(p/40*100).toFixed(1)}%;background:var(--terra)"></i></div><span class="v">${p.toFixed(1)}%</span></div>`; }).join("") + `<p class="result">Even above the cut-off point, the share paid stays well below 40%: only the income above the cut-off is taxed at the higher rate.</p>`;
+const AROUND = [
+  ["chart","Payslips","Gross pay, tax, PRSI, USC and net pay are on every payslip.",[["Income tax","real"]],"var(--blush)"],
+  ["pin","Shop receipts","Receipts show the VAT you paid; businesses claim back VAT on what they buy.",[["VAT","neutral"]],"var(--apricot)"],
+  ["bridge","Trades","Carpenters, tilers and builders cost jobs with materials, wastage and labour.",[["Costing","neutral"]],"var(--sage)"],
+  ["phone","Engineering","Parts are made to a tolerance: a bolt 10 mm ± 0.05 mm must fit every time.",[["Tolerance","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"approx",label:"Error",col:"var(--blush)",leaves:[["% error","÷ true value."],["Tolerance","± limits."],["Estimate","1 sig. fig."]]},
+  {id:"costing",label:"Costing",col:"var(--apricot)",leaves:[["Wastage","Buy extra."],["Labour","Hours × rate."],["Markup","On cost."]]},
+  {id:"tax",label:"Income tax",col:"var(--sage)",leaves:[["SRCOP","Cut-off."],["Credits","Off the tax."],["Net","Take-home."]]},
+  {id:"vat",label:"VAT",col:"var(--cream)",leaves:[["× 1.23","Add."],["÷ 1.23","Remove."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["approx","Percentage error formula?","|estimate − true| ÷ true value × 100%."],
+  ["approx","True value 80, estimate 76. Percentage error?","4 ÷ 80 × 100 = 5%."],
+  ["approx","Limits of 45 cm ± 0.5 cm?","44.5 cm and 45.5 cm."],
+  ["approx","Limits of 200 g ± 3%?","194 g and 206 g."],
+  ["approx","Estimate 48.7 × 9.2 quickly.","50 × 9 = 450."],
+  ["costing","How do you allow for 15% wastage?","Multiply the materials by 1.15."],
+  ["costing","Labour: 7.5 hours at €24 an hour?","€180."],
+  ["costing","Markup or margin: which is profit ÷ cost?","Markup."],
+  ["costing","Cost €400, markup 30%. Selling price?","€520."],
+  ["tax","What is the SRCOP?","The amount of income taxed at the standard rate."],
+  ["tax","Gross tax on €50,000: cut-off €44,000, rates 20% and 40%?","8,800 + 2,400 = €11,200."],
+  ["tax","Gross tax €9,000, credits €3,750. Tax payable?","€5,250."],
+  ["tax","Do tax credits reduce income or tax?","Tax."],
+  ["tax","Net income?","Gross income minus all deductions."],
+  ["vat","Add 23% VAT to €80.","80 × 1.23 = €98.40."],
+  ["vat","€226 includes 13% VAT. Price before VAT?","226 ÷ 1.13 = €200."],
+  ["vat","Why not take 23% off a VAT-inclusive price?","The 23% was a percentage of the smaller, pre-VAT price."],
+  ["vat","VAT on €150 at 9%?","€13.50."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["approx","True 50, estimate 52. Percentage error:",["4%","3.85%","2%","96%"],0,"2 ÷ 50."],
+  ["approx","Upper limit of 120 ± 2.5%:",["122.5","123","117","125"],1,"120 × 1.025."],
+  ["approx","Percentage error divides the error by:",["the estimate","the true value","100","the tolerance"],1,"Always the true value."],
+  ["costing","Materials €300, 10% wastage, labour €150. Cost:",["€480","€450","€465","€495"],0,"330 + 150."],
+  ["costing","Cost €200, selling price €250. Markup:",["20%","25%","50%","80%"],1,"50 ÷ 200."],
+  ["tax","Income €40,000, cut-off €44,000, 20%/40%. Gross tax:",["€8,000","€16,000","€8,800","€4,000"],0,"All at 20%."],
+  ["tax","Gross tax €12,000, credits €4,000. Tax payable:",["€16,000","€8,000","€4,000","€12,000"],1,"Subtract credits."],
+  ["tax","Income €60,000, cut-off €44,000. Income taxed at 40%:",["€60,000","€16,000","€44,000","€24,000"],1,"60,000 − 44,000."],
+  ["vat","€500 plus 23% VAT:",["€615","€523","€385","€650"],0,"500 × 1.23."],
+  ["vat","€246 includes 23% VAT. Before VAT:",["€189.42","€200","€223","€302.58"],1,"246 ÷ 1.23."],
+  ["vat","The VAT in €246 (23% included) is:",["€56.58","€46","€23","€50"],1,"246 − 200."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Estimate","Round each number (often to 1 s.f.) and work it out.","Estimate 6.82 × 31.4 ÷ 2.97."],
+  ["Find the percentage error","|estimate − true| ÷ true × 100%.","Correct to two decimal places."],
+  ["Find the range of values","Lower and upper limits from the tolerance.","A pipe is 2 m ± 1%."],
+  ["Calculate the cost","Materials with wastage, plus labour.","Include 12% wastage."],
+  ["Calculate the net income","Gross income minus every deduction listed.","She also pays PRSI at 4%."],
+  ["Find the price before VAT","Divide by 1 + rate.","A bill of €184.50 includes 23% VAT."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const PTYPES = {
+  perr:{ name:"% error", gen(){ const tv=rnd(20,900)+pick([0,0.5]); let ev; do{ ev=pick([Math.round(tv/10)*10, Math.round(tv/50)*50, tv+pick([-1,1])*rnd(1,30)]); }while(ev===tv||ev<=0); const ans=Math.abs(ev-tv)/tv*100;
+      return { q:`The true value is <b>${dn(tv)}</b> and the estimate is <b>${dn(ev)}</b>. Find the percentage error, to two decimal places.`, ans, tol:0.006, unit:"%", steps:[`Error = |${dn(ev)} − ${dn(tv)}| = ${dn(Math.abs(ev-tv))}`,`÷ true value: ${dn(Math.abs(ev-tv))} ÷ ${dn(tv)} × 100`,`= ${dn(ans)}%`] }; } },
+  toler:{ name:"Tolerance", gen(){ const N=rnd(20,500), pct=pick([0.5,1,2,2.5,4,5]), up=Math.random()<0.5, ans=N*(1+(up?1:-1)*pct/100);
+      return { q:`A part is made to <b>${N} mm ± ${pct}%</b>. Find the <b>${up?"upper":"lower"}</b> limit, in mm.`, ans, tol:0.006, unit:"mm", steps:[`${pct}% of ${N} = ${dn(N*pct/100,3)}`,`${N} ${up?"+":"−"} ${dn(N*pct/100,3)}`,`= ${dn(ans,3)} mm`] }; } },
+  costq:{ name:"Costing", gen(){ const m=rnd(4,40)*10, w=pick([5,10,12,15,20]), hr=rnd(2,12), rate=pick([15,18,20,22,25,30]), mk=pick([10,20,25,30,40,50]), cost=m*(1+w/100)+hr*rate, ans=cost*(1+mk/100);
+      return { q:`Materials cost <b>€${m}</b>, with <b>${w}%</b> extra for wastage. Labour is <b>${hr} hours at €${rate}</b> an hour. The price is the cost plus a <b>${mk}%</b> markup. Find the price.`, ans, tol:0.006, unit:"€", steps:[`Materials with wastage: ${m} × ${dn(1+w/100)} = ${euro(m*(1+w/100))}`,`Labour: ${hr} × ${rate} = ${euro(hr*rate)}; cost ${euro(cost)}`,`Price: ${euro(cost)} × ${dn(1+mk/100)} = ${euro(ans)}`] }; } },
+  taxq:{ name:"Income tax", gen(){ const G=rnd(20,110)*1000+pick([0,500]), S=pick([40000,42000,44000]), Cr=pick([3400,3750,4000,4500]), I=txInfo({G,S,Cr}), net=Math.random()<0.5, ans=net?I.net:I.pay;
+      return { q:`Gross income <b>${euro(G,false)}</b>. Cut-off point <b>${euro(S,false)}</b>, standard rate 20%, higher rate 40%, tax credits <b>${euro(Cr,false)}</b>. Find the <b>${net?"net income (ignore other deductions)":"tax payable"}</b>.`, ans, tol:0.006, unit:"€", steps:[`20% × ${euro(I.std,false)} = ${euro(I.tS)}; 40% × ${euro(I.hi,false)} = ${euro(I.tH)}`,`Gross tax ${euro(I.gt)} − credits ${euro(Cr,false)} = ${euro(I.pay)}${I.gt<Cr?" (can't go below 0)":""}`, net? `Net income = ${euro(G,false)} − ${euro(I.pay)} = ${euro(I.net)}` : `Tax payable = ${euro(I.pay)}`] }; } },
+  vatq:{ name:"VAT", gen(){ const r=pick([23,13.5,9]), add=Math.random()<0.5, P=rnd(10,2000)+pick([0,0.5,0.99]), ans=add? P*(1+r/100) : P/(1+r/100);
+      return { q: add? `An item costs <b>${euro(P)}</b> before VAT. Find the price including VAT at <b>${r}%</b>.` : `An item costs <b>${euro(P)}</b> including VAT at <b>${r}%</b>. Find the price before VAT.`, ans, tol:0.006, unit:"€", steps: add? [`Multiplier 1 + ${r}% = ${dn(1+r/100,3)}`,`${euro(P)} × ${dn(1+r/100,3)}`,`= ${euro(ans)}`] : [`The price is ${dn(100+r,1)}% of the price before VAT`,`${euro(P)} ÷ ${dn(1+r/100,3)}`,`= ${euro(ans)}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["Percentage error is found by dividing by the estimate.",0,"Divide by the true value."],
+  ["50 ± 2 allows any value from 48 to 52.",1,"Lower limit 48, upper limit 52."],
+  ["A tolerance of ±5% on 200 g allows 190 g to 210 g.",1,"5% of 200 is 10."],
+  ["Wastage makes a job cost more.",1,"You buy extra material."],
+  ["A 25% markup means profit is 25% of the selling price.",0,"Markup is on cost; that would be the margin."],
+  ["Tax credits are subtracted from gross income.",0,"They're subtracted from gross tax."],
+  ["Income above the cut-off point is taxed at the higher rate.",1,"Only that part."],
+  ["Tax payable can be negative if credits are large.",0,"It stops at 0."],
+  ["Adding 23% VAT is the same as multiplying by 1.23.",1,"100% + 23% = 123%."],
+  ["To remove 23% VAT, multiply by 0.77.",0,"Divide by 1.23."],
+  ["The VAT in a price of €123 (23% included) is €23.",1,"Before VAT €100."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Approximation and error", intro:"",
+    parts:[["a","Estimate 23.7 × 4.18 by rounding each number to the nearest whole number, and find the percentage error, to two decimal places.",6,"24 × 4 = 96 (2); true value 99.066 (2); 3.066 ÷ 99.066 × 100 = 3.09% (2)."],
+      ["b","A rod is 2.5 m ± 0.5%. Find the shortest and longest acceptable lengths.",4,"0.5% of 2.5 = 0.0125 (2); 2.4875 m and 2.5125 m (2)."],
+      ["c","A rectangle is measured as 12.4 cm by 8.6 cm, each to the nearest 0.1 cm. Find the greatest and least possible areas.",6,"Max 12.45 × 8.65 = 107.6925 cm² (3); min 12.35 × 8.55 = 105.5925 cm² (3)."],
+      ["d","Find the percentage error in using 12.4 × 8.6 if the true area is the greatest possible area.",4,"12.4 × 8.6 = 106.64 (1); 1.0525 ÷ 107.6925 × 100 (2) = 0.98% (1)."]] },
+  { title:"Costing", intro:"A carpenter makes 12 tables. Wood costs €85 per table, plus 15% for wastage. Each table takes 6 hours of labour at €28 an hour. Tables are sold at cost plus 25%.",
+    parts:[["a","Find the total cost of the wood, including wastage.",4,"12 × 85 × 1.15 (2) = €1,173 (2)."],
+      ["b","Find the total labour cost.",3,"12 × 6 × 28 (2) = €2,016 (1)."],
+      ["c","Find the selling price of one table.",6,"Total cost €3,189 (2); × 1.25 = €3,986.25 (2); ÷ 12 = €332.19 (2)."],
+      ["d","Find the price of one table including VAT at 23%.",4,"332.1875 × 1.23 (2) = €408.59 (2)."]] },
+  { title:"Income tax", intro:"Aoife earns €58,000 a year. Use a standard rate cut-off point of €44,000, rates of 20% and 40%, and tax credits of €4,000.",
+    parts:[["a","Find her gross tax.",6,"20% × 44,000 = 8,800 (2); 40% × 14,000 = 5,600 (2); €14,400 (2)."],
+      ["b","Find her tax payable.",3,"14,400 − 4,000 = €10,400 (3)."],
+      ["c","She also pays PRSI at 4% of her gross income. Find her net income.",5,"PRSI €2,320 (2); 58,000 − 10,400 − 2,320 (2) = €45,280 (1)."],
+      ["d","After a pay rise her tax payable is €12,000. Find her new gross income.",6,"Gross tax 16,000 (2); 8,800 + 0.4(G − 44,000) = 16,000 (2); G = €62,000 (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Estimates and percentage error","Tolerance limits","Costing with wastage and labour","Income tax and net income","Adding and removing VAT"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Divide by the truth","Percentage error uses the true value.","How far off lab"],["Both limits","Write lower and upper limits.","How far off lab"],["Wastage first","Add wastage to materials before labour.","What a job costs lab"],["Credits off tax","Credits are subtracted from gross tax.","Two rates lab"],["Divide to remove VAT","Never take the rate off the total.","100% plus the rate lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+const setSl = (id, lblId, d, st, key) => { const ctl=$(id).closest(".ctl"); ctl.hidden=!d; if(!d) return; const [l,mi,ma,step,v]=d; if(lblId) $(lblId).textContent=l; Object.assign($(id),{min:mi,max:ma,step}); $(id).value=v; st[key]=v; };
+// Approximation
+const ap = {mode:"tol",L:100,t:2,off:1.5,tv:250,ev:240};
+$("apMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; ap.mode=b.dataset.m; pressGroup([...$("apMode").querySelectorAll("button")],b);
+  if(ap.mode==="tol"){ setSl("apS1","apL1",["Nominal value",50,200,1,ap.L],ap,"L"); setSl("apS2","apL2",["Tolerance ±",0.5,10,0.5,ap.t],ap,"t"); setSl("apS3",null,["",-15,15,0.5,ap.off],ap,"off"); }
+  else { setSl("apS1","apL1",["True value",10,500,1,ap.tv],ap,"tv"); setSl("apS2","apL2",["Estimate",10,500,1,ap.ev],ap,"ev"); setSl("apS3",null,null); } apUpd(); });
+$("apS1").addEventListener("input",e=>{ ap[ap.mode==="tol"?"L":"tv"]=+e.target.value; apUpd(); });
+$("apS2").addEventListener("input",e=>{ ap[ap.mode==="tol"?"t":"ev"]=+e.target.value; apUpd(); });
+slide([["apS3","off"]], ap, ()=>apUpd());
+function apUpd(){ let rows;
+  if(ap.mode==="tol"){ $("apS1o").textContent=ap.L; $("apS2o").textContent=dn(ap.t); $("apS3o").textContent=dn(ap.off); const a=ap.L+ap.off, ok=Math.abs(ap.off)<=ap.t+1e-9;
+    rows=[["Limits",`${dn(ap.L-ap.t)} to ${dn(ap.L+ap.t)}`],["As a percentage",`± ${dn(ap.t/ap.L*100)}% of ${ap.L}`],["Actual value",`${dn(a)}: ${ok?"within tolerance, passes":"outside tolerance, rejected"}`],["Error",`${dn(Math.abs(ap.off))} = ${dn(Math.abs(ap.off)/ap.L*100)}% of nominal`]]; }
+  else { $("apS1o").textContent=ap.tv; $("apS2o").textContent=ap.ev; const e=Math.abs(ap.ev-ap.tv);
+    rows=[["Error",`|${ap.ev} − ${ap.tv}| = ${e}`],["Relative error",`${e} ÷ ${ap.tv} = ${dn(e/ap.tv,4)}`],["Percentage error",`${dn(e/ap.tv*100)}%`],["If you divided by the estimate",`${dn(e/ap.ev*100)}% (wrong)`]]; }
+  setReadout($("apOut"),rows); if(apC) apC.redraw(); }
+// Costing
+const co = {m:240,w:10,h:6,r:22,p:25};
+function coUpd(){ $("coMo").textContent=co.m; $("coWo").textContent=co.w; $("coHo").textContent=dn(co.h); $("coRo").textContent=co.r; $("coPo").textContent=co.p; const I=coInfo(co);
+  setReadout($("coOut"),[["Materials + wastage",`${euro(co.m)} × ${dn(1+co.w/100)} = ${euro(co.m+I.wst)}`],["Labour",`${dn(co.h)} × ${euro(co.r)} = ${euro(I.lab)}`],["Cost",euro(I.cost)],["Selling price",`${euro(I.cost)} × ${dn(1+co.p/100)} = ${euro(I.price)}`],["Profit",`${euro(I.prof)}: ${co.p}% of cost, ${dn(I.price?I.prof/I.price*100:0,1)}% of price`]]); if(coC) coC.redraw(); }
+slide([["coM","m"],["coW","w"],["coH","h"],["coR","r"],["coP","p"]], co, coUpd);
+// Income tax
+const tx = {G:58000,S:44000,Cr:4000};
+function txUpd(){ $("txGo").textContent=tx.G.toLocaleString("en-IE"); $("txSo").textContent=tx.S.toLocaleString("en-IE"); $("txC2o").textContent=tx.Cr.toLocaleString("en-IE"); const I=txInfo(tx);
+  setReadout($("txOut"),[["Standard rate",`20% × ${euro(I.std,false)} = ${euro(I.tS)}`],["Higher rate",`40% × ${euro(I.hi,false)} = ${euro(I.tH)}`],["Gross tax",euro(I.gt)],["Tax payable",`${euro(I.gt)} − ${euro(tx.Cr,false)} = ${euro(I.pay)}${I.gt<tx.Cr?" (stops at 0)":""}`],["Net income",`${euro(I.net)} (before PRSI and USC)`]]); if(txC) txC.redraw(); }
+slide([["txG","G"],["txS","S"],["txC2","Cr"]], tx, txUpd);
+// VAT
+const vt = {mode:"add",ri:0,r:23,P:200};
+btnPick("vtRate", VATS.map(v=>v+"%"), vt, "ri", ()=>{ vt.r=VATS[vt.ri]; vtUpd(); });
+$("vtMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; vt.mode=b.dataset.m; pressGroup([...$("vtMode").querySelectorAll("button")],b); $("vtLP").textContent=vt.mode==="add"?"Price before VAT (€)":"Price including VAT (€)"; vtUpd(); });
+function vtUpd(){ $("vtPo").textContent=vt.P; const r=vt.r/100, ex=vt.mode==="add"?vt.P:vt.P/(1+r), inc=ex*(1+r);
+  const rows=[["Multiplier",`1 + ${vt.r}% = ${dn(1+r,3)}`],["Before VAT",euro(ex)],["VAT",`${vt.r}% × ${euro(ex)} = ${euro(ex*r)}`],["Including VAT",euro(inc)]];
+  if(vt.mode==="rem") rows.push(["Wrong method",`${euro(inc)} − ${vt.r}% = ${euro(inc*(1-r))}: ${euro(ex-inc*(1-r))} too low`]);
+  setReadout($("vtOut"),rows); if(vtC) vtC.redraw(); }
+slide([["vtP","P"]], vt, vtUpd);
+
+/* ================= CREATE CANVASES ================= */
+let apC=null, coC=null, txC=null, vtC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const t=reduce?0.5:(Math.sin(heroT*0.4)+1)/2; drawTX(s.ctx,s.w,s.h,{G:Math.round(25000+70000*t),S:44000,Cr:4000,compact:true}); }, 440);
+apC = makeCanvas($("apC"), 0.42, 220, s => drawAP(s.ctx,s.w,s.h,ap), 360);
+coC = makeCanvas($("coC"), 0.42, 220, s => drawCO(s.ctx,s.w,s.h,co), 360);
+txC = makeCanvas($("txC"), 0.5, 260, s => drawTX(s.ctx,s.w,s.h,tx), 440);
+vtC = makeCanvas($("vtC"), 0.36, 200, s => drawVT(s.ctx,s.w,s.h,vt), 320);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  ap:(s,o)=>drawAP(s.ctx,s.w,s.h,{...o,compact:true}), co:(s,o)=>drawCO(s.ctx,s.w,s.h,{...o,compact:true}), tx:(s,o)=>drawTX(s.ctx,s.w,s.h,{...o,compact:true}), vt:(s,o)=>drawVT(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["vt",{mode:"add",r:23,P:100}], n2:["vt",{mode:"add",r:13.5,P:100}], n3:["vt",{mode:"add",r:9,P:100}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+apUpd(); coUpd(); txUpd(); vtUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

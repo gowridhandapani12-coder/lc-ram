@@ -9,7 +9,7 @@ https://gowridhandapani12-coder.github.io/lc-ram/
 | Folder | Subject | Structure |
 |--------|---------|-----------|
 | `physics/` | Physics | Chapters and sections of *Real World Physics*, 2nd edition (Folens). One page per section. Plan: `physics/COURSE-PLAN.md` |
-| `maths/` | Maths (Higher Level) | Chapters and sections of *Active Maths 4*, 2nd edition, Book 1 (Folens ebook: library.folens.ie/active-maths-4-2ed-book1). 15 chapters, 100 sections in `maths/chapters.json` (read from the ebook menu 2026-12-06). Planned as one page per chapter (`ch<n>-<slug>.html`), sections as topics; the hub lists every chapter and marks unbuilt ones "Coming soon" (`CHAPTER_HUBS` in `tools/site.js`). Templates `tools/templates/m<n>.html`, prefix `lrm<n>-`. Built: Chapters 1–8. Plan: `maths/COURSE-PLAN.md` |
+| `maths/` | Maths (Higher Level) | Chapters and sections of *Active Maths 4*, 2nd edition, Book 1 (Folens ebook: library.folens.ie/active-maths-4-2ed-book1). 15 chapters, 100 sections in `maths/chapters.json` (read from the ebook menu 2026-12-06). Planned as one page per chapter (`ch<n>-<slug>.html`), sections as topics; the hub lists every chapter and marks unbuilt ones "Coming soon" (`CHAPTER_HUBS` in `tools/site.js`). Templates `tools/templates/m<n>.html`, prefix `lrm<n>-`. Built: Chapters 1–9. Plan: `maths/COURSE-PLAN.md` |
 | `applied-maths/` | Applied Maths | Chapters of the user's Applied Maths textbook (titles given by the user). One page per chapter, sections as topics. Plan: `applied-maths/COURSE-PLAN.md` |
 
 ## Source material and copyright

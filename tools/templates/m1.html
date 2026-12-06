@@ -1,0 +1,655 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:1@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 1</span>
+          <h1 style="margin-top:12px">Algebra I.<br>Expand, factorise,<br><em>simplify.</em></h1>
+          <p class="lede">Algebra is the toolkit every other chapter uses. Multiply out brackets, factorise them back, add and cancel algebraic fractions, expand (a + b)ⁿ with Pascal's triangle and divide one polynomial by another. Each section has a lab where you can see the algebra happen.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated Pascal's triangle with one row highlighted"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/6</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Six sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 1 (Algebra I) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Next: Chapter 2 Algebra II.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the numbers and watch the algebra update.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="expr">
+        <div class="labhead"><span class="pill t">Area model</span><p class="goal">(ax + b)(cx + d) is the area of a rectangle with those side lengths. Split each side in two and you get four smaller rectangles: those are the four terms of the expansion. Negative parts are shaded red. The check at the bottom shows both sides give the same number for any x.</p></div>
+        <div class="panel sim">
+          <canvas id="exC" aria-label="Area model rectangle split into four parts showing the terms of the expansion"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="exA">a <output id="exAo">2</output></label><input type="range" id="exA" min="1" max="4" step="1" value="2"></div>
+            <div class="ctl"><label for="exB">b <output id="exBo">3</output></label><input type="range" id="exB" min="-6" max="6" step="1" value="3"></div>
+            <div class="ctl"><label for="exCc">c <output id="exCo">1</output></label><input type="range" id="exCc" min="1" max="4" step="1" value="1"></div>
+            <div class="ctl"><label for="exD">d <output id="exDo">−2</output></label><input type="range" id="exD" min="-6" max="6" step="1" value="-2"></div>
+            <div class="ctl"><label for="exX">Check at x = <output id="exXo">4</output></label><input type="range" id="exX" min="-5" max="5" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="exOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make d = −b with a = c. What happens to the x terms?</div><div class="try"><b>2</b>Set b = d. Compare with (ax + b)² = a²x² + 2abx + b².</div><div class="try"><b>3</b>Try several values of x. Do both sides always agree?</div></div>
+      </div>
+
+      <div class="lab" data-lab="factor" hidden>
+        <div class="labhead"><span class="pill t">Factor finder</span><p class="goal">To factorise ax² + bx + c, look for two numbers that multiply to ac and add to b. The lab lists the factor pairs of ac and finds the right one. The graph shows the payoff: each factor (px + q) gives a root x = −q ÷ p where the curve crosses the x-axis.</p></div>
+        <div class="panel sim">
+          <canvas id="faC" aria-label="Graph of the quadratic with its roots marked"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="faA">a <output id="faAo">2</output></label><input type="range" id="faA" min="1" max="4" step="1" value="2"></div>
+            <div class="ctl"><label for="faB">b <output id="faBo">5</output></label><input type="range" id="faB" min="-12" max="12" step="1" value="5"></div>
+            <div class="ctl"><label for="faCc">c <output id="faCo">−3</output></label><input type="range" id="faCc" min="-20" max="20" step="1" value="-3"></div>
+          </div>
+          <div class="readout" id="faOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Set a = 1, b = 0, c = −9. Which special factorisation is this?</div><div class="try"><b>2</b>Find a, b, c that don't factorise. What does the graph show?</div><div class="try"><b>3</b>Set c = 0. What is always a factor?</div></div>
+      </div>
+
+      <div class="lab" data-lab="fracadd" hidden>
+        <div class="labhead"><span class="pill t">Common denominator</span><p class="goal">To add or subtract a ÷ (x + p) and b ÷ (x + q), multiply each top by the other bottom and put everything over (x + p)(x + q). The graph draws the original expression and the single fraction on top of each other: they are the same curve. Move the probe to check one value.</p></div>
+        <div class="panel sim">
+          <canvas id="adC" aria-label="Graph of the two-fraction expression and the single combined fraction lying on top of each other"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="adA">a <output id="adAo">3</output></label><input type="range" id="adA" min="1" max="6" step="1" value="3"></div>
+            <div class="ctl"><label for="adP">p <output id="adPo">1</output></label><input type="range" id="adP" min="-5" max="5" step="1" value="1"></div>
+            <div class="ctl"><label for="adB">b <output id="adBo">2</output></label><input type="range" id="adB" min="1" max="6" step="1" value="2"></div>
+            <div class="ctl"><label for="adQ">q <output id="adQo">−2</output></label><input type="range" id="adQ" min="-5" max="5" step="1" value="-2"></div>
+            <div class="ctl"><span class="lbl">Operation</span><div class="btns" id="adOp"><button data-o="1" aria-pressed="true">Add</button><button data-o="-1" aria-pressed="false">Subtract</button></div></div>
+            <div class="ctl"><label for="adX">Probe x = <output id="adXo">3</output></label><input type="range" id="adX" min="-7" max="7" step="0.5" value="3"></div>
+          </div>
+          <div class="readout" id="adOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where does the graph shoot off to infinity? Why there?</div><div class="try"><b>2</b>Make the top of the single fraction a constant (no x term). Which a and b do that?</div><div class="try"><b>3</b>Set p = q. Why does the lab refuse?</div></div>
+      </div>
+
+      <div class="lab" data-lab="fracmul" hidden>
+        <div class="labhead"><span class="pill t">Cancel it</span><p class="goal">Multiplying or dividing algebraic fractions takes three steps: factorise everything, flip the second fraction if you're dividing, then cancel factors that appear on both the top and the bottom. Step through a problem, then get a new one.</p></div>
+        <div class="panel sim">
+          <canvas id="cmC" aria-label="Algebraic fractions shown as factor tiles, with cancelled factors crossed out"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Operation</span><div class="btns" id="cmOp"><button data-o="m" aria-pressed="true">Multiply</button><button data-o="d" aria-pressed="false">Divide</button></div></div>
+            <div class="ctl"><span class="lbl">Step</span><div class="btns"><button id="cmBack">← Back</button><button class="primary" id="cmStep">Next step →</button><button id="cmNew">New problem</button></div></div>
+          </div>
+          <div class="readout" id="cmOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Before pressing Next, factorise each quadratic on paper.</div><div class="try"><b>2</b>Why can't you cancel the x in (x + 3) ÷ (x + 5)?</div><div class="try"><b>3</b>Check your answer by putting x = 10 into the question and into the answer.</div></div>
+      </div>
+
+      <div class="lab" data-lab="binom" hidden>
+        <div class="labhead"><span class="pill t">Pascal's triangle</span><p class="goal">The coefficients of (a + bx)ⁿ come from row n of Pascal's triangle, multiplied by powers of a and b. The general term is T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ (bx)ʳ. Choose n, a and b, then slide r to pick out any term.</p></div>
+        <div class="panel sim">
+          <canvas id="biC" aria-label="Pascal's triangle with row n and the chosen entry highlighted"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="biN">n <output id="biNo">5</output></label><input type="range" id="biN" min="1" max="10" step="1" value="5"></div>
+            <div class="ctl"><label for="biA">a <output id="biAo">2</output></label><input type="range" id="biA" min="-3" max="3" step="1" value="2"></div>
+            <div class="ctl"><label for="biB">b <output id="biBo">1</output></label><input type="range" id="biB" min="-3" max="3" step="1" value="1"></div>
+            <div class="ctl"><label for="biR">r <output id="biRo">2</output></label><input type="range" id="biR" min="0" max="5" step="1" value="2"></div>
+          </div>
+          <div class="readout" id="biOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Add the numbers in row n. What do you get?</div><div class="try"><b>2</b>Set b = −1. Which terms change sign?</div><div class="try"><b>3</b>Find the term with x³ in (2 + x)⁵ before you move the slider.</div></div>
+      </div>
+
+      <div class="lab" data-lab="longdiv" hidden>
+        <div class="labhead"><span class="pill t">Divide and check</span><p class="goal">Divide f(x) = x³ + px² + qx + s by (x − k). The working shows each step of the long division. The graph shows a shortcut: the remainder always equals f(k). When the remainder is 0, (x − k) is a factor and the curve crosses the x-axis at x = k.</p></div>
+        <div class="panel sim">
+          <canvas id="ldC" aria-label="Graph of the cubic with the point at x = k marked; its height is the remainder"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="ldP">p <output id="ldPo">−2</output></label><input type="range" id="ldP" min="-9" max="9" step="1" value="-2"></div>
+            <div class="ctl"><label for="ldQ">q <output id="ldQo">−5</output></label><input type="range" id="ldQ" min="-12" max="12" step="1" value="-5"></div>
+            <div class="ctl"><label for="ldS">s <output id="ldSo">6</output></label><input type="range" id="ldS" min="-20" max="20" step="1" value="6"></div>
+            <div class="ctl"><label for="ldK">k <output id="ldKo">2</output></label><input type="range" id="ldK" min="-4" max="4" step="1" value="2"></div>
+          </div>
+          <div class="readout" id="ldOut"></div>
+          <ol id="ldSteps" style="margin:10px 0 0;padding-left:1.4em;display:grid;gap:4px;font-size:.92rem"></ol>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>With p = −2, q = −5, s = 6, find every k that gives remainder 0.</div><div class="try"><b>2</b>Check that the remainder equals f(k) by working out f(k) yourself.</div><div class="try"><b>3</b>Use the factors you found to write f(x) as three brackets.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Algebra I"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Two checklists</h2></div><p>Use these in order every time.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Three area models</p><h2>Brackets as rectangles</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="m1"></canvas><h3>(x + 2)(x + 3)</h3><p>= x² + 5x + 6</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="m2"></canvas><h3>(x + 3)(x − 3)</h3><p>= x² − 9: the x terms cancel.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="m3"></canvas><h3>(2x + 1)(x + 4)</h3><p>= 2x² + 9x + 4</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Row 6 of Pascal's triangle</p><h2>The coefficients of (1 + x)⁶</h2></div><p>⁶C<sub>r</sub> for r = 0 to 6.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Algebra around you</p><h2>Where you'll use it</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Algebra I</h3>
+          <ol class="tips">
+            <li>Factorise in order: <b>common factor first</b>, then difference of two squares, then trinomial, then grouping.</li>
+            <li>"Factorise fully" means keep going until no bracket factorises any further.</li>
+            <li>Watch the signs when you subtract fractions: put the second top in brackets, then multiply out.</li>
+            <li>Only cancel <b>factors</b> (whole brackets), never single terms inside a sum.</li>
+            <li>Dividing by a fraction: flip it and multiply.</li>
+            <li>For a term in (a + bx)ⁿ, write T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ(bx)ʳ and include the sign of b.</li>
+            <li>Check an expansion or simplification by substituting a number such as x = 2 into both forms.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in algebra questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Algebra numbers</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Algebra I on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Square of a sum</span><span class="big">(a + b)² = a² + 2ab + b²</span></div>
+        <div class="panel fcell"><span class="pill">Square of a difference</span><span class="big">(a − b)² = a² − 2ab + b²</span></div>
+        <div class="panel fcell"><span class="pill">Difference of two squares</span><span class="big">a² − b² = (a − b)(a + b)</span></div>
+        <div class="panel fcell"><span class="pill">Sum of two cubes</span><span class="big">a³ + b³ = (a + b)(a² − ab + b²)</span></div>
+        <div class="panel fcell"><span class="pill">Difference of two cubes</span><span class="big">a³ − b³ = (a − b)(a² + ab + b²)</span></div>
+        <div class="panel fcell"><span class="pill">Trinomial ax² + bx + c</span><span class="big">find m, n: mn = ac, m + n = b</span><dl><dt>Then</dt><dd>split bx = mx + nx and group</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Adding fractions</span><span class="big">a/b + c/d = (ad + bc) ÷ bd</span></div>
+        <div class="panel fcell"><span class="pill">Multiplying and dividing</span><span class="big">a/b × c/d = ac ÷ bd · a/b ÷ c/d = a/b × d/c</span></div>
+        <div class="panel fcell"><span class="pill">Binomial theorem</span><span class="big">(a + b)ⁿ = Σ ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ</span><dl><dt>General term</dt><dd>T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ</dd><dt>ⁿC<sub>r</sub></dt><dd>n! ÷ (r!(n − r)!)</dd></dl></div>
+        <div class="panel fcell"><span class="pill a">Remainder theorem</span><span class="big">f(x) ÷ (x − k) leaves remainder f(k)</span><dl><dt>Factor</dt><dd>f(k) = 0 ⇔ (x − k) is a factor</dd></dl></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 1 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  expr:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/>',
+  factor:'<path d="M4 6h7v7H4zM13 6h7M13 13h7"/><path d="M4 18h16"/>',
+  fracadd:'<path d="M4 12h6M7 6v3M7 15v3M14 12h6M17 9v6"/>',
+  fracmul:'<path d="M4 12h16"/><path d="M7 4l4 5M11 4L7 9M13 15l4 5M17 15l-4 5"/>',
+  binom:'<circle cx="12" cy="4" r="1.6"/><circle cx="8" cy="11" r="1.6"/><circle cx="16" cy="11" r="1.6"/><circle cx="4" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/>',
+  longdiv:'<path d="M8 8h12M8 8c0 6-2 10-4 12M11 13h7M11 18h4"/>',
+  sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  euro:'<path d="M17 6a7 7 0 100 12M4 10h9M4 14h9"/>',
+  atom:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"expr", name:"Expressions", short:"Simplify, evaluate and multiply out brackets.", tint:"var(--blush)"},
+  {id:"factor", name:"Factorising", short:"Common factors, difference of squares, trinomials, grouping, cubes.", tint:"var(--apricot)"},
+  {id:"fracadd", name:"Algebraic fractions I: + and −", short:"Common denominator, then simplify the top.", tint:"var(--sage)"},
+  {id:"fracmul", name:"Algebraic fractions II: × and ÷", short:"Factorise, flip for ÷, cancel common factors.", tint:"var(--cream)"},
+  {id:"binom", name:"Binomial expansions", short:"(a + b)ⁿ with Pascal's triangle and the general term.", tint:"var(--blush)"},
+  {id:"longdiv", name:"Long division in algebra", short:"Divide polynomials; the remainder is f(k).", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["expr","simplify and evaluate expressions and multiply out brackets"],
+  ["factor","factorise using common factors, difference of two squares, trinomials, grouping and cubes"],
+  ["fracadd","add and subtract algebraic fractions and simplify the result"],
+  ["fracmul","multiply and divide algebraic fractions by factorising and cancelling"],
+  ["binom","expand (a + b)ⁿ and find any term using ⁿC<sub>r</sub>"],
+  ["longdiv","divide one polynomial by another and use the remainder"],
+];
+const LO_HEAD = {expr:"1.1",factor:"1.2",fracadd:"1.3",fracmul:"1.4",binom:"1.5",longdiv:"1.6"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Variable","","A letter that stands for a number that can change.","expr"],
+  ["Constant","","A fixed number, such as 7 in 3x + 7.","expr"],
+  ["Term","","A number, a letter, or numbers and letters multiplied together; terms are separated by + and − signs.","expr"],
+  ["Like terms","","Terms with exactly the same letters and powers, such as 3x² and −5x²; only like terms can be added.","expr"],
+  ["Coefficient","","The number in front of a letter: in −4x³ the coefficient is −4.","expr"],
+  ["Expression","","A collection of terms with no equals sign, such as 2x² − 3x + 1.","expr"],
+  ["Evaluate","","Find the value of an expression by substituting numbers for the letters.","expr"],
+  ["Expand","multiply out","Remove brackets by multiplying every term inside by every term outside.","expr"],
+  ["Polynomial","","An expression made of terms with whole-number powers of x, such as x³ − 2x + 5.","expr"],
+  ["Degree","","The highest power of x in a polynomial: x³ − 2x + 5 has degree 3.","expr"],
+  ["Factor","","Something that divides exactly into an expression; (x + 2) is a factor of x² + 5x + 6.","factor"],
+  ["Factorise","","Write an expression as a product of factors; the reverse of expanding.","factor"],
+  ["Highest common factor","HCF","The largest expression that divides every term, taken out first.","factor"],
+  ["Difference of two squares","DOTS","a² − b² = (a − b)(a + b).","factor"],
+  ["Trinomial","quadratic","An expression with three terms, such as ax² + bx + c.","factor"],
+  ["Grouping","","Factorising four terms in pairs, then taking out the common bracket.","factor"],
+  ["Sum of two cubes","","a³ + b³ = (a + b)(a² − ab + b²).","factor"],
+  ["Difference of two cubes","","a³ − b³ = (a − b)(a² + ab + b²).","factor"],
+  ["Factorise fully","","Keep factorising until no factor can be broken down further.","factor"],
+  ["Algebraic fraction","","A fraction with algebra in the top, the bottom or both, such as 3 ÷ (x + 1).","fracadd"],
+  ["Numerator","","The top of a fraction.","fracadd"],
+  ["Denominator","","The bottom of a fraction.","fracadd"],
+  ["Lowest common denominator","LCD","The simplest expression that every denominator divides into.","fracadd"],
+  ["Undefined","","A fraction has no value where its denominator is 0, e.g. 1 ÷ (x − 2) at x = 2.","fracadd"],
+  ["Cancel","","Divide the top and bottom by the same non-zero factor.","fracmul"],
+  ["Reciprocal","","A fraction flipped over: the reciprocal of a ÷ b is b ÷ a.","fracmul"],
+  ["Simplest form","","A fraction where the top and bottom have no common factor.","fracmul"],
+  ["Binomial","","An expression with two terms, such as a + bx.","binom"],
+  ["Pascal's triangle","","A triangle of numbers where each entry is the sum of the two above; row n gives the coefficients of (a + b)ⁿ.","binom"],
+  ["Factorial","n!","n! = n × (n − 1) × … × 2 × 1, with 0! = 1.","binom"],
+  ["Choose","ⁿCᵣ","ⁿC<sub>r</sub> = n! ÷ (r!(n − r)!), the number of ways to choose r things from n; the binomial coefficients.","binom"],
+  ["General term","Tᵣ₊₁","T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ, the (r + 1)th term of (a + b)ⁿ.","binom"],
+  ["Binomial theorem","","(a + b)ⁿ = Σ ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ, summed from r = 0 to n.","binom"],
+  ["Dividend","","The polynomial being divided.","longdiv"],
+  ["Divisor","","The polynomial you divide by, such as x − 2.","longdiv"],
+  ["Quotient","","The result of the division.","longdiv"],
+  ["Remainder","","What is left over; when dividing by (x − k) it equals f(k).","longdiv"],
+  ["Remainder theorem","","When f(x) is divided by (x − k), the remainder is f(k).","longdiv"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["difference of two squares","Difference of two squares"],["like terms","Like terms"],["coefficient","Coefficient"],["general term","General term"],["remainder","Remainder"],["denominator","Denominator"],["factorise","Factorise"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+// Algebra formatting
+const SUP = {2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸",9:"⁹",10:"¹⁰"};
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+function poly(cs, v="x"){ const n=cs.length-1; let s=""; cs.forEach((c,i)=>{ const p=n-i; if(!c) return; const ac=Math.abs(c), body=(ac===1&&p>0?"":ac)+(p>0? v+(p>1?SUP[p]:"") : ""); s += s? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; }
+const br = k => k===0? "x" : `(x ${k<0?"−":"+"} ${Math.abs(k)})`;
+const brl = (a,b) => `(${poly([a,b])})`;
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const nCr = (n,r) => { if(r<0||r>n) return 0; let x=1; for(let i=1;i<=r;i++) x=x*(n-r+i)/i; return Math.round(x); };
+// Factorise ax² + bx + c over the integers: returns {g,p,q,r,s} with g(px + q)(rx + s), or null
+function factorQuad(a,b,c){ if(!a) return null; const g=gcd(gcd(a,b),c)||1, A=a/g, B=b/g, Cc=c/g;
+  if(Cc===0) return {g,p:1,q:0,r:A,s:B};
+  for(let p=1;p<=A;p++){ if(A%p) continue; const r=A/p;
+    for(let q=-Math.abs(Cc);q<=Math.abs(Cc);q++){ if(q===0||Cc%q) continue; const s=Cc/q; if(p*s+q*r===B) return {g,p,q,r,s}; } }
+  return null; }
+function fqText(f){ if(!f) return null; const lin=(p,q)=> p===1&&q===0? "x" : `(${poly([p,q])})`; return (f.g!==1?mn(f.g):"")+lin(f.p,f.q)+lin(f.r,f.s); }
+// Area model (ax + b)(cx + d)
+function drawArea(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, X=3, pad=cp?26:44;
+  const W1=o.a*X, W2=Math.abs(o.b), H1=o.c*X, H2=Math.abs(o.d), s=Math.min((w-pad-12)/(W1+W2||1),(h-pad-12)/(H1+H2||1)), x0=pad+((w-pad-12)-(W1+W2)*s)/2, y0=pad;
+  const cells=[[0,0,W1,H1,o.a*o.c,2],[W1,0,W2,H1,o.b*o.c,1],[0,H1,W1,H2,o.a*o.d,1],[W1,H1,W2,H2,o.b*o.d,0]];
+  const fills=[C.cream||C["surface-2"],C.sage,C.apricot];
+  cells.forEach(([cx,cy,cw,ch,k,pw],i)=>{ if(cw<=0||ch<=0) return; const neg=k<0; rr(ctx,x0+cx*s,y0+cy*s,cw*s,ch*s,cp?3:5); ctx.save(); ctx.fillStyle=neg?C.bad:[C.blush,C.apricot,C.apricot,C.sage][i]; ctx.globalAlpha=neg?0.35:0.45; ctx.fill(); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=cp?1:1.5; ctx.stroke();
+    const lbl=poly(pw===2?[k,0,0]:pw===1?[k,0]:[k]); if(cw*s>18&&ch*s>14) text(ctx,lbl,x0+(cx+cw/2)*s,y0+(cy+ch/2)*s+4,C.ink,F(cp?10:14,800),"center"); });
+  const f=cp?9:12; text(ctx,poly([o.a,0]),x0+W1*s/2,y0-6,C.muted,F(f,800),"center"); if(W2) text(ctx,mn(o.b),x0+(W1+W2/2)*s,y0-6,o.b<0?C.bad:C.muted,F(f,800),"center");
+  text(ctx,poly([o.c,0]),x0-6,y0+H1*s/2+4,C.muted,F(f,800),"right"); if(H2) text(ctx,mn(o.d),x0-6,y0+(H1+H2/2)*s+4,o.d<0?C.bad:C.muted,F(f,800),"right"); }
+// Quadratic graph with roots
+function drawQuad(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const f=x=>o.a*x*x+o.b*x+o.c, xv=-o.b/(2*o.a), fv=f(xv), span=Math.max(16,Math.abs(fv)*1.5);
+  const y0=Math.min(fv,0)-span*0.12, y1=y0+span*1.3, cp=o.compact||w<440, fr=frame(ctx,w,h,{x0:-8,x1:8,y0,y1,xl:"x",yl:"y",compact:cp,xt:2});
+  curve(ctx,f,-8,8,fr.X,fr.Y,C.terra,cp?2:3,null,[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B]);
+  const d=o.b*o.b-4*o.a*o.c; if(d>=0){ [(-o.b-Math.sqrt(d))/(2*o.a),(-o.b+Math.sqrt(d))/(2*o.a)].forEach(r=>{ if(r>=-8&&r<=8){ circle(ctx,fr.X(r),fr.Y(0),cp?4:6,C.good,C.ink,1.5); if(!cp) text(ctx,"x = "+nf(r,2).replace("-","−"),fr.X(r),fr.Y(0)-12,C.ink,F(11,800),"center"); } }); } }
+// Graph that breaks at vertical asymptotes
+function plotBreak(ctx,f,fr,x0,x1,col,lw,ylim,dash){ ctx.save(); ctx.beginPath(); ctx.rect(fr.L,fr.T,fr.X(x1)-fr.L,fr.Y(-ylim)-fr.T); ctx.clip(); ctx.strokeStyle=col; ctx.lineWidth=lw; if(dash) ctx.setLineDash(dash); ctx.beginPath(); let pen=false, prev=null;
+  for(let i=0;i<=600;i++){ const x=x0+(x1-x0)*i/600, y=f(x); if(!Number.isFinite(y)||Math.abs(y)>ylim*3||(prev!=null&&Math.abs(y-prev)>ylim)){ pen=false; prev=Number.isFinite(y)?y:null; continue; } if(pen) ctx.lineTo(fr.X(x),fr.Y(y)); else { ctx.moveTo(fr.X(x),fr.Y(y)); pen=true; } prev=y; }
+  ctx.stroke(); ctx.restore(); }
+const fracF = o => x => o.a/(x+o.p) + o.op*o.b/(x+o.q);
+const fracOne = o => { const A=o.a+o.op*o.b, B=o.a*o.q+o.op*o.b*o.p; return {A,B,f:x=>(A*x+B)/((x+o.p)*(x+o.q))}; };
+function drawFrac(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, fr=frame(ctx,w,h,{x0:-8,x1:8,y0:-8,y1:8,xl:"x",yl:"y",compact:cp,xt:2,yt:2});
+  [-o.p,-o.q].forEach(v=>line(ctx,fr.X(v),fr.T,fr.X(v),h-fr.B,C.muted,1.2,[5,4]));
+  plotBreak(ctx,fracF(o),fr,-8,8,C.sage,cp?5:8,8); plotBreak(ctx,fracOne(o).f,fr,-8,8,C.terra,cp?1.8:2.5,8,[6,5]);
+  if(o.x!=null){ const y=fracF(o)(o.x); if(Number.isFinite(y)&&Math.abs(y)<=8) circle(ctx,fr.X(o.x),fr.Y(y),cp?4:7,C.apricot,C.ink,1.5); } }
+// Cancel tiles
+function cancelState(pb,step){ let n2=pb.n2, d2=pb.d2; if(pb.op==="d"&&step>=1){ [n2,d2]=[d2,n2]; }
+  const N=[...pb.n1.map(v=>({v,f:0})),...n2.map(v=>({v,f:1}))], D=[...pb.d1.map(v=>({v,f:0})),...d2.map(v=>({v,f:1}))];
+  if(step>=2) N.forEach(t=>{ const m=D.find(d=>!d.x&&d.v===t.v); if(m){ m.x=true; t.x=true; } });
+  return {N,D,flip:pb.op==="d"&&step>=1}; }
+const expandList = L => L.reduce((acc,k)=>{ const out=new Array(acc.length+1).fill(0); acc.forEach((c,i)=>{ out[i]+=c; out[i+1]+=c*k; }); return out; },[1]);
+function drawCancel(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, pb=o.pb, st=cancelState(pb,o.step), fs=cp?12:22, th=cp?26:46, gap=cp?4:10;
+  ctx.font=F(fs,800); const tile=s=>ctx.measureText(s).width+(cp?10:18);
+  const groups=[0,1].map(fi=>({n:st.N.filter(t=>t.f===fi), d:st.D.filter(t=>t.f===fi)}));
+  const label=list=> o.step===0? [{s:poly(expandList(list.map(t=>t.v))),x:false}] : list.map(t=>({s:br(t.v),x:t.x}));
+  const rows=groups.map(g=>({n:label(g.n),d:label(g.d)})), wid=r=>Math.max(...[r.n,r.d].map(L=>L.reduce((a,t)=>a+tile(t.s)+gap,-gap)));
+  const opW=cp?28:46, total=wid(rows[0])+opW+wid(rows[1]); let x=(w-total)/2; const cy=h/2;
+  rows.forEach((r,ri)=>{ const W=wid(r);
+    [[r.n,cy-th-6],[r.d,cy+6]].forEach(([L,y])=>{ let lw=L.reduce((a,t)=>a+tile(t.s)+gap,-gap), xx=x+(W-lw)/2;
+      L.forEach(t=>{ const tw=tile(t.s); rr(ctx,xx,y,tw,th,cp?6:9); ctx.save(); ctx.globalAlpha=t.x?0.25:0.45; ctx.fillStyle=ri?C.sage:C.apricot; ctx.fill(); ctx.restore(); ctx.strokeStyle=ri?C.olive:C.terra; ctx.lineWidth=cp?1.2:2; ctx.stroke();
+        text(ctx,t.s,xx+tw/2,y+th/2+fs*0.36,t.x?C.muted:C.ink,F(fs,800),"center"); if(t.x){ line(ctx,xx+4,y+th-4,xx+tw-4,y+4,C.bad,cp?2:3); } xx+=tw+gap; }); });
+    line(ctx,x,cy,x+W,cy,C.ink,cp?1.5:2.5); x+=W;
+    if(ri===0){ text(ctx,(pb.op==="d"&&!st.flip)?"÷":"×",x+opW/2,cy+fs*0.4,C.terra,F(fs+6,800),"center"); x+=opW; } }); }
+// Pascal's triangle
+function drawPascal(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, N=Math.max(o.n,o.minRows||0), rh=Math.min((h-16)/(N+1), cp?22:34), cw=Math.min((w-16)/(N+1), rh*1.9), top=(h-rh*(N+1))/2;
+  for(let row=0;row<=N;row++) for(let k=0;k<=row;k++){ const cx=w/2+(k-row/2)*cw, cy=top+row*rh+rh/2, on=row===o.n, hit=on&&k===o.r, v=nCr(row,k);
+    rr(ctx,cx-cw*0.46,cy-rh*0.42,cw*0.92,rh*0.84,cp?4:7); if(on&&!hit){ ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle=C.apricot; ctx.fill(); ctx.restore(); } else { ctx.fillStyle=hit?C.terra:C["surface-2"]; ctx.fill(); }
+    const fs=Math.max(7,Math.min(rh*0.42, cw*0.9/Math.max(1,String(v).length)*1.5)); text(ctx,String(v),cx,cy+fs*0.36,hit?C["on-accent"]:C.ink,F(fs,800),"center"); } }
+// Cubic and the remainder f(k)
+const cubicF = o => x => ((x+o.p)*x+o.q)*x+o.s;
+function drawDiv(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const f=cubicF(o); let lo=Infinity, hi=-Infinity; for(let x=-5;x<=5;x+=0.05){ const y=f(x); lo=Math.min(lo,y); hi=Math.max(hi,y); }
+  lo=Math.max(lo,-60); hi=Math.min(hi,60); if(hi-lo<12){ const m=(hi+lo)/2; lo=m-6; hi=m+6; } lo=Math.min(lo,f(o.k),-2); hi=Math.max(hi,f(o.k),2);
+  const cp=o.compact||w<440, fr=frame(ctx,w,h,{x0:-5,x1:5,y0:lo-(hi-lo)*0.06,y1:hi+(hi-lo)*0.08,xl:"x",yl:"f(x)",compact:cp,xt:1});
+  curve(ctx,f,-5,5,fr.X,fr.Y,C.terra,cp?2:3,null,[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B]);
+  const R=f(o.k); line(ctx,fr.X(o.k),fr.Y(0),fr.X(o.k),fr.Y(R),C.sage,cp?1.5:2.5,[5,4]); circle(ctx,fr.X(o.k),fr.Y(R),cp?4:7,R===0?C.good:C.apricot,C.ink,1.5);
+  if(!cp) text(ctx,`f(${mn(o.k)}) = ${mn(R)}`,fr.X(o.k)+10,fr.Y(R)+(R>=0?-8:16),C.ink,F(12,800),"left"); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  expr:{ vis:[["area",{a:2,b:3,c:1,d:-2}]], cap:"(2x + 3)(x − 2): four rectangles give 2x² − 4x + 3x − 6 = 2x² − x − 6.",
+    keys:[["+","Only like terms can be added: 3x² + 5x² = 8x², but 3x² + 5x stays as it is."],["×","Expanding: multiply every term in one bracket by every term in the other."],["=","Check an expansion by putting a number (like x = 2) into both forms."]],
+    f:"(a + b)² = a² + 2ab + b²", mistake:"Writing (a + b)² = a² + b². The middle term 2ab is missing." },
+  factor:{ vis:[["quad",{a:2,b:5,c:-3}]], cap:"2x² + 5x − 3 = (2x − 1)(x + 3): roots at x = ½ and x = −3.",
+    keys:[["1","Take out the highest common factor first."],["2","Two terms? Try difference of two squares (or of cubes). Three terms? Trinomial. Four terms? Grouping."],["ac","Trinomial: find two numbers that multiply to ac and add to b, then split the middle term."]],
+    f:"a² − b² = (a − b)(a + b)", mistake:"Stopping too early: 2x² − 8 = 2(x² − 4) isn't finished. It's 2(x − 2)(x + 2)." },
+  fracadd:{ vis:[["frac",{a:3,p:1,b:2,q:-2,op:1}]], cap:"3 ÷ (x + 1) + 2 ÷ (x − 2) and (5x − 4) ÷ ((x + 1)(x − 2)) draw the same curve.",
+    keys:[["LCD","Put everything over the lowest common denominator."],["×","Multiply each numerator by what its denominator was missing."],["( )","Subtracting? Put the second numerator in brackets so the minus applies to all of it."]],
+    f:"a/b + c/d = (ad + bc) ÷ bd", mistake:"Adding tops and bottoms: 1/x + 1/y is not 2/(x + y)." },
+  fracmul:{ vis:[["cancel",{pb:{op:"m",n1:[2,3],d1:[3,-3],n2:[-3],d2:[2]},step:2}]], cap:"(x² + 5x + 6)/(x² − 9) × (x − 3)/(x + 2) = 1: every factor cancels.",
+    keys:[["1","Factorise every top and bottom first."],["÷","Dividing? Flip the second fraction and multiply."],["✗","Cancel whole factors that appear on the top and the bottom."]],
+    f:"a/b ÷ c/d = a/b × d/c", mistake:"Cancelling terms, not factors: (x + 3) ÷ (x + 5) does not simplify to 3/5." },
+  binom:{ vis:[["pascal",{n:5,r:2}]], cap:"Row 5: 1, 5, 10, 10, 5, 1. So (a + b)⁵ = a⁵ + 5a⁴b + 10a³b² + 10a²b³ + 5ab⁴ + b⁵.",
+    keys:[["△","Each number in Pascal's triangle is the sum of the two above it."],["ⁿCᵣ","Row n holds ⁿC<sub>0</sub>, ⁿC<sub>1</sub>, …, ⁿC<sub>n</sub>."],["T","General term: T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ. The powers always add to n."]],
+    f:"T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ", mistake:"Forgetting to raise the number too: in (2x)³ the term is 8x³, not 2x³." },
+  longdiv:{ vis:[["div",{p:-2,q:-5,s:6,k:1}]], cap:"x³ − 2x² − 5x + 6 at x = 1 is 0, so (x − 1) is a factor.",
+    keys:[["÷","Divide the leading terms, multiply back, subtract, bring down. Repeat."],["0x","Write any missing power with a 0 coefficient, e.g. x³ + 0x² − 4x + 1."],["f(k)","The remainder on dividing by (x − k) is f(k). If it's 0, (x − k) is a factor."]],
+    f:"remainder = f(k)", mistake:"Mixing up signs: dividing by (x + 2) means k = −2, so the remainder is f(−2)." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["factor","Factorising checklist","var(--apricot)",["1. Highest common factor out","2. Two terms: a² − b² or a³ ± b³","3. Three terms: ac method","4. Four terms: grouping","5. Check: can any bracket factorise again?"]],
+  ["fracadd","Fractions checklist","var(--sage)",["Factorise every top and bottom","+ or −: common denominator","× : multiply, then cancel","÷ : flip the second, then ×","Note values of x that make a bottom 0"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [0,1,2,3,4,5,6].map(r=>{ const v=nCr(6,r); return `<div class="barrow"><span><b>⁶C<sub>${r}</sub></b></span><div class="track"><i style="width:${(v/20*100).toFixed(1)}%;background:var(--${["sage","apricot","terra","terra","terra","apricot","sage"][r]})"></i></div><span class="v">${v}</span></div>`; }).join("") + `<p class="result">Symmetric: ⁶C<sub>r</sub> = ⁶C<sub>6−r</sub>. They add to 2⁶ = 64.</p>`;
+const AROUND = [
+  ["sheet","Spreadsheets","Every formula in a spreadsheet cell is an algebraic expression evaluated for the numbers you type in.",[["Evaluate","neutral"]],"var(--blush)"],
+  ["atom","Physics formulas","Rearranging and simplifying expressions such as ½mv² or 1/u + 1/v uses exactly these skills.",[["Fractions","real"]],"var(--apricot)"],
+  ["euro","Money","Compound interest (1 + i)ⁿ is a binomial; expanding it shows where 'interest on interest' comes from.",[["Binomial","neutral"]],"var(--sage)"],
+  ["code","Computers","Computers divide polynomials to check data for errors (CRC codes) on every download.",[["Division","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"expr",label:"Expressions",col:"var(--blush)",leaves:[["Like terms","Same letters and powers."],["Expand","Every term × every term."],["Evaluate","Substitute numbers."]]},
+  {id:"factor",label:"Factorising",col:"var(--apricot)",leaves:[["HCF","Always first."],["a² − b²","(a − b)(a + b)."],["ac method","Split the middle."]]},
+  {id:"fracadd",label:"Fractions + −",col:"var(--sage)",leaves:[["LCD","Common bottom."],["Cross-multiply","Fix the tops."],["Brackets","For subtraction."]]},
+  {id:"fracmul",label:"Fractions × ÷",col:"var(--cream)",leaves:[["Factorise","Top and bottom."],["Flip","For ÷."],["Cancel","Factors only."]]},
+  {id:"binom",label:"Binomial",col:"var(--blush)",leaves:[["Pascal","Row n."],["ⁿCᵣ","Coefficients."],["Tᵣ₊₁","General term."]]},
+  {id:"longdiv",label:"Long division",col:"var(--apricot)",leaves:[["Steps","Divide, multiply, subtract."],["0 terms","Fill the gaps."],["f(k)","The remainder."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["expr","What are like terms?","Terms with the same letters raised to the same powers, e.g. 4xy² and −xy²."],
+  ["expr","Expand (x + 5)(x − 3).","x² − 3x + 5x − 15 = x² + 2x − 15."],
+  ["expr","Expand (2x − 1)².","4x² − 4x + 1."],
+  ["expr","Evaluate 2x² − 3y when x = −2, y = 4.","2(4) − 12 = −4."],
+  ["expr","How can you check an expansion?","Substitute a value such as x = 2 into both the bracket form and the expanded form."],
+  ["factor","What do you always look for first when factorising?","A highest common factor."],
+  ["factor","Factorise x² − 49.","(x − 7)(x + 7)."],
+  ["factor","Factorise x² + 7x + 12.","(x + 3)(x + 4)."],
+  ["factor","Factorise 6x² + x − 2.","ac = −12: 4 and −3. (2x − 1)(3x + 2)."],
+  ["factor","Factorise ax + ay + bx + by.","a(x + y) + b(x + y) = (a + b)(x + y)."],
+  ["factor","Factorise x³ − 8.","(x − 2)(x² + 2x + 4)."],
+  ["fracadd","Write 1/x + 1/y as one fraction.","(y + x) ÷ xy."],
+  ["fracadd","Simplify 3/(x + 1) − 2/(x + 2).","(3(x + 2) − 2(x + 1)) ÷ ((x + 1)(x + 2)) = (x + 4) ÷ ((x + 1)(x + 2))."],
+  ["fracadd","Why put the second numerator in brackets when subtracting?","So the minus sign multiplies every term in it."],
+  ["fracmul","How do you divide by a fraction?","Multiply by its reciprocal (flip it)."],
+  ["fracmul","Simplify (x² − 4) ÷ (x + 2).","x − 2."],
+  ["fracmul","Can you cancel the 3s in (x + 3) ÷ 3?","No: 3 is a factor of the bottom but not of the whole top."],
+  ["binom","How is each number in Pascal's triangle made?","Add the two numbers above it."],
+  ["binom","Row 4 of Pascal's triangle?","1, 4, 6, 4, 1."],
+  ["binom","Formula for ⁿCᵣ?","n! ÷ (r!(n − r)!)."],
+  ["binom","General term of (a + b)ⁿ?","T<sub>r+1</sub> = ⁿC<sub>r</sub> aⁿ⁻ʳ bʳ."],
+  ["binom","Coefficient of x² in (1 + 2x)⁵?","⁵C<sub>2</sub> × 2² = 10 × 4 = 40."],
+  ["longdiv","Remainder theorem?","Dividing f(x) by (x − k) leaves remainder f(k)."],
+  ["longdiv","Why write x³ − 4x + 1 as x³ + 0x² − 4x + 1 before dividing?","So every power has a column and the subtraction lines up."],
+  ["longdiv","Is (x − 2) a factor of x³ − 3x² + 4?","f(2) = 8 − 12 + 4 = 0, so yes."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["expr","3x² + 2x − x² + 5x simplifies to:",["9x","2x² + 7x","4x² + 7x","2x⁴ + 7x"],1,"Collect like terms: 3x² − x² and 2x + 5x."],
+  ["expr","(x − 4)(x + 4) =",["x² − 16","x² + 16","x² − 8x − 16","x² − 8"],0,"The x terms cancel."],
+  ["expr","(3x + 2)² =",["9x² + 4","9x² + 6x + 4","9x² + 12x + 4","3x² + 12x + 4"],2,"a² + 2ab + b² with a = 3x, b = 2."],
+  ["factor","Factorise 4x² − 25:",["(4x − 5)(x + 5)","(2x − 5)(2x + 5)","(2x − 5)²","4(x − 5)(x + 5)"],1,"(2x)² − 5²."],
+  ["factor","x² − x − 12 =",["(x − 4)(x + 3)","(x + 4)(x − 3)","(x − 6)(x + 2)","(x − 12)(x + 1)"],0,"−4 × 3 = −12 and −4 + 3 = −1."],
+  ["factor","3x² + 6x factorised fully is:",["3(x² + 2x)","x(3x + 6)","3x(x + 2)","3x(x + 6)"],2,"Take out the HCF 3x."],
+  ["factor","a³ + 27 =",["(a + 3)³","(a + 3)(a² − 3a + 9)","(a + 3)(a² + 3a + 9)","(a − 3)(a² + 3a + 9)"],1,"Sum of two cubes."],
+  ["fracadd","2/x + 3/x² =",["5/x³","(2x + 3)/x²","5/x²","(2 + 3x)/x²"],1,"LCD x²: 2x/x² + 3/x²."],
+  ["fracadd","1/(x − 1) − 1/(x + 1) =",["0","2/(x² − 1)","2x/(x² − 1)","−2/(x² − 1)"],1,"(x + 1 − (x − 1)) ÷ (x² − 1)."],
+  ["fracadd","x/(x + 2) is undefined when x =",["0","2","−2","never"],2,"The bottom is 0 at x = −2."],
+  ["fracmul","(x² − 9)/(x + 3) simplifies to:",["x − 3","x + 3","x − 9","x² − 3"],0,"(x − 3)(x + 3) ÷ (x + 3)."],
+  ["fracmul","(2/x) ÷ (4/x²) =",["8/x³","x/2","2x","1/(2x)"],1,"2/x × x²/4 = 2x²/4x = x/2."],
+  ["binom","The coefficients of (a + b)³ are:",["1, 2, 1","1, 3, 3, 1","1, 4, 6, 4, 1","3, 3, 3"],1,"Row 3 of Pascal's triangle."],
+  ["binom","⁶C₂ =",["12","15","30","36"],1,"6 × 5 ÷ 2."],
+  ["binom","The term in x² in (1 − x)⁴ is:",["−6x²","6x²","4x²","−4x²"],1,"⁴C₂(−x)² = 6x²."],
+  ["longdiv","The remainder when x³ + 2x − 1 is divided by (x − 1) is:",["0","1","2","3"],2,"f(1) = 1 + 2 − 1 = 2."],
+  ["longdiv","(x + 2) is a factor of f(x) if:",["f(2) = 0","f(−2) = 0","f(0) = 2","f(0) = −2"],1,"x + 2 = x − (−2), so k = −2."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Simplify","Collect like terms or cancel to the simplest form.","Simplify (x² − 4) ÷ (x² + 5x + 6)."],
+  ["Expand","Multiply out the brackets.","Expand (2x − 3)(x² + x − 1)."],
+  ["Factorise fully","Keep going until no factor breaks down further.","Factorise fully 2x³ − 18x."],
+  ["Express as a single fraction","Common denominator, one fraction, simplified top.","Express 2/(x − 1) + 3/(x + 2) as a single fraction."],
+  ["Find the coefficient","The number in front of the given power of x.","Find the coefficient of x³ in (2 − x)⁶."],
+  ["Hence","Use the previous answer.","Hence, factorise f(x) fully."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const PTYPES = {
+  eval:{ name:"Evaluate", gen(){ const k1=nz(-4,4), k2=nz(-4,4), k3=nz(-4,4), x=nz(-4,4), y=nz(-4,4), v=k1*x*x+k2*x*y+k3*y*y;
+      return { q:`Evaluate <b>${poly([k1,0,0])} ${k2<0?"−":"+"} ${Math.abs(k2)===1?"":Math.abs(k2)}xy ${k3<0?"−":"+"} ${Math.abs(k3)===1?"":Math.abs(k3)}y²</b> when <b>x = ${mn(x)}</b> and <b>y = ${mn(y)}</b>.`, ans:v, unit:"", steps:[`${mn(k1)}(${mn(x)})² + (${mn(k2)})(${mn(x)})(${mn(y)}) + (${mn(k3)})(${mn(y)})²`,`= ${mn(k1*x*x)} + (${mn(k2*x*y)}) + (${mn(k3*y*y)})`,`= ${mn(v)}`] }; } },
+  expand:{ name:"Expand", gen(){ if(Math.random()<0.6){ const a=rnd(1,5), b=nz(-7,7), c=rnd(1,5), d=nz(-7,7), co=a*d+b*c;
+        return { q:`Expand <b>${brl(a,b)}${brl(c,d)}</b>. What is the coefficient of x?`, ans:co, unit:"", steps:[`${poly([a,0])}·${poly([c,0])} + ${poly([a,0])}·(${mn(d)}) + (${mn(b)})·${poly([c,0])} + (${mn(b)})(${mn(d)})`,`= ${poly([a*c,a*d+b*c,b*d])}`,`Coefficient of x: ${mn(co)}`] }; }
+      const b=nz(-5,5), d=nz(-5,5), e=nz(-5,5), co=b*d+b*e+d*e, c2=b+d+e;
+      return { q:`Expand <b>${br(b)}${br(d)}${br(e)}</b>. What is the coefficient of x?`, ans:co, unit:"", steps:[`${br(b)}${br(d)} = ${poly([1,b+d,b*d])}`,`× ${br(e)} = ${poly([1,c2,co,b*d*e])}`,`Coefficient of x: ${mn(co)}`] }; } },
+  factor:{ name:"Factorise", gen(){ let p,q; do{ p=rnd(-9,9); q=rnd(-9,9); }while(p<=q||!p||!q);
+      return { q:`<b>${poly([1,p+q,p*q])}</b> = (x + p)(x + q), where p > q. Find <b>p</b>.`, ans:p, unit:"", steps:[`Two numbers that multiply to ${mn(p*q)} and add to ${mn(p+q)}: ${mn(p)} and ${mn(q)}`,`${poly([1,p+q,p*q])} = ${br(p)}${br(q)}`,`p = ${mn(p)}`] }; } },
+  frac:{ name:"Single fraction", gen(){ const a=rnd(1,6), b=rnd(1,6), op=pick([1,-1]); let p,q; do{ p=nz(-5,5); q=nz(-5,5); }while(p===q); const A=a+op*b, B=a*q+op*b*p;
+      return { q:`Write <b>${a}/${br(p)} ${op>0?"+":"−"} ${b}/${br(q)}</b> as (Ax + B) ÷ (${br(p).slice(1,-1)})(${br(q).slice(1,-1)}). Find <b>B</b>.`, ans:B, unit:"", steps:[`Top: ${a}${br(q)} ${op>0?"+":"−"} ${b}${br(p)}`,`= ${poly([a,a*q])} ${op>0?"+":"−"} (${poly([b,b*p])})`,`= ${poly([A,B])}, so B = ${mn(B)}`] }; } },
+  binom:{ name:"Binomial term", gen(){ const n=rnd(3,7), a=rnd(1,3), b=nz(-3,3), r=rnd(1,n-1), v=nCr(n,r)*a**(n-r)*b**r;
+      return { q:`Find the coefficient of <b>x${SUP[r]||""}</b> in <b>(${a} ${b<0?"−":"+"} ${Math.abs(b)===1?"":Math.abs(b)}x)${SUP[n]}</b>.`, ans:v, unit:"", steps:[`T<sub>${r+1}</sub> = ${n}C<sub>${r}</sub> (${a})${SUP[n-r]||(n-r===1?"":"")} (${mn(b)}x)${SUP[r]||""}`,`= ${nCr(n,r)} × ${a**(n-r)} × ${mn(b**r)} x${SUP[r]||""}`,`Coefficient: ${mn(v)}`] }; } },
+  rem:{ name:"Remainder / factor", gen(){ const p=rnd(-6,6), k=nz(-3,3);
+      if(Math.random()<0.5){ const q=rnd(-9,9), s=rnd(-12,12), R=k**3+p*k*k+q*k+s;
+        return { q:`Find the remainder when <b>${poly([1,p,q,s])}</b> is divided by <b>${br(-k)}</b>.`, ans:R, unit:"", steps:[`Remainder theorem: remainder = f(${mn(k)})`,`= (${mn(k)})³ + (${mn(p)})(${mn(k)})² + (${mn(q)})(${mn(k)}) + (${mn(s)})`,`= ${mn(R)}`] }; }
+      const c=rnd(-9,9), s=-(k**3+p*k*k+c*k);
+      return { q:`<b>${br(-k)}</b> is a factor of <b>${poly([1,p,0,0])} + cx${s? (s<0?" − ":" + ")+Math.abs(s) : ""}</b>. Find <b>c</b>.`, ans:c, unit:"", steps:[`f(${mn(k)}) = 0: (${mn(k)})³ + (${mn(p)})(${mn(k)})² + c(${mn(k)}) + (${mn(s)}) = 0`,`${mn(k**3+p*k*k+s)} + ${mn(k)}c = 0`,`c = ${mn(c)}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["(a + b)² = a² + b²",0,"(a + b)² = a² + 2ab + b²."],
+  ["x² − 9 = (x − 3)(x + 3)",1,"Difference of two squares."],
+  ["x² + 9 = (x + 3)(x + 3)",0,"(x + 3)² = x² + 6x + 9. x² + 9 doesn't factorise over the reals."],
+  ["The first step in factorising is to take out a common factor.",1,"Always look for the HCF first."],
+  ["(x + 3) ÷ (x + 5) simplifies to 3/5.",0,"You can only cancel factors, not terms."],
+  ["1/a + 1/b = 2/(a + b).",0,"It's (a + b) ÷ ab."],
+  ["Dividing by a fraction is the same as multiplying by its reciprocal.",1,"a ÷ (b/c) = a × c/b."],
+  ["The numbers in row 5 of Pascal's triangle add to 32.",1,"Row n adds to 2ⁿ."],
+  ["⁷C₃ = ⁷C₄.",1,"ⁿC<sub>r</sub> = ⁿC<sub>n−r</sub>."],
+  ["The remainder when f(x) is divided by (x + 1) is f(1).",0,"It's f(−1)."],
+  ["If f(3) = 0 then (x − 3) is a factor of f(x).",1,"The factor theorem."],
+  ["(2x)³ = 2x³.",0,"(2x)³ = 8x³."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Factorise and simplify", intro:"Show all your working.",
+    parts:[["a","Factorise fully 2x² − 18.",5,"HCF 2: 2(x² − 9) (2); difference of two squares: 2(x − 3)(x + 3) (3)."],
+      ["b","Factorise 3x² + 10x − 8.",5,"ac = −24: 12 and −2 (2); 3x² + 12x − 2x − 8 = 3x(x + 4) − 2(x + 4) = (3x − 2)(x + 4) (3)."],
+      ["c","Hence simplify [(2x² − 18)/(3x² + 10x − 8)] ÷ [(x − 3)/(3x − 2)].",10,"Flip and multiply (3): 2(x − 3)(x + 3)/((3x − 2)(x + 4)) × (3x − 2)/(x − 3) (3); cancel (x − 3) and (3x − 2) (2): 2(x + 3)/(x + 4) (2)."],
+      ["d","Evaluate your answer to (c) when x = 1.",5,"2(4) ÷ 5 (3) = 8/5 = 1.6 (2)."]] },
+  { title:"Fractions and an equation", intro:"Let E = 3 ÷ (x − 1) − 2 ÷ (x + 2).",
+    parts:[["a","Write E as a single fraction in its simplest form.",10,"LCD (x − 1)(x + 2) (2); top 3(x + 2) − 2(x − 1) (4) = 3x + 6 − 2x + 2 = x + 8 (2); E = (x + 8) ÷ ((x − 1)(x + 2)) (2)."],
+      ["b","For which values of x is E undefined?",5,"Where the denominator is 0: x = 1 (2) or x = −2 (3)."],
+      ["c","Solve E = 5/2.",10,"2(x + 8) = 5(x − 1)(x + 2) (3); 2x + 16 = 5x² + 5x − 10 (2); 5x² + 3x − 26 = 0 (2); (x − 2)(5x + 13) = 0, x = 2 or x = −13/5 (3)."],
+      ["d","Simplify (x² − 4) ÷ (x² + 3x + 2).",5,"(x − 2)(x + 2) ÷ ((x + 1)(x + 2)) (3) = (x − 2) ÷ (x + 1) (2)."]] },
+  { title:"Binomials and division", intro:"",
+    parts:[["a","Expand (1 + 2x)⁴ fully.",10,"Row 4: 1, 4, 6, 4, 1 (2); 1 + 4(2x) + 6(2x)² + 4(2x)³ + (2x)⁴ (4) = 1 + 8x + 24x² + 32x³ + 16x⁴ (4)."],
+      ["b","Find the coefficient of x³ in the expansion of (2 − x)⁶.",5,"T₄ = ⁶C₃ (2)³(−x)³ (3) = 20 × 8 × (−1)x³, coefficient −160 (2)."],
+      ["c","Divide f(x) = x³ − 2x² − 5x + 6 by (x − 1).",10,"x³ ÷ x = x² (2); x²(x − 1) = x³ − x², subtract: −x² − 5x (2); −x: −x² + x, subtract: −6x + 6 (2); −6: −6x + 6, remainder 0 (2). Quotient x² − x − 6 (2)."],
+      ["d","Hence factorise f(x) fully.",5,"x² − x − 6 = (x − 3)(x + 2) (3); f(x) = (x − 1)(x − 3)(x + 2) (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Collect like terms","Expand two and three brackets","Expand (a ± b)²","Take out a highest common factor","Difference of two squares","Factorise trinomials (ac method)","Factorise by grouping","Sum and difference of cubes","Add and subtract algebraic fractions","Multiply and divide algebraic fractions","Use ⁿCᵣ and the general term","Divide polynomials and use the remainder theorem"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Show every step","Write each line of working; marks are given for steps, not just answers.","All labs"],["Factorise fully","Check every bracket again before you stop.","Factor finder lab"],["Check by substituting","Put x = 2 (or 10) into the question and your answer.","Area model lab"],["Mind the signs","Bracket negatives when you substitute or subtract.","Common denominator lab"],["State restrictions","Say which values of x make a denominator zero.","Cancel it lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+// Expressions: area model
+const ex = {a:2,b:3,c:1,d:-2,x:4};
+function exUpd(){ [["exAo",ex.a],["exBo",ex.b],["exCo",ex.c],["exDo",ex.d],["exXo",ex.x]].forEach(([id,v])=>$(id).textContent=mn(v));
+  const A=ex.a*ex.c, B=ex.a*ex.d+ex.b*ex.c, Cc=ex.b*ex.d, L=(ex.a*ex.x+ex.b)*(ex.c*ex.x+ex.d), R=A*ex.x*ex.x+B*ex.x+Cc;
+  setReadout($("exOut"),[["Four terms",[poly([A,0,0]),poly([ex.a*ex.d,0]),poly([ex.b*ex.c,0]),poly([Cc])].filter(t=>t!=="0").reduce((s,t,i)=> i? s+(t[0]==="−"?" − "+t.slice(1):" + "+t) : t,"")],["Expanded",poly([A,B,Cc])],["Check with a number",`x = ${mn(ex.x)}: ${brl(ex.a,ex.b)}${brl(ex.c,ex.d)} = ${mn(L)} · expanded = ${mn(R)} ${L===R?"✓":""}`]]); if(exC) exC.redraw(); }
+[["exA","a"],["exB","b"],["exCc","c"],["exD","d"],["exX","x"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ ex[k]=+e.target.value; exUpd(); }));
+// Factorising
+const fa = {a:2,b:5,c:-3};
+function faUpd(){ $("faAo").textContent=fa.a; $("faBo").textContent=mn(fa.b); $("faCo").textContent=mn(fa.c);
+  const ac=fa.a*fa.c, pairs=[]; if(ac!==0){ for(let m=-Math.abs(ac);m<=Math.abs(ac);m++){ if(m&&ac%m===0&&m<=ac/m) pairs.push([m,ac/m]); } }
+  const hit=pairs.find(([m,n])=>m+n===fa.b), f=factorQuad(fa.a,fa.b,fa.c), d=fa.b*fa.b-4*fa.a*fa.c;
+  setReadout($("faOut"),[["Expression",poly([fa.a,fa.b,fa.c])],["Multiply a and c",mn(ac)],["Pairs with that product",ac===0?"c = 0: take out x":pairs.length>8?pairs.slice(0,8).map(([m,n])=>`${mn(m)}, ${mn(n)}`).join(" · ")+" …":pairs.map(([m,n])=>`${mn(m)}, ${mn(n)}`).join(" · ")],["Pair that adds to b",hit?`${mn(hit[0])} + ${mn(hit[1])} = ${mn(fa.b)} ✓`:ac===0?"–":"none"],["Factorised",f?fqText(f):d<0?"doesn't factorise (no real roots)":"doesn't factorise over the integers (irrational roots)"]]); if(faC) faC.redraw(); }
+[["faA","a"],["faB","b"],["faCc","c"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ fa[k]=+e.target.value; faUpd(); }));
+// Fractions + and −
+const ad = {a:3,p:1,b:2,q:-2,op:1,x:3};
+function adUpd(){ [["adAo",ad.a],["adPo",ad.p],["adBo",ad.b],["adQo",ad.q],["adXo",ad.x]].forEach(([id,v])=>$(id).textContent=mn(v));
+  if(ad.p===ad.q){ setReadout($("adOut"),[["Same denominator","p = q: just combine the tops over one bracket"],["Result",`${mn(ad.a+ad.op*ad.b)}/${br(ad.p)}`]]); if(adC) adC.redraw(); return; }
+  const one=fracOne(ad), sg=ad.op>0?"+":"−", L=fracF(ad)(ad.x), R=one.f(ad.x), bad=ad.x===-ad.p||ad.x===-ad.q;
+  setReadout($("adOut"),[["Question",`${ad.a}/${br(ad.p)} ${sg} ${ad.b}/${br(ad.q)}`],["Common denominator",`${br(ad.p)}${br(ad.q)}`],["Top",`${ad.a}${br(ad.q)} ${sg} ${ad.b}${br(ad.p)} = ${poly([one.A,one.B])}`],["Single fraction",`(${poly([one.A,one.B])}) ÷ ${br(ad.p)}${br(ad.q)}`],["Probe check",bad?"undefined: a denominator is 0":`x = ${mn(ad.x)}: ${nf(L,3).replace("-","−")} = ${nf(R,3).replace("-","−")} ✓`]]); if(adC) adC.redraw(); }
+[["adA","a"],["adP","p"],["adB","b"],["adQ","q"],["adX","x"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ ad[k]=+e.target.value; adUpd(); }));
+$("adOp").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; ad.op=+b.dataset.o; pressGroup([...$("adOp").querySelectorAll("button")],b); adUpd(); });
+// Fractions × and ÷
+function cmGen(op){ const vals=[]; while(vals.length<4){ const v=nz(-6,6); if(!vals.includes(v)) vals.push(v); }
+  const [v1,v2,v3,v4]=vals, sq=Math.random()<0.4&&-v3!==v1&&-v3!==v2, n1=[v1,v2], d1=sq?[v3,-v3]:[v3,v4];
+  // ×: (x+v1)(x+v2)/((x+v3)(x+w)) × (x+v3)/(x+v2);  ÷: same first fraction ÷ (x+v2)/(x+v3)
+  return op==="m"? {op,n1,d1,n2:[v3],d2:[v2]} : {op,n1,d1,n2:[v2],d2:[v3]}; }
+const cm = {op:"m",step:0,pb:null};
+cm.pb = {op:"m",n1:[2,3],d1:[3,-3],n2:[-3],d2:[2]};
+function cmUpd(){ const st=cancelState(cm.pb,2), keepN=st.N.filter(t=>!t.x).map(t=>t.v), keepD=st.D.filter(t=>!t.x).map(t=>t.v), pb=cm.pb;
+  const q=`${"("+poly(expandList(pb.n1))+")"}/${"("+poly(expandList(pb.d1))+")"} ${pb.op==="d"?"÷":"×"} ${pb.n2.length>1?"("+poly(expandList(pb.n2))+")":br(pb.n2[0])}/${pb.d2.length>1?"("+poly(expandList(pb.d2))+")":br(pb.d2[0])}`;
+  const ans=(keepN.length?keepN.map(br).join(""):"1")+(keepD.length?"/"+keepD.map(br).join(""):"");
+  const steps=["Question: factorise every top and bottom", pb.op==="d"?"Factorised. Next: flip the second fraction and multiply":"Factorised. Next: cancel common factors","Cancelled"];
+  const lbl = cm.step===0? "Question" : cm.step===1? "Factorised" : "Cancelled";
+  setReadout($("cmOut"),[["Step",`${cm.step+1} of 3 · ${lbl}`],["Question",q],["Answer",cm.step===2?ans:"press Next step"]]); if(cmC) cmC.redraw(); }
+$("cmStep").addEventListener("click",()=>{ cm.step=Math.min(2,cm.step+1); cmUpd(); });
+$("cmBack").addEventListener("click",()=>{ cm.step=Math.max(0,cm.step-1); cmUpd(); });
+$("cmNew").addEventListener("click",()=>{ cm.pb=cmGen(cm.op); cm.step=0; cmUpd(); });
+$("cmOp").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; cm.op=b.dataset.o; pressGroup([...$("cmOp").querySelectorAll("button")],b); cm.pb=cmGen(cm.op); cm.step=0; cmUpd(); });
+// Binomial
+const bi = {n:5,a:2,b:1,r:2};
+function biUpd(){ if(bi.a===0) bi.a=1; if(bi.b===0) bi.b=1; $("biA").value=bi.a; $("biB").value=bi.b; $("biR").max=bi.n; if(bi.r>bi.n){ bi.r=bi.n; } $("biR").value=bi.r;
+  [["biNo",bi.n],["biAo",bi.a],["biBo",bi.b],["biRo",bi.r]].forEach(([id,v])=>$(id).textContent=mn(v));
+  const coef=r=>nCr(bi.n,r)*bi.a**(bi.n-r)*bi.b**r, cs=[]; for(let r=bi.n;r>=0;r--) cs.push(coef(r)); const v=coef(bi.r);
+  setReadout($("biOut"),[["Expression",`(${mn(bi.a)} ${bi.b<0?"−":"+"} ${Math.abs(bi.b)===1?"":Math.abs(bi.b)}x)${SUP[bi.n]||""}`],["Row "+bi.n,Array.from({length:bi.n+1},(_,r)=>nCr(bi.n,r)).join(", ")],["Chosen term",`T<sub>${bi.r+1}</sub> = ${bi.n}C<sub>${bi.r}</sub> (${mn(bi.a)})${SUP[bi.n-bi.r]||(bi.n-bi.r===0?"⁰":"")}(${poly([bi.b,0])})${SUP[bi.r]||(bi.r===0?"⁰":"")} = ${nCr(bi.n,bi.r)} × ${mn(bi.a**(bi.n-bi.r))} × ${mn(bi.b**bi.r)} = ${poly(bi.r?[v,...new Array(bi.r).fill(0)]:[v])}`],["Full expansion",bi.n<=6?poly(cs):poly(cs).split(/(?= [+−] )/).slice(0,4).join("")+" + …"],["Sum of coefficients",`(${mn(bi.a)} + ${mn(bi.b)})${SUP[bi.n]||""} = ${mn((bi.a+bi.b)**bi.n)}`]]); if(biC) biC.redraw(); }
+[["biN","n"],["biA","a"],["biB","b"],["biR","r"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ bi[k]=+e.target.value; biUpd(); }));
+// Long division
+const ld = {p:-2,q:-5,s:6,k:2};
+function ldUpd(){ [["ldPo",ld.p],["ldQo",ld.q],["ldSo",ld.s],["ldKo",ld.k]].forEach(([id,v])=>$(id).textContent=mn(v));
+  const k=ld.k, b2=1, b1=ld.p+k*b2, b0=ld.q+k*b1, R=ld.s+k*b0, f=cubicF(ld), dv=br(-k).replace(/^\(|\)$/g,"");
+  const s1=`Divide x³ by x: <b>x²</b>. x²(${dv}) = ${poly([1,-k,0,0])}. Subtract and bring down: ${poly([b1,ld.q,0])}`;
+  const s2= b1===0? `No x² term is left, so the next quotient term is <b>0x</b>. Bring down: ${poly([b0,ld.s])}` : `Divide ${poly([b1,0,0])} by x: <b>${poly([b1,0])}</b>. ${poly([b1,0])}(${dv}) = ${poly([b1,-k*b1,0])}. Subtract and bring down: ${poly([b0,ld.s])}`;
+  const s3= b0===0? `No x term is left, so the last quotient term is <b>0</b>. Remainder <b>${mn(R)}</b>` : `Divide ${poly([b0,0])} by x: <b>${poly([b0])}</b>. ${poly([b0])}(${dv}) = ${poly([b0,-k*b0])}. Subtract: remainder <b>${mn(R)}</b>`;
+  $("ldSteps").innerHTML=[s1,s2,s3].map(s=>`<li>${s}</li>`).join("");
+  setReadout($("ldOut"),[["Cubic",poly([1,ld.p,ld.q,ld.s])],["Divide by",dv],["Quotient",poly([1,b1,b0])],["Remainder",mn(R)],["Remainder theorem",`f(${mn(k)}) = ${mn(f(k))} ${R===0?": so ("+dv+") is a factor ✓":"= the remainder"}`]]); if(ldC) ldC.redraw(); }
+[["ldP","p"],["ldQ","q"],["ldS","s"],["ldK","k"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ ld[k]=+e.target.value; ldUpd(); }));
+
+/* ================= CREATE CANVASES ================= */
+let exC=null, faC=null, adC=null, cmC=null, biC=null, ldC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const k=reduce?5:Math.floor(heroT*0.6)%8+1; drawPascal(s.ctx,s.w,s.h,{n:k,r:reduce?2:Math.floor(heroT*1.8)%(k+1),minRows:8}); }, 440);
+exC = makeCanvas($("exC"), 0.55, 260, s => drawArea(s.ctx,s.w,s.h,ex), 440);
+faC = makeCanvas($("faC"), 0.5, 260, s => drawQuad(s.ctx,s.w,s.h,fa), 440);
+adC = makeCanvas($("adC"), 0.5, 260, s => drawFrac(s.ctx,s.w,s.h,ad.p===ad.q?{...ad,q:ad.p+0.0001}:ad), 440);
+cmC = makeCanvas($("cmC"), 0.34, 180, s => drawCancel(s.ctx,s.w,s.h,cm), 300);
+biC = makeCanvas($("biC"), 0.55, 260, s => drawPascal(s.ctx,s.w,s.h,bi), 440);
+ldC = makeCanvas($("ldC"), 0.5, 260, s => drawDiv(s.ctx,s.w,s.h,ld), 440);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  area:(s,o)=>drawArea(s.ctx,s.w,s.h,{...o,compact:true}),
+  quad:(s,o)=>drawQuad(s.ctx,s.w,s.h,{...o,compact:true}),
+  frac:(s,o)=>drawFrac(s.ctx,s.w,s.h,{...o,compact:true}),
+  cancel:(s,o)=>drawCancel(s.ctx,s.w,s.h,{...o,compact:true}),
+  pascal:(s,o)=>drawPascal(s.ctx,s.w,s.h,{...o,compact:true}),
+  div:(s,o)=>drawDiv(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { m1:["area",{a:1,b:2,c:1,d:3}], m2:["area",{a:1,b:3,c:1,d:-3}], m3:["area",{a:2,b:1,c:1,d:4}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+exUpd(); faUpd(); adUpd(); cmUpd(); biUpd(); ldUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

@@ -27,6 +27,8 @@ rep('>Mathematical</text>', `>${cfg.mm[0]}</text>`); rep('>modelling</text>', `>
 rep("Search: assumption, residual, iterate…", cfg.search);
 if (SUBJ === "physics") { rep("20% of your grade", "40% of your grade"); rep("Modelling project skills", "Investigation skills");
 rep("What the spec's assessment criteria reward at a high level. Tick them off as you practise.", "Skills the Physics in Practice Investigation rewards. Tick them off as you practise."); }
+if (SUBJ === "maths") { rep("20% of your grade", "Habits that earn marks"); rep("Modelling project skills", "Exam skills");
+rep("What the spec's assessment criteria reward at a high level. Tick them off as you practise.", "What examiners reward in Higher Level answers. Tick them off as you practise."); }
 if (cfg.feedback) rep("Write the model first, check your units (m³ → L, s → h), and round only at the end. Try again or show the solution.", cfg.feedback);
 rep("function rr(ctx,x,y,w,h,r){ r=Math.min(r,h/2,w/2);", "function rr(ctx,x,y,w,h,r){ if(w<0){ x+=w; w=-w; } if(h<0){ y+=h; h=-h; } r=Math.max(0,Math.min(r,h/2,w/2));");
 rep('const glFirst = g => /[A-Za-z]/.test(g.t[0]) ? g.t[0].toUpperCase() : "#";', 'const glFirst = g => { const c=g.t[0].normalize("NFD")[0]; return /[A-Za-z]/.test(c) ? c.toUpperCase() : "#"; };');

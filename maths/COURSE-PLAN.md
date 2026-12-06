@@ -18,7 +18,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 9 | Arithmetic (4) | `ch9-arithmetic.html` | Done (2026-12-06) |
 | 10 | Financial Mathematics (4) | `ch10-financial-mathematics.html` | Done (2026-12-06) |
 | 11 | Proof by Induction (6) | `ch11-proof-by-induction.html` | Done (2026-12-06) |
-| 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Not started |
+| 12 | Complex Numbers (10) | `ch12-complex-numbers.html` | Done (2026-12-06) |
 | 13 | Differential Calculus I (10) | `ch13-differential-calculus-i.html` | Not started |
 | 14 | Differential Calculus II (5) | `ch14-differential-calculus-ii.html` | Not started |
 | 15 | Integral Calculus (7) | `ch15-integral-calculus.html` | Not started |
@@ -95,6 +95,10 @@ Labs: present value bars (P growing to F), compound vs simple interest with equi
 
 Labs: domino chain (base case + inductive step), sigma sums with partial-sum bars, step-by-step proof builder (four statements), standard series (Σr, Σr², Σr³) checked numerically, divisibility table with the key identity, and inequality chart showing where the base case starts. Trainer: Σ linear, Σ r² over a range, Σ r³, divisibility step, smallest base case.
 
+## Chapter 12 contents
+
+Labs: powers of i on the unit circle, Argand diagram with modulus and conjugate, add/subtract/scale as parallelograms, multiplication as turn-and-stretch, division by the conjugate, quadratic roots as a conjugate pair, cubic roots and coefficients, polar form, De Moivre power spiral, and nth roots as a regular polygon. Trainer: modulus, multiply, divide, argument, De Moivre.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -110,3 +114,4 @@ Labs: domino chain (base case + inductive step), sigma sums with partial-sum bar
 | 2026-12-06 | Chapter 9 Arithmetic | (same session) |
 | 2026-12-06 | Chapter 10 Financial Mathematics | (same session) |
 | 2026-12-06 | Chapter 11 Proof by Induction | (same session) |
+| 2026-12-06 | Chapter 12 Complex Numbers | (same session) |

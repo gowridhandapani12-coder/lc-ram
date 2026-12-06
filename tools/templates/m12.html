@@ -1,0 +1,747 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:12@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 12</span>
+          <h1 style="margin-top:12px">Complex numbers.<br>Add a new direction:<br><em>i² = −1.</em></h1>
+          <p class="lede">Numbers with a real part and an imaginary part, drawn as points on the Argand diagram. Add, multiply and divide them, solve any quadratic, write them in polar form, and use De Moivre's theorem for powers and roots.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated spiral of the powers of a complex number on the Argand diagram"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/10</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Ten sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 12 (Complex Numbers) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 11 Proof by Induction. Next: Chapter 13 Differential Calculus I.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Every complex number is a point: move it and watch the algebra change.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="intro">
+        <div class="labhead"><span class="pill t">Powers of i</span><p class="goal">i is a number with i² = −1. Multiplying by i turns a point a quarter turn anticlockwise, so the powers of i go round in a cycle of four: 1, i, −1, −i. Change the power.</p></div>
+        <div class="panel sim">
+          <canvas id="ipC" aria-label="Unit circle with the four powers of i; the current power is highlighted"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="ipN">Power n <output id="ipNo">3</output></label><input type="range" id="ipN" min="0" max="15" step="1" value="3"></div>
+          </div>
+          <div class="readout" id="ipOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find i¹⁰ using the remainder when 10 ÷ 4.</div><div class="try"><b>2</b>Why is √−9 = 3i?</div><div class="try"><b>3</b>What is i + i² + i³ + i⁴?</div></div>
+      </div>
+
+      <div class="lab" data-lab="argand" hidden>
+        <div class="labhead"><span class="pill t">The Argand diagram</span><p class="goal">z = a + bi is the point (a, b): real part across, imaginary part up. The modulus |z| is its distance from 0, found with Pythagoras. The conjugate z̄ = a − bi is its reflection in the real axis.</p></div>
+        <div class="panel sim">
+          <canvas id="agC" aria-label="Argand diagram with z, its modulus triangle and its conjugate"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="agA">Real part a <output id="agAo">3</output></label><input type="range" id="agA" min="-6" max="6" step="1" value="3"></div>
+            <div class="ctl"><label for="agB">Imaginary part b <output id="agBo">4</output></label><input type="range" id="agB" min="-6" max="6" step="1" value="4"></div>
+            <div class="ctl"><span class="lbl">Conjugate</span><div class="btns"><button id="agConj" aria-pressed="true">Show z̄</button></div></div>
+          </div>
+          <div class="readout" id="agOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find two different z with |z| = 5.</div><div class="try"><b>2</b>Where are all the points with |z| = 5?</div><div class="try"><b>3</b>What is z × z̄ for z = 3 + 4i?</div></div>
+      </div>
+
+      <div class="lab" data-lab="addsub" hidden>
+        <div class="labhead"><span class="pill t">Adding is a translation</span><p class="goal">Add real parts and add imaginary parts. On the diagram, z₁ + z₂ is the fourth corner of the parallelogram on z₁ and z₂. Multiplying by a real number k stretches z by a factor k.</p></div>
+        <div class="panel sim">
+          <canvas id="asC" aria-label="Argand diagram showing z1, z2 and the result"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Operation</span><div class="btns" id="asOp"></div></div>
+            <div class="ctl"><span class="lbl">z₁</span><div class="btns" id="asZ1"></div></div>
+            <div class="ctl"><label for="asA">z₂ real <output id="asAo">1</output></label><input type="range" id="asA" min="-4" max="4" step="1" value="1"></div>
+            <div class="ctl"><label for="asB">z₂ imaginary <output id="asBo">2</output></label><input type="range" id="asB" min="-4" max="4" step="1" value="2"></div>
+            <div class="ctl"><label for="asK">k <output id="asKo">2</output></label><input type="range" id="asK" min="-2" max="3" step="0.5" value="2"></div>
+          </div>
+          <div class="readout" id="asOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where is z₁ − z₂ compared with z₁ + z₂?</div><div class="try"><b>2</b>What does k = −1 do?</div><div class="try"><b>3</b>Find z₂ so that z₁ + z₂ is real.</div></div>
+      </div>
+
+      <div class="lab" data-lab="mult" hidden>
+        <div class="labhead"><span class="pill t">Multiplying turns and stretches</span><p class="goal">Expand like brackets and use i² = −1. On the diagram the moduli multiply and the arguments (angles) add. Multiplying by i is a quarter turn.</p></div>
+        <div class="panel sim">
+          <canvas id="muC" aria-label="Argand diagram showing z1, z2 and their product"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">z₁</span><div class="btns" id="muZ1"></div></div>
+            <div class="ctl"><label for="muA">z₂ real <output id="muAo">1</output></label><input type="range" id="muA" min="-3" max="3" step="1" value="1"></div>
+            <div class="ctl"><label for="muB">z₂ imaginary <output id="muBo">1</output></label><input type="range" id="muB" min="-3" max="3" step="1" value="1"></div>
+          </div>
+          <div class="readout" id="muOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Set z₂ = i. What happens to z₁?</div><div class="try"><b>2</b>Check |z₁z₂| = |z₁||z₂|.</div><div class="try"><b>3</b>Find z₂ that makes the product real.</div></div>
+      </div>
+
+      <div class="lab" data-lab="divide" hidden>
+        <div class="labhead"><span class="pill t">Divide using the conjugate</span><p class="goal">To divide by c + di, multiply the top and bottom by its conjugate c − di. The bottom becomes the real number c² + d². On the diagram, moduli divide and arguments subtract.</p></div>
+        <div class="panel sim">
+          <canvas id="zdC" aria-label="Argand diagram showing z1, z2 and z1 divided by z2"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">z₁</span><div class="btns" id="zdZ1"></div></div>
+            <div class="ctl"><label for="zdA">z₂ real <output id="zdAo">1</output></label><input type="range" id="zdA" min="-4" max="4" step="1" value="1"></div>
+            <div class="ctl"><label for="zdB">z₂ imaginary <output id="zdBo">1</output></label><input type="range" id="zdB" min="-4" max="4" step="1" value="1"></div>
+          </div>
+          <div class="readout" id="zdOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Why does (c + di)(c − di) have no i in it?</div><div class="try"><b>2</b>Find 1 ÷ i.</div><div class="try"><b>3</b>Check the answer by multiplying it by z₂.</div></div>
+      </div>
+
+      <div class="lab" data-lab="quad" hidden>
+        <div class="labhead"><span class="pill t">Every quadratic has roots</span><p class="goal">Solve z² + bz + c = 0 with the formula. When b² − 4c is negative, the square root is imaginary and the roots are a conjugate pair, mirror images in the real axis.</p></div>
+        <div class="panel sim">
+          <canvas id="qdC" aria-label="Argand diagram with the two roots of the quadratic"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="qdB">b <output id="qdBo">−4</output></label><input type="range" id="qdB" min="-6" max="6" step="1" value="-4"></div>
+            <div class="ctl"><label for="qdC2">c <output id="qdCo">13</output></label><input type="range" id="qdC2" min="-5" max="20" step="1" value="13"></div>
+          </div>
+          <div class="readout" id="qdOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make the roots move onto the real axis.</div><div class="try"><b>2</b>Check: sum of roots = −b, product = c.</div><div class="try"><b>3</b>Which c gives roots 2 ± 3i when b = −4?</div></div>
+      </div>
+
+      <div class="lab" data-lab="poly" hidden>
+        <div class="labhead"><span class="pill t">Conjugate pairs</span><p class="goal">If a polynomial has real coefficients, complex roots come in conjugate pairs. So a cubic has one real root r and a pair p ± qi, and factorises as (z − r)(z² − 2pz + p² + q²). Move the roots and watch the coefficients.</p></div>
+        <div class="panel sim">
+          <canvas id="plC" aria-label="Argand diagram with the three roots of the cubic"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="plR">Real root r <output id="plRo">2</output></label><input type="range" id="plR" min="-3" max="3" step="1" value="2"></div>
+            <div class="ctl"><label for="plP">p <output id="plPo">1</output></label><input type="range" id="plP" min="-3" max="3" step="1" value="1"></div>
+            <div class="ctl"><label for="plQ">q <output id="plQo">2</output></label><input type="range" id="plQ" min="1" max="4" step="1" value="2"></div>
+          </div>
+          <div class="readout" id="plOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Why must 1 − 2i be a root if 1 + 2i is?</div><div class="try"><b>2</b>Expand (z − (1 + 2i))(z − (1 − 2i)).</div><div class="try"><b>3</b>Check the constant term is −r(p² + q²).</div></div>
+      </div>
+
+      <div class="lab" data-lab="polar" hidden>
+        <div class="labhead"><span class="pill t">Polar form</span><p class="goal">A point can be given by its distance r from 0 and its angle θ from the positive real axis: z = r(cos θ + i sin θ). Then a = r cos θ and b = r sin θ.</p></div>
+        <div class="panel sim">
+          <canvas id="poC" aria-label="Argand diagram with z drawn at distance r and angle theta"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="poR">Modulus r <output id="poRo">4</output></label><input type="range" id="poR" min="1" max="5" step="0.5" value="4"></div>
+            <div class="ctl"><label for="poT">Argument θ <output id="poTo">60°</output></label><input type="range" id="poT" min="-180" max="180" step="15" value="60"></div>
+          </div>
+          <div class="readout" id="poOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Write −2 + 2i in polar form.</div><div class="try"><b>2</b>Why do 135° and −225° give the same point?</div><div class="try"><b>3</b>Find a and b for r = 2, θ = 150°.</div></div>
+      </div>
+
+      <div class="lab" data-lab="demoivre" hidden>
+        <div class="labhead"><span class="pill t">De Moivre's theorem</span><p class="goal">(r(cos θ + i sin θ))ⁿ = rⁿ(cos nθ + i sin nθ). Each power multiplies the modulus by r and adds θ to the angle, so the powers spiral round 0. Pick z and raise the power.</p></div>
+        <div class="panel sim">
+          <canvas id="dmC" aria-label="Argand diagram with the powers z, z squared, up to z to the n, joined in a spiral"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">z</span><div class="btns" id="dmPick"></div></div>
+            <div class="ctl"><label for="dmN">Power n <output id="dmNo">4</output></label><input type="range" id="dmN" min="1" max="12" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="dmOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find (1 + i)⁸ without expanding brackets.</div><div class="try"><b>2</b>Which n makes (√3 + i)ⁿ real?</div><div class="try"><b>3</b>What happens to the spiral when r &lt; 1?</div></div>
+      </div>
+
+      <div class="lab" data-lab="roots" hidden>
+        <div class="labhead"><span class="pill t">nth roots</span><p class="goal">De Moivre works for fractions too. The n roots of w = R(cos φ + i sin φ) all have modulus R^(1/n) and angles (φ + 360°k)/n for k = 0, 1, …, n − 1. They form a regular polygon around 0.</p></div>
+        <div class="panel sim">
+          <canvas id="rtC" aria-label="Argand diagram with the n roots forming a regular polygon"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">w</span><div class="btns" id="rtPick"></div></div>
+            <div class="ctl"><label for="rtN">n <output id="rtNo">3</output></label><input type="range" id="rtN" min="2" max="8" step="1" value="3"></div>
+          </div>
+          <div class="readout" id="rtOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find the three cube roots of 1.</div><div class="try"><b>2</b>Why are the roots 360°/n apart?</div><div class="try"><b>3</b>What do all the nth roots of 1 add up to?</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Complex Numbers"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Two ways to write a point</h2></div><p>Cartesian for adding, polar for multiplying.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Operations as moves</p><h2>What each operation does</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Add</h3><p>A translation.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>Multiply</h3><p>Turn and stretch.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Roots</h3><p>A regular polygon.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">|(1 + i)ⁿ| = (√2)ⁿ</p><h2>The modulus grows by √2 each time</h2></div><p>n = 1 to 6.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Complex numbers around you</p><h2>Where they're used</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Complex Numbers</h3>
+          <ol class="tips">
+            <li>Write i² = −1 as a line of working every time you use it.</li>
+            <li>Division: multiply top and bottom by the conjugate of the bottom.</li>
+            <li>Equal complex numbers: real parts equal and imaginary parts equal. Two equations.</li>
+            <li>Draw a quick Argand sketch before finding an argument, so you get the right quadrant.</li>
+            <li>Polar form needs radians or degrees consistently; give exact values (√3/2, π/6) where possible.</li>
+            <li>For a cubic with real coefficients, a complex root gives you its conjugate for free.</li>
+            <li>nth roots: add 360°k (or 2πk) before dividing by n, and list exactly n roots.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in complex number questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Complex numbers on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">i</span><span class="big">i² = −1, i³ = −i, i⁴ = 1</span></div>
+        <div class="panel fcell"><span class="pill">Modulus</span><span class="big">|a + bi| = √(a² + b²)</span></div>
+        <div class="panel fcell"><span class="pill">Conjugate</span><span class="big">z̄ = a − bi, z·z̄ = a² + b²</span></div>
+        <div class="panel fcell"><span class="pill">Multiply</span><span class="big">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</span></div>
+        <div class="panel fcell"><span class="pill">Divide</span><span class="big">z₁/z₂ = z₁z̄₂ / |z₂|²</span></div>
+        <div class="panel fcell"><span class="pill">Polar</span><span class="big">z = r(cos θ + i sin θ)</span></div>
+        <div class="panel fcell"><span class="pill">Products</span><span class="big">r₁r₂(cos(θ₁ + θ₂) + i sin(θ₁ + θ₂))</span></div>
+        <div class="panel fcell"><span class="pill a">De Moivre</span><span class="big">(cos θ + i sin θ)ⁿ = cos nθ + i sin nθ</span></div>
+        <div class="panel fcell"><span class="pill a">nth roots</span><span class="big">R^(1/n)(cos((φ + 2πk)/n) + i sin((φ + 2πk)/n))</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 12 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  intro:'<path d="M12 4v16"/><circle cx="12" cy="4" r="1.6"/>',
+  argand:'<path d="M3 12h18M12 3v18"/><circle cx="17" cy="7" r="1.8"/>',
+  addsub:'<path d="M12 5v14M5 12h14"/>',
+  mult:'<path d="M6 6l12 12M18 6L6 18"/>',
+  divide:'<circle cx="12" cy="5" r="1.6"/><path d="M4 12h16"/><circle cx="12" cy="19" r="1.6"/>',
+  quad:'<path d="M4 6q8 16 16 0"/>',
+  poly:'<path d="M3 18q4-14 9-6t9-6"/>',
+  polar:'<path d="M4 20h16"/><path d="M4 20L18 8"/><path d="M11 20a7 7 0 00-2-5"/>',
+  demoivre:'<path d="M12 12m-2 0a2 2 0 104 0a4 4 0 10-8 0a6 6 0 1012 0"/>',
+  roots:'<path d="M12 4l7 5-3 9H8L5 9z"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"intro", name:"Introduction", short:"i² = −1; powers of i cycle in fours.", tint:"var(--blush)"},
+  {id:"argand", name:"Argand diagram and modulus", short:"a + bi is the point (a, b); |z| = √(a² + b²).", tint:"var(--apricot)"},
+  {id:"addsub", name:"Adding, subtracting, scaling", short:"Real with real, imaginary with imaginary.", tint:"var(--sage)"},
+  {id:"mult", name:"Multiplication", short:"Expand and use i² = −1; turn and stretch.", tint:"var(--cream)"},
+  {id:"divide", name:"Division", short:"Multiply top and bottom by the conjugate.", tint:"var(--blush)"},
+  {id:"quad", name:"Quadratics with complex roots", short:"Negative discriminant: a conjugate pair.", tint:"var(--apricot)"},
+  {id:"poly", name:"Polynomials with complex roots", short:"Real coefficients: roots come in conjugate pairs.", tint:"var(--sage)"},
+  {id:"polar", name:"Polar form", short:"z = r(cos θ + i sin θ).", tint:"var(--cream)"},
+  {id:"demoivre", name:"De Moivre's theorem", short:"Powers: rⁿ(cos nθ + i sin nθ).", tint:"var(--blush)"},
+  {id:"roots", name:"De Moivre for fractions", short:"n roots on a circle, 360°/n apart.", tint:"var(--apricot)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["intro","use i² = −1 and simplify powers of i and square roots of negatives"],
+  ["argand","plot complex numbers and find the modulus and conjugate"],
+  ["addsub","add, subtract and multiply by a real number, and show it on the Argand diagram"],
+  ["mult","multiply complex numbers and see multiplication as a rotation and stretch"],
+  ["divide","divide complex numbers using the conjugate, and solve equations by equating parts"],
+  ["quad","solve quadratic equations with complex roots"],
+  ["poly","use the conjugate root theorem to solve cubics and build polynomials from roots"],
+  ["polar","convert between Cartesian and polar form"],
+  ["demoivre","use De Moivre's theorem for powers and to prove trigonometric identities"],
+  ["roots","find the nth roots of a complex number"],
+];
+const LO_HEAD = {intro:"12.1",argand:"12.2",addsub:"12.3",mult:"12.4",divide:"12.5",quad:"12.6",poly:"12.7",polar:"12.8",demoivre:"12.9",roots:"12.10"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Imaginary unit","i","The number with i² = −1.","intro"],
+  ["Imaginary number","","A real multiple of i, like 3i.","intro"],
+  ["Complex number","z","A number a + bi with a and b real.","intro"],
+  ["Real part","Re(z)","a, in z = a + bi.","argand"],
+  ["Imaginary part","Im(z)","b, in z = a + bi (a real number).","argand"],
+  ["Argand diagram","","A plane with a real axis across and an imaginary axis up.","argand"],
+  ["Modulus","|z|","The distance from 0 to z: √(a² + b²).","argand"],
+  ["Conjugate","z̄","a − bi: the reflection of z in the real axis.","argand"],
+  ["Translation","","A slide: what adding a complex number does to every point.","addsub"],
+  ["Rotation","","A turn about 0: multiplying by i turns 90° anticlockwise.","mult"],
+  ["Equating parts","","Setting real parts equal and imaginary parts equal.","divide"],
+  ["Discriminant","b² − 4ac","Negative means two complex (conjugate) roots.","quad"],
+  ["Conjugate root theorem","","For real coefficients, if a + bi is a root, so is a − bi.","poly"],
+  ["Argument","arg z","The angle from the positive real axis to z.","polar"],
+  ["Principal argument","","The argument in the range −π < θ ≤ π (−180° to 180°).","polar"],
+  ["Polar form","","z = r(cos θ + i sin θ).","polar"],
+  ["De Moivre's theorem","","(cos θ + i sin θ)ⁿ = cos nθ + i sin nθ.","demoivre"],
+  ["Roots of unity","","The n solutions of zⁿ = 1.","roots"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["modulus","Modulus"],["conjugate","Conjugate"],["Argand diagram","Argand diagram"],["argument","Argument"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const nice = v => { const p=10**Math.floor(Math.log10(v)), m=v/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; };
+const fitF = (str,max,room) => Math.max(8,Math.min(max, room/(Math.max(str.length,1)*0.56)));
+const SUPD = "⁰¹²³⁴⁵⁶⁷⁸⁹", spw = n => String(n).split("").map(c=>c==="-"?"⁻":SUPD[+c]).join("");
+// complex arithmetic
+const Zc = (re,im) => ({re,im});
+const zadd = (a,b) => Zc(a.re+b.re,a.im+b.im), zsub = (a,b) => Zc(a.re-b.re,a.im-b.im);
+const zmul = (a,b) => Zc(a.re*b.re-a.im*b.im, a.re*b.im+a.im*b.re);
+const zdiv = (a,b) => { const d=b.re*b.re+b.im*b.im; return Zc((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d); };
+const zabs = z => Math.hypot(z.re,z.im), zarg = z => Math.atan2(z.im,z.re)*180/Math.PI;
+const cis = (r,t) => Zc(r*Math.cos(t*Math.PI/180), r*Math.sin(t*Math.PI/180));
+function zs(z,d=2){ let a=Math.round(z.re*10**d)/10**d, b=Math.round(z.im*10**d)/10**d; if(a===0) a=0; if(b===0) b=0;
+  const ip = Math.abs(b)===1? "i" : dn(Math.abs(b),d)+"i";
+  if(b===0) return dn(a,d); if(a===0) return (b<0?"−":"")+ip; return dn(a,d)+(b<0?" − ":" + ")+ip; }
+const rt = n => { const s=Math.sqrt(n); return Number.isInteger(s)? String(s) : `√${n} ≈ ${dn(s)}`; };
+const ang = t => dn(t,1)+"°";
+// Argand frame: equal scales, origin in the middle
+function argF(ctx,w,h,R,cp,noT){ const pad=cp?8:22, s=Math.min(w-2*pad,h-2*pad)/(2*R), cx=w/2, cy=h/2, P=z=>[cx+z.re*s, cy-z.im*s];
+  const step = R<=2.6? 0.5 : R<=8? 1 : nice(R/5), xr=(w/2)/s, yr=(h/2)/s;
+  for(let k=-Math.floor(xr/step);k<=Math.floor(xr/step);k++){ const x=cx+k*step*s; line(ctx,x,0,x,h,C.grid,1); }
+  for(let k=-Math.floor(yr/step);k<=Math.floor(yr/step);k++){ const y=cy-k*step*s; line(ctx,0,y,w,y,C.grid,1); }
+  line(ctx,0,cy,w,cy,C.muted,1.5); line(ctx,cx,0,cx,h,C.muted,1.5);
+  if(!cp){ text(ctx,"Re",w-8,cy-8,C.muted,F(12,800),"right"); text(ctx,"Im",cx+8,16,C.muted,F(12,800),"left");
+    const lab = noT? 1e9 : step*s<26? step*2 : step;
+    for(let v=lab; v<=Math.min(xr,R+step)-step*0.4; v+=lab){ text(ctx,dn(v),cx+v*s,cy+15,C.muted,F(10,700),"center"); text(ctx,dn(-v),cx-v*s,cy+15,C.muted,F(10,700),"center"); }
+    for(let v=lab; v<=Math.min(yr,R+step)-step*0.4; v+=lab){ text(ctx,dn(v)+"i",cx-5,cy-v*s+4,C.muted,F(10,700),"right"); text(ctx,dn(-v)+"i",cx-5,cy+v*s+4,C.muted,F(10,700),"right"); } }
+  return {P,s,cx,cy}; }
+function zvec(ctx,A,z,col,lab,cp,from,below){ const o=from||Zc(0,0), [x0,y0]=A.P(o), [x,y]=A.P(z), L=Math.hypot(x-x0,y-y0);
+  if(L>3){ const ux=(x-x0)/L, uy=(y-y0)/L, hs=cp?4:8; line(ctx,x0,y0,x-ux*hs,y-uy*hs,col,cp?1.6:2.6); arrowHead(ctx,x-ux*hs,y-uy*hs,ux,uy,col,hs); }
+  circle(ctx,x,y,cp?2.5:4.5,col,C.ink,1);
+  if(lab&&!cp){ const ox = z.re>=o.re? 10 : -10; text(ctx,lab,x+ox,y+((z.im>=o.im)!==!!below?-10:20),col,F(14,800),ox>0?"left":"right"); } }
+const zseg = (ctx,A,z1,z2,col,lw,dash) => { const [a,b]=A.P(z1), [c,d]=A.P(z2); line(ctx,a,b,c,d,col,lw,dash); };
+function zarc(ctx,A,r,t0,t1,col,lw){ if(Math.abs(t1-t0)<0.5) return; ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); ctx.arc(A.cx,A.cy,r,-t0*Math.PI/180,-t1*Math.PI/180,t1>t0); ctx.stroke(); ctx.restore(); }
+// 1 Powers of i
+function drawIP(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, A=argF(ctx,w,h,1.5,cp,true), n=o.n, k=n%4, pts=[Zc(1,0),Zc(0,1),Zc(-1,0),Zc(0,-1)], labs=["1","i","−1","−i"];
+  ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=C.line; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(A.cx,A.cy,A.s,0,7); ctx.stroke(); ctx.restore();
+  if(n>0){ const tot=n*90, N=Math.max(8,n*14); ctx.save(); ctx.strokeStyle=C.terra; ctx.lineWidth=cp?1.5:2.5; ctx.beginPath(); let ex=0, ey=0, px=0, py=0;
+    for(let j=0;j<=N;j++){ const t=tot*j/N, r=A.s*(0.25+0.5*j/N), x=A.cx+r*Math.cos(t*Math.PI/180), y=A.cy-r*Math.sin(t*Math.PI/180); if(j) ctx.lineTo(x,y); else ctx.moveTo(x,y); px=ex; py=ey; ex=x; ey=y; }
+    ctx.stroke(); ctx.restore(); const L=Math.hypot(ex-px,ey-py)||1; arrowHead(ctx,ex,ey,(ex-px)/L,(ey-py)/L,C.terra,cp?5:9); }
+  pts.forEach((p,j)=>{ const [x,y]=A.P(p), on=j===k; circle(ctx,x,y,on?(cp?6:11):(cp?3:6),on?C.terra:C.sage,C.ink,1);
+    text(ctx,labs[j],x+p.re*(cp?10:22)+(p.re===0?(cp?12:24):0),y-p.im*(cp?13:28)+(p.re===0?5:(cp?-7:-14)),on?C.terra:C.ink,F(cp?10:17,800),"center"); });
+  if(!cp) text(ctx,`i${spw(n)} = ${labs[k]}`,16,32,C.ink,F(22,800),"left"); }
+// 2 Argand + modulus
+function drawAG(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, A=argF(ctx,w,h,6.6,cp), z=Zc(o.a,o.b);
+  zseg(ctx,A,Zc(0,0),Zc(o.a,0),C.olive,cp?1.5:2.5,[5,4]); zseg(ctx,A,Zc(o.a,0),z,C.olive,cp?1.5:2.5,[5,4]);
+  if(o.conj&&o.b!==0) zvec(ctx,A,Zc(o.a,-o.b),C.sage,"z̄ = "+zs(Zc(o.a,-o.b)),cp);
+  zvec(ctx,A,z,C.terra,"z = "+zs(z),cp);
+  if(!cp&&(o.a||o.b)){ const [x,y]=A.P(Zc(o.a/2,o.b/2)); text(ctx,`|z| = ${dn(zabs(z))}`,x-(o.a*o.b>=0?12:-12),y-(o.a*o.b>=0?-4:10)+(o.a*o.b>=0?-12:0),C.ink,F(14,800),o.a*o.b>=0?"right":"left"); } }
+// 3 Add / subtract / scale
+const AS_Z1 = [Zc(3,1),Zc(1,3),Zc(-2,2),Zc(2,-3)];
+function drawAS(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, A=argF(ctx,w,h,7.2,cp), z1=AS_Z1[o.z1], z2=Zc(o.a,o.b);
+  if(o.op===2){ const r=Zc(o.k*z1.re,o.k*z1.im); zseg(ctx,A,Zc(-z1.re*3,-z1.im*3),Zc(z1.re*3,z1.im*3),C.line,1,[3,4]); zvec(ctx,A,r,C.terra,`${dn(o.k,1)}z₁ = ${zs(r)}`,cp); zvec(ctx,A,z1,C.olive,"z₁",cp); return; }
+  const s = o.op===0? z2 : Zc(-z2.re,-z2.im), r=zadd(z1,s);
+  zseg(ctx,A,z1,r,C.sage,cp?1.2:2,[5,4]); zseg(ctx,A,s,r,C.sage,cp?1.2:2,[5,4]);
+  if(o.op===1) zvec(ctx,A,s,C.line,"−z₂",cp);
+  zvec(ctx,A,z1,C.olive,"z₁ = "+zs(z1),cp); zvec(ctx,A,z2,C.sage,"z₂ = "+zs(z2),cp,null,true); zvec(ctx,A,r,C.terra,(o.op?"z₁ − z₂ = ":"z₁ + z₂ = ")+zs(r),cp); }
+// 4 Multiply
+const MU_Z1 = [Zc(2,1),Zc(1,2),Zc(3,0),Zc(-1,2)];
+function drawMU(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, z1=MU_Z1[o.z1], z2=Zc(o.a,o.b), p=zmul(z1,z2), R=Math.max(3.5,zabs(p)+0.8,zabs(z1)+0.8), A=argF(ctx,w,h,R,cp);
+  const t1=zarg(z1), t2=zarg(z2), tp=zarg(p);
+  if(zabs(z2)>0&&!cp){ zarc(ctx,A,A.s*0.9,0,t1,C.olive,2); }
+  zvec(ctx,A,z1,C.olive,"z₁ = "+zs(z1),cp); if(zabs(z2)>0) zvec(ctx,A,z2,C.sage,"z₂ = "+zs(z2),cp,null,true); zvec(ctx,A,p,C.terra,"z₁z₂ = "+zs(p),cp);
+  if(!cp&&zabs(z2)>0) text(ctx,`angles: ${ang(t1)} + ${ang(t2)} = ${ang(t1+t2)}${Math.abs(t1+t2-tp)>1?` (same as ${ang(tp)})`:""}`,14,h-12,C.ink,F(fitF("angles: 00.0° + 00.0° = 000.0° (same as −000.0°)",14,w-28),800),"left"); }
+// 5 Divide
+const ZD_Z1 = [Zc(4,2),Zc(3,-1),Zc(5,5),Zc(-1,7)];
+function drawZD(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, z1=ZD_Z1[o.z1], z2=Zc(o.a,o.b), ok=o.a||o.b, q=ok? zdiv(z1,z2) : null, R=Math.max(4,zabs(z1)+0.8,ok?zabs(q)+0.8:0), A=argF(ctx,w,h,R,cp);
+  zvec(ctx,A,z1,C.olive,"z₁ = "+zs(z1),cp);
+  if(!ok){ if(!cp) text(ctx,"You can't divide by 0",w/2,30,C.bad,F(16,800),"center"); return; }
+  zvec(ctx,A,z2,C.sage,"z₂ = "+zs(z2),cp,null,true); zvec(ctx,A,q,C.terra,"z₁ ÷ z₂ = "+zs(q),cp); }
+// 6 Quadratic roots
+function qdRoots(b,c){ const D=b*b-4*c; if(D>=0){ const s=Math.sqrt(D); return [Zc((-b+s)/2,0),Zc((-b-s)/2,0),D]; } const s=Math.sqrt(-D); return [Zc(-b/2,s/2),Zc(-b/2,-s/2),D]; }
+function drawQD(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, [r1,r2,D]=qdRoots(o.b,o.c), R=Math.max(3.5,zabs(r1)+0.8,zabs(r2)+0.8), A=argF(ctx,w,h,R,cp);
+  if(D<0) zseg(ctx,A,r1,r2,C.sage,cp?1:2,[4,4]);
+  [[r1,"z₁ = "],[r2,"z₂ = "]].forEach(([r,l],i)=>{ const [x,y]=A.P(r); circle(ctx,x,y,cp?4:8,i?C.olive:C.terra,C.ink,1.5); if(!cp) text(ctx,l+zs(r),x+12,y+(D<0?(i?20:-10):(i?22:-12)),i?C.olive:C.terra,F(15,800),"left"); });
+  if(!cp) text(ctx,`b² − 4c = ${mn(D)}${D<0?": complex roots":D===0?": one repeated root":": real roots"}`,14,26,C.ink,F(15,800),"left"); }
+// 7 Cubic roots
+function drawPL(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, A=argF(ctx,w,h,4.8,cp), a=Zc(o.p,o.q), b=Zc(o.p,-o.q), r=Zc(o.r,0);
+  zseg(ctx,A,a,b,C.sage,cp?1:2,[4,4]);
+  [[r,C.olive,`r = ${mn(o.r)}`],[a,C.terra,zs(a)],[b,C.terra,zs(b)]].forEach(([z,col,l])=>{ const [x,y]=A.P(z); circle(ctx,x,y,cp?4:8,col,C.ink,1.5); if(!cp) text(ctx,l,x+11,y-11,col,F(14,800),"left"); }); }
+// 8 Polar form
+function drawPO(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, A=argF(ctx,w,h,5.6,cp), z=cis(o.r,o.t);
+  zseg(ctx,A,Zc(0,0),Zc(z.re,0),C.olive,cp?1.2:2,[5,4]); zseg(ctx,A,Zc(z.re,0),z,C.olive,cp?1.2:2,[5,4]);
+  zarc(ctx,A,A.s*0.8,0,o.t,C.terra,cp?1.5:2.5);
+  zvec(ctx,A,z,C.terra,"z = "+zs(z),cp);
+  if(!cp){ const ta=o.t/2*Math.PI/180; text(ctx,"θ = "+o.t+"°",A.cx+A.s*1.25*Math.cos(ta),A.cy-A.s*1.25*Math.sin(ta)+5,C.terra,F(14,800),"center"); const [x,y]=A.P(Zc(z.re/2,z.im/2)); text(ctx,"r = "+dn(o.r,1),x-8,y-8,C.ink,F(14,800),"right"); } }
+// 9 De Moivre powers
+const DMZ = [
+  {t:"1 + i", r:Math.SQRT2, th:45, rs:"√2"},
+  {t:"√3 + i", r:2, th:30, rs:"2"},
+  {t:"cos 40° + i sin 40°", r:1, th:40, rs:"1"},
+  {t:"0.9(cos 50° + i sin 50°)", r:0.9, th:50, rs:"0.9"},
+];
+function drawDMV(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, D=DMZ[o.z], P=[...Array(o.n+1)].map((_,k)=>cis(D.r**k,D.th*k)), R=Math.max(1.4,...P.map(zabs))*1.08, A=argF(ctx,w,h,R,cp);
+  ctx.save(); ctx.strokeStyle=C.sage; ctx.lineWidth=cp?1.2:2; ctx.beginPath(); P.forEach((z,k)=>{ const [x,y]=A.P(z); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke(); ctx.restore();
+  P.forEach((z,k)=>{ const [x,y]=A.P(z), last=k===o.n; if(k&&!last) circle(ctx,x,y,cp?2:4,C.olive,C.ink,1); if(!cp&&k&&!last&&o.n<=8) text(ctx,"z"+spw(k),x+7,y-7,C.muted,F(12,800),"left"); });
+  zvec(ctx,A,P[o.n],C.terra,"z"+spw(o.n)+" = "+zs(P[o.n]),cp); }
+// 10 nth roots
+const ROOTW = [
+  {t:"1", R:1, ph:0},
+  {t:"i", R:1, ph:90},
+  {t:"−8", R:8, ph:180},
+  {t:"16i", R:16, ph:90},
+  {t:"−4 + 4√3 i", R:8, ph:120},
+];
+const rtList = (W,n) => [...Array(n)].map((_,k)=>cis(W.R**(1/n),(W.ph+360*k)/n));
+function drawRT(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, W=ROOTW[o.w], L=rtList(W,o.n), rr0=W.R**(1/o.n), R=Math.max(1.3,rr0*1.35), A=argF(ctx,w,h,R,cp);
+  ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=C.line; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(A.cx,A.cy,rr0*A.s,0,7); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.fillStyle=C.apricot; ctx.globalAlpha=0.3; ctx.strokeStyle=C.terra; ctx.lineWidth=cp?1.2:2; ctx.beginPath(); L.forEach((z,k)=>{ const [x,y]=A.P(z); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1; ctx.stroke(); ctx.restore();
+  L.forEach((z,k)=>{ const [x,y]=A.P(z); circle(ctx,x,y,cp?3:6,k?C.olive:C.terra,C.ink,1); if(!cp) text(ctx,"z"+String(k).split("").map(c=>"₀₁₂₃₄₅₆₇₈₉"[+c]).join(""),x+(z.re>=-0.01?9:-9),y+(z.im>=0?-8:18),k?C.olive:C.terra,F(13,800),z.re>=-0.01?"left":"right"); });
+  if(!cp) text(ctx,`${o.n} roots of ${W.t}: modulus ${dn(rr0,3)}, ${dn(360/o.n,1)}° apart`,14,26,C.ink,F(fitF(`${o.n} roots of −4 + 4√3 i: modulus 0.000, 000.0° apart`,15,w-28),800),"left"); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  intro:{ vis:[["ip",{n:2}]], cap:"Two quarter turns from 1 land on −1: that's why i² = −1.",
+    keys:[["i² = −1","i is defined so that i² = −1, so √−1 = i."],["√−k","√−16 = √16 × √−1 = 4i."],["n mod 4","iⁿ depends only on the remainder when n is divided by 4."]],
+    f:"i, −1, −i, 1, i, …", mistake:"Writing √−9 = −3 instead of 3i." },
+  argand:{ vis:[["ag",{a:3,b:4,conj:true}]], cap:"z = 3 + 4i is the point (3, 4); |z| = 5; z̄ = 3 − 4i.",
+    keys:[["(a, b)","Real part across, imaginary part up."],["|z|","Modulus = √(a² + b²), the distance from 0."],["z̄","Conjugate: change the sign of the imaginary part."]],
+    f:"|a + bi| = √(a² + b²)", mistake:"Putting i inside the modulus: |3 + 4i| ≠ √(9 + 16i²)." },
+  addsub:{ vis:[["as",{op:0,z1:0,a:1,b:2,k:2}]], cap:"(3 + i) + (1 + 2i) = 4 + 3i: the corner of the parallelogram.",
+    keys:[["+","Add the real parts, add the imaginary parts."],["−","Subtract part by part; z₁ − z₂ = z₁ + (−z₂)."],["k·z","A real k multiplies both parts: a stretch."]],
+    f:"(a + bi) + (c + di) = (a + c) + (b + d)i", mistake:"Subtracting only the real part: 5 + 2i − (1 + 3i) ≠ 4 + 5i." },
+  mult:{ vis:[["mu",{z1:0,a:1,b:1}]], cap:"(2 + i)(1 + i) = 1 + 3i: angles add, lengths multiply.",
+    keys:[["FOIL","Expand both brackets."],["i² = −1","Replace i² by −1 and collect."],["× i","Multiplying by i turns 90° anticlockwise."]],
+    f:"(a + bi)(c + di) = (ac − bd) + (ad + bc)i", mistake:"Writing bd·i² as +bd instead of −bd." },
+  divide:{ vis:[["zd",{z1:0,a:1,b:1}]], cap:"(4 + 2i) ÷ (1 + i) = 3 − i.",
+    keys:[["× z̄₂","Multiply top and bottom by the conjugate of the bottom."],["c² + d²","The bottom becomes real."],["=","Equal complex numbers: real parts equal, imaginary parts equal."]],
+    f:"z₁/z₂ = z₁·z̄₂ / |z₂|²", mistake:"Multiplying only the top by the conjugate." },
+  quad:{ vis:[["qd",{b:-4,c:13}]], cap:"z² − 4z + 13 = 0 has roots 2 ± 3i, mirror images in the real axis.",
+    keys:[["Δ < 0","A negative discriminant gives complex roots."],["± √Δ","√(−36) = 6i."],["sum, product","Roots add to −b/a and multiply to c/a."]],
+    f:"z = (−b ± √(b² − 4ac)) / 2a", mistake:"Stopping at 'no real roots' when the question asks for complex roots." },
+  poly:{ vis:[["pl",{r:2,p:1,q:2}]], cap:"Roots 2 and 1 ± 2i: one real root and a conjugate pair.",
+    keys:[["pair","Real coefficients: if a + bi is a root, so is a − bi."],["quadratic","(z − (a + bi))(z − (a − bi)) = z² − 2az + a² + b²."],["divide","Divide the cubic by that quadratic to find the last root."]],
+    f:"z² − (sum)z + (product)", mistake:"Forgetting the theorem needs real coefficients." },
+  polar:{ vis:[["po",{r:4,t:60}]], cap:"r = 4, θ = 60°: z = 2 + 2√3 i ≈ 2 + 3.46i.",
+    keys:[["r","r = |z| = √(a² + b²)."],["θ","Find tan⁻¹|b/a|, then use a sketch to get the right quadrant."],["a, b","a = r cos θ, b = r sin θ."]],
+    f:"z = r(cos θ + i sin θ)", mistake:"Using tan⁻¹(b/a) blindly: −1 − i is at −135°, not 45°." },
+  demoivre:{ vis:[["dm",{z:0,n:6}]], cap:"Powers of 1 + i: each one is √2 times further out and 45° further round.",
+    keys:[["rⁿ","Raise the modulus to the power n."],["nθ","Multiply the argument by n."],["identities","Expand (cos θ + i sin θ)ⁿ to get formulas for cos nθ and sin nθ."]],
+    f:"(cos θ + i sin θ)ⁿ = cos nθ + i sin nθ", mistake:"Raising the angle to the power: it's nθ, not θⁿ." },
+  roots:{ vis:[["rt",{w:0,n:5}]], cap:"The five fifth roots of 1 sit on the unit circle, 72° apart.",
+    keys:[["+ 360°k","Write the argument as φ + 360°k first."],["÷ n","Divide by n and take the nth root of the modulus."],["n roots","k = 0, 1, …, n − 1 gives all n roots: a regular polygon."]],
+    f:"z = R^(1/n) cis((φ + 360°k)/n)", mistake:"Finding only one root, or listing n + 1 of them." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["argand","Cartesian form: a + bi","var(--sage)",["Real part a, imaginary part b","Best for adding and subtracting","|z| = √(a² + b²)","Conjugate a − bi","Divide using the conjugate"]],
+  ["polar","Polar form: r(cos θ + i sin θ)","var(--apricot)",["Modulus r, argument θ","Best for multiplying, powers and roots","Multiply: r's multiply, θ's add","Powers: rⁿ, nθ (De Moivre)","Roots: R^(1/n), (φ + 360°k)/n"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,3,4,5,6].map(n=>{ const v=Math.SQRT2**n, z=cis(v,45*n); return `<div class="barrow"><span><b>n = ${n}</b></span><div class="track"><i style="width:${(v/8*100).toFixed(1)}%;background:var(--sage)"></i></div><span class="v">${zs(z)}, |·| = ${dn(v)}</span></div>`; }).join("") + `<p class="result">Each power of 1 + i is √2 ≈ 1.41 times longer and 45° further round, so (1 + i)⁸ = 16.</p>`;
+const AROUND = [
+  ["phone","Electronics","Engineers use complex numbers (they write j for i) to handle alternating current: the angle is the phase.",[["AC circuits","real"]],"var(--blush)"],
+  ["chart","Signals","Sound, images and phone signals are split into waves using complex numbers (the Fourier transform).",[["Fourier","neutral"]],"var(--apricot)"],
+  ["bridge","Fractals","The Mandelbrot set is drawn by squaring complex numbers again and again.",[["z² + c","neutral"]],"var(--sage)"],
+  ["pin","Quantum physics","The equations of quantum mechanics are written with i in them.",[["Physics","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"intro",label:"i² = −1",col:"var(--blush)",leaves:[["Powers","Cycle of 4."],["√−k","= i√k."]]},
+  {id:"argand",label:"Argand",col:"var(--apricot)",leaves:[["|z|","√(a² + b²)."],["z̄","a − bi."]]},
+  {id:"addsub",label:"Add, subtract",col:"var(--sage)",leaves:[["Part by part","Re, Im."],["k·z","Stretch."]]},
+  {id:"mult",label:"Multiply",col:"var(--cream)",leaves:[["i² = −1","Collect."],["× i","90° turn."]]},
+  {id:"divide",label:"Divide",col:"var(--blush)",leaves:[["× conjugate","Top and bottom."],["Equate parts","Two equations."]]},
+  {id:"quad",label:"Quadratics",col:"var(--apricot)",leaves:[["Δ < 0","Complex roots."],["Pair","a ± bi."]]},
+  {id:"poly",label:"Cubics",col:"var(--sage)",leaves:[["Conjugate root","Free root."],["Factor","Quadratic factor."]]},
+  {id:"polar",label:"Polar form",col:"var(--cream)",leaves:[["r","Modulus."],["θ","Argument."]]},
+  {id:"demoivre",label:"De Moivre",col:"var(--blush)",leaves:[["rⁿ, nθ","Powers."],["Identities","cos nθ."]]},
+  {id:"roots",label:"nth roots",col:"var(--apricot)",leaves:[["+ 360°k","Then ÷ n."],["Polygon","n points."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["intro","i² = ?","−1."],
+  ["intro","i⁷ = ?","7 = 4 + 3, so i⁷ = i³ = −i."],
+  ["intro","√−25 = ?","5i."],
+  ["argand","|5 − 12i| = ?","√(25 + 144) = 13."],
+  ["argand","Conjugate of −2 + 7i?","−2 − 7i."],
+  ["argand","z × z̄ for z = a + bi?","a² + b² (a real number)."],
+  ["addsub","(2 + 5i) − (6 − i) = ?","−4 + 6i."],
+  ["addsub","What does adding w do to every point?","Translates (slides) it by w."],
+  ["mult","(3 + 2i)(1 − i) = ?","3 − 3i + 2i − 2i² = 5 − i."],
+  ["mult","What does multiplying by i do?","Turns the point 90° anticlockwise about 0."],
+  ["divide","How do you divide by c + di?","Multiply top and bottom by c − di."],
+  ["divide","1 ÷ i = ?","−i."],
+  ["quad","Roots of z² + 9 = 0?","±3i."],
+  ["quad","Roots of z² − 2z + 5 = 0?","1 ± 2i."],
+  ["poly","If 3 − i is a root of a real cubic, what else is?","3 + i."],
+  ["poly","Quadratic with roots 1 ± 2i?","z² − 2z + 5."],
+  ["polar","Polar form of 1 + i?","√2(cos 45° + i sin 45°)."],
+  ["polar","arg(−1 − i)?","−135° (or −3π/4)."],
+  ["demoivre","State De Moivre's theorem.","(cos θ + i sin θ)ⁿ = cos nθ + i sin nθ."],
+  ["demoivre","(1 + i)⁴ = ?","(√2)⁴ cis 180° = −4."],
+  ["roots","How many 6th roots does any non-zero number have?","Six."],
+  ["roots","Angle between neighbouring nth roots?","360°/n (2π/n)."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["intro","i¹⁰ =",["1","i","−1","−i"],2,"10 = 8 + 2: i² = −1."],
+  ["intro","√−49 =",["−7","7i","−7i","49i"],1,"√49 × i."],
+  ["argand","|−6 + 8i| =",["10","2","14","√28"],0,"√(36 + 64)."],
+  ["argand","The conjugate of z is its reflection in the:",["imaginary axis","real axis","origin","line y = x"],1,"Imaginary part changes sign."],
+  ["addsub","(4 − 3i) + (−1 + 5i) =",["3 + 2i","5 + 2i","3 − 8i","3 + 8i"],0,"4 − 1 and −3 + 5."],
+  ["mult","(2 + i)(2 − i) =",["4 − i","3","5","4 + 1i"],2,"4 − i² = 5."],
+  ["mult","Multiplying by i rotates by:",["45°","90°","180°","−90°"],1,"Anticlockwise."],
+  ["divide","(5 + 5i)/(1 + 2i) =",["3 − i","1 + 3i","5 + 2.5i","3 + i"],0,"(5 + 5i)(1 − 2i)/5 = (15 − 5i)/5."],
+  ["quad","z² + 4z + 8 = 0 has roots",["−2 ± 2i","2 ± 2i","−4 ± 2i","−2 ± 4i"],0,"(−4 ± √−16)/2."],
+  ["poly","A real cubic has roots 2 and 1 + i. The third root is",["1 − i","−1 + i","−2","2i"],0,"Conjugate pair."],
+  ["polar","arg(−√3 + i) =",["30°","150°","−30°","120°"],1,"Second quadrant, reference angle 30°."],
+  ["demoivre","(cos 20° + i sin 20°)⁹ =",["−1","1","i","cos 29° + i sin 29°"],0,"cis 180°."],
+  ["roots","The cube roots of 1 are 120° apart and have modulus",["1","3","1/3","√3"],0,"1^(1/3) = 1."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Plot on an Argand diagram","Real part across, imaginary part up; label each point.","Plot z, z̄ and iz for z = 2 + i."],
+  ["Express in the form a + bi","Simplify fully; i² = −1, no i on the bottom.","Express (3 + i)/(1 − i) in the form a + bi."],
+  ["Find the real numbers","Equate real parts and imaginary parts.","Find x and y if (x + iy)(2 − i) = 5i."],
+  ["Write in polar form","Find r and θ (draw a sketch for the quadrant).","Write −1 + √3 i in polar form."],
+  ["Use De Moivre's theorem","Convert to polar, apply the power, convert back.","Use De Moivre to find (1 − i)⁶."],
+  ["Show that … is a root","Substitute it in and show the result is 0.","Show 1 + 2i is a root of z³ − z² + 3z + 5 = 0."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const zt = (a,b) => zs(Zc(a,b),0);
+const PTYPES = {
+  modq:{ name:"Modulus", gen(){ const [p,q]=pick([[3,4],[5,12],[8,15],[6,8],[7,24],[9,12],[20,21],[12,16]]), sw=Math.random()<0.5, a=(sw?q:p)*pick([1,-1]), b=(sw?p:q)*pick([1,-1]), ans=Math.hypot(a,b);
+      return { q:`Find <b>|${zt(a,b)}|</b>.`, ans, tol:0.4, unit:"", steps:[`|a + bi| = √(a² + b²)`,`= √(${a*a} + ${b*b}) = √${a*a+b*b}`,`= ${ans}`] }; } },
+  mulq:{ name:"Multiply", gen(){ const a=nz(-6,6), b=nz(-6,6), c=nz(-6,6), d=nz(-6,6), re=a*c-b*d, im=a*d+b*c, wantIm=Math.random()<0.5, ans=wantIm?im:re;
+      return { q:`Find the <b>${wantIm?"imaginary":"real"} part</b> of <b>(${zt(a,b)})(${zt(c,d)})</b>.`, ans, tol:0.4, unit:"", steps:[`= ${mn(a*c)} + (${mn(a*d)})i + (${mn(b*c)})i + (${mn(b*d)})i²`,`i² = −1, so = (${mn(a*c)} − (${mn(b*d)})) + (${mn(a*d)} + (${mn(b*c)}))i`,`= ${zt(re,im)}: ${wantIm?"imaginary":"real"} part ${ans}`] }; } },
+  divq:{ name:"Divide", gen(){ const p=nz(-5,5), r=nz(-5,5), c=nz(-4,4), d=nz(-4,4), z1=zmul(Zc(p,r),Zc(c,d)), wantIm=Math.random()<0.5, ans=wantIm?r:p, N=c*c+d*d;
+      return { q:`Find the <b>${wantIm?"imaginary":"real"} part</b> of <b>(${zt(z1.re,z1.im)}) ÷ (${zt(c,d)})</b>.`, ans, tol:0.4, unit:"", steps:[`Multiply top and bottom by ${zt(c,-d)}`,`Bottom: ${c*c} + ${d*d} = ${N}; top: ${zt(p*N,r*N)}`,`= ${zt(p,r)}: ${wantIm?"imaginary":"real"} part ${ans}`] }; } },
+  argq:{ name:"Argument", gen(){ const a=nz(-6,6), b=nz(-6,6), ref=Math.atan(Math.abs(b/a))*180/Math.PI, ans=Math.round(Math.atan2(b,a)*1800/Math.PI)/10;
+      const quad = a>0&&b>0? "first quadrant: θ = α" : a<0&&b>0? "second quadrant: θ = 180° − α" : a<0? "third quadrant: θ = −(180° − α)" : "fourth quadrant: θ = −α";
+      return { q:`Find the principal argument of <b>${zt(a,b)}</b> in degrees (between −180° and 180°), to one decimal place.`, ans, tol:0.11, unit:"°", steps:[`Reference angle α = tan⁻¹(${Math.abs(b)}/${Math.abs(a)}) = ${dn(ref,2)}°`,`The point is in the ${quad}`,`θ = ${dn(ans,1)}°`] }; } },
+  demq:{ name:"De Moivre", gen(){ const sa=pick([1,-1]), sb=pick([1,-1]), n=rnd(2,12), th=Math.atan2(sb,sa)*180/Math.PI; let z=Zc(1,0); for(let k=0;k<n;k++) z=zmul(z,Zc(sa,sb)); const wantIm=Math.random()<0.5, ans=Math.round(wantIm?z.im:z.re);
+      return { q:`Use De Moivre's theorem to find the <b>${wantIm?"imaginary":"real"} part</b> of <b>(${zt(sa,sb)})${spw(n)}</b>.`, ans, tol:0.4, unit:"", steps:[`${zt(sa,sb)} = √2(cos ${th}° + i sin ${th}°)`,`Power: (√2)${spw(n)} = ${dn(2**(n/2),3)}, angle ${n} × ${th}° = ${n*th}°`,`= ${zt(Math.round(z.re),Math.round(z.im))}: ${wantIm?"imaginary":"real"} part ${ans}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["i³ = i.",0,"i³ = i² × i = −i."],
+  ["i¹⁰⁰ = 1.",1,"100 is a multiple of 4."],
+  ["|3 − 4i| = 5.",1,"√(9 + 16)."],
+  ["z × z̄ is always real.",1,"It's a² + b²."],
+  ["(1 + i)² = 2i.",1,"1 + 2i + i² = 2i."],
+  ["Multiplying by i reflects a point in the real axis.",0,"It rotates by 90°; the conjugate reflects."],
+  ["A quadratic with real coefficients can have roots 2 + i and 3 − i.",0,"Complex roots come in conjugate pairs: 2 ± i."],
+  ["arg(−1 − i) = 45°.",0,"It's in the third quadrant: −135°."],
+  ["(cos θ + i sin θ)³ = cos 3θ + i sin 3θ.",1,"De Moivre with n = 3."],
+  ["The equation z⁴ = 1 has exactly two solutions.",0,"Four: 1, i, −1, −i."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Arithmetic and the Argand diagram", intro:"Let z₁ = 2 + 3i and z₂ = 1 − i.",
+    parts:[["a","Plot z₁, z₂ and z₁ + z₂ on an Argand diagram.",4,"Points (2, 3), (1, −1), (3, 2) correctly placed and labelled (4)."],
+      ["b","Find |z₁ + z₂|.",3,"z₁ + z₂ = 3 + 2i (1); √(9 + 4) = √13 (2)."],
+      ["c","Express z₁/z₂ in the form a + bi.",6,"Multiply by (1 + i)/(1 + i) (2); top 2 + 2i + 3i + 3i² = −1 + 5i (2); bottom 2; −½ + 5/2 i (2)."],
+      ["d","Find the real numbers x and y such that x z₁ + y z₂ = 7i.",7,"Real: 2x + y = 0 (2); imaginary: 3x − y = 7 (2); x = 7/5, y = −14/5 (3)."]] },
+  { title:"Roots of a cubic", intro:"f(z) = z³ − 4z² + 9z − 10.",
+    parts:[["a","Show that z = 2 is a root of f(z) = 0.",3,"8 − 16 + 18 − 10 = 0 (3)."],
+      ["b","Find the quadratic factor of f(z).",5,"Divide by (z − 2) (2): z² − 2z + 5 (3)."],
+      ["c","Solve f(z) = 0.",6,"z = 2 (1); z = (2 ± √(4 − 20))/2 (2) = 1 ± 2i (3)."],
+      ["d","Explain why the complex roots are conjugates of each other.",3,"The coefficients of f are real (2), so complex roots come in conjugate pairs (1)."]] },
+  { title:"Polar form and De Moivre", intro:"Let w = 1 + √3 i.",
+    parts:[["a","Write w in polar form.",5,"r = √(1 + 3) = 2 (2); θ = tan⁻¹√3 = 60° (π/3) (2); w = 2(cos 60° + i sin 60°) (1)."],
+      ["b","Use De Moivre's theorem to find w⁶.",5,"2⁶(cos 360° + i sin 360°) (3) = 64 (2)."],
+      ["c","Find the two square roots of w, in the form a + bi.",7,"√2 cis((60° + 360°k)/2) (3): k = 0, √2 cis 30° = √6/2 + (√2/2)i (2); k = 1, −√6/2 − (√2/2)i (2)."],
+      ["d","Use De Moivre's theorem to show cos 2θ = cos²θ − sin²θ.",5,"(cos θ + i sin θ)² = cos 2θ + i sin 2θ (2); expand LHS: cos²θ − sin²θ + 2i sin θ cos θ (2); equate real parts (1)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Powers of i","Modulus and conjugate","Adding and subtracting","Multiplying","Dividing and equating parts","Quadratics with complex roots","Cubics and the conjugate root theorem","Polar form and argument","De Moivre's theorem","nth roots"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Sketch first","An Argand sketch shows the quadrant.","Polar form lab"],["i² = −1","Write it down every time.","Multiplying turns and stretches lab"],["Conjugate trick","Top and bottom, for division.","Divide using the conjugate lab"],["Free root","Conjugate pairs for real polynomials.","Conjugate pairs lab"],["+ 360°k","Before you divide by n.","nth roots lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+// 1 powers of i
+const ip = {n:3};
+function ipUpd(){ $("ipNo").textContent=ip.n; const k=ip.n%4, v=["1","i","−1","−i"][k];
+  setReadout($("ipOut"),[["Power",`i${spw(ip.n)}`],["n ÷ 4",`${Math.floor(ip.n/4)} remainder ${k}`],["So",`i${spw(ip.n)} = i${spw(k)} = ${v}`],["Turns",`${ip.n} quarter turns = ${ip.n*90}°`]]); if(ipC) ipC.redraw(); }
+slide([["ipN","n"]], ip, ipUpd);
+// 2 Argand
+const ag = {a:3,b:4,conj:true};
+$("agConj").addEventListener("click",()=>{ ag.conj=!ag.conj; $("agConj").setAttribute("aria-pressed",ag.conj); agUpd(); });
+function agUpd(){ $("agAo").textContent=mn(ag.a); $("agBo").textContent=mn(ag.b); const z=Zc(ag.a,ag.b), m2=ag.a*ag.a+ag.b*ag.b;
+  const q = ag.a===0||ag.b===0? "on an axis" : ag.a>0? (ag.b>0?"first quadrant":"fourth quadrant") : (ag.b>0?"second quadrant":"third quadrant");
+  setReadout($("agOut"),[["z",zs(z)],["Point",`(${mn(ag.a)}, ${mn(ag.b)}), ${q}`],["|z|",`√(${ag.a*ag.a} + ${ag.b*ag.b}) = ${rt(m2)}`],["Conjugate z̄",zs(Zc(ag.a,-ag.b))],["z × z̄",`${m2} = |z|²`]]); if(agC) agC.redraw(); }
+slide([["agA","a"],["agB","b"]], ag, agUpd);
+// 3 add / subtract
+const as = {op:0,z1:0,a:1,b:2,k:2};
+btnPick("asOp", ["z₁ + z₂","z₁ − z₂","k × z₁"], as, "op", ()=>asUpd());
+btnPick("asZ1", AS_Z1.map(z=>zs(z)), as, "z1", ()=>asUpd());
+function asUpd(){ $("asAo").textContent=mn(as.a); $("asBo").textContent=mn(as.b); $("asKo").textContent=dn(as.k,1); const z1=AS_Z1[as.z1], z2=Zc(as.a,as.b);
+  const rows = as.op===2? [["k × z₁",`${dn(as.k,1)}(${zs(z1)})`],["Result",zs(Zc(as.k*z1.re,as.k*z1.im))],["Modulus",`${dn(Math.abs(as.k),1)} × ${dn(zabs(z1))} = ${dn(Math.abs(as.k)*zabs(z1))}`],["Effect",as.k<0?"stretch and point the opposite way":as.k<1?"shrink":"stretch"]]
+    : (()=>{ const r=as.op? zsub(z1,z2) : zadd(z1,z2), s=as.op?"−":"+"; return [["Sum",`(${zs(z1)}) ${s} (${zs(z2)})`],["Real parts",`${mn(z1.re)} ${s} ${as.op?"("+mn(z2.re)+")":mn(z2.re)} = ${mn(r.re)}`],["Imaginary parts",`${mn(z1.im)} ${s} ${as.op?"("+mn(z2.im)+")":mn(z2.im)} = ${mn(r.im)}`],["Result",zs(r)]]; })();
+  setReadout($("asOut"),rows); if(asC) asC.redraw(); }
+slide([["asA","a"],["asB","b"],["asK","k"]], as, asUpd);
+// 4 multiply
+const mu = {z1:0,a:1,b:1};
+btnPick("muZ1", MU_Z1.map(z=>zs(z)), mu, "z1", ()=>muUpd());
+function muUpd(){ $("muAo").textContent=mn(mu.a); $("muBo").textContent=mn(mu.b); const z1=MU_Z1[mu.z1], z2=Zc(mu.a,mu.b), p=zmul(z1,z2);
+  setReadout($("muOut"),[["Expand",`(${zs(z1)})(${zs(z2)})`],["i² = −1",`(${mn(z1.re*z2.re)} ${z1.im*z2.im<0?"+":"−"} ${Math.abs(z1.im*z2.im)}) + (${mn(z1.re*z2.im)} + ${mn(z1.im*z2.re)})i`.replace(/\+ −/g,"− ")],["Product",zs(p)],["Moduli",`${dn(zabs(z1))} × ${dn(zabs(z2))} = ${dn(zabs(p))}`]]); if(muC) muC.redraw(); }
+slide([["muA","a"],["muB","b"]], mu, muUpd);
+// 5 divide
+const zd = {z1:0,a:1,b:1};
+btnPick("zdZ1", ZD_Z1.map(z=>zs(z)), zd, "z1", ()=>zdUpd());
+function zdUpd(){ $("zdAo").textContent=mn(zd.a); $("zdBo").textContent=mn(zd.b); const z1=ZD_Z1[zd.z1], z2=Zc(zd.a,zd.b);
+  if(!zd.a&&!zd.b){ setReadout($("zdOut"),[["z₂","0"],["Division","not defined: you can't divide by 0"]]); if(zdC) zdC.redraw(); return; }
+  const cj=Zc(zd.a,-zd.b), top=zmul(z1,cj), N=zd.a*zd.a+zd.b*zd.b;
+  setReadout($("zdOut"),[["Multiply by",`(${zs(cj)}) / (${zs(cj)})`],["Top",`(${zs(z1)})(${zs(cj)}) = ${zs(top)}`],["Bottom",`${zd.a*zd.a} + ${zd.b*zd.b} = ${N}`],["Answer",`${zs(top)} over ${N} = ${zs(zdiv(z1,z2))}`]]); if(zdC) zdC.redraw(); }
+slide([["zdA","a"],["zdB","b"]], zd, zdUpd);
+// 6 quadratic
+const qd = {b:-4,c:13};
+function qdUpd(){ $("qdBo").textContent=mn(qd.b); $("qdCo").textContent=mn(qd.c); const [r1,r2,D]=qdRoots(qd.b,qd.c);
+  const eq=`z² ${qd.b<0?"−":"+"} ${Math.abs(qd.b)}z ${qd.c<0?"−":"+"} ${Math.abs(qd.c)} = 0`.replace(" + 0z","").replace(" − 0z","").replace(" + 0 ="," =").replace(" − 0 ="," =");
+  setReadout($("qdOut"),[["Equation",eq],["b² − 4c",`${qd.b*qd.b} − ${4*qd.c} = ${mn(D)}`],["√(b² − 4c)",D<0?`√(${mn(D)}) = ${dn(Math.sqrt(-D))}i`:dn(Math.sqrt(D))],["Roots",D===0?zs(r1):`${zs(r1)} and ${zs(r2)}`],["Check",`sum ${dn(r1.re+r2.re)} = −b, product ${dn(zmul(r1,r2).re)} = c`]]); if(qdC) qdC.redraw(); }
+slide([["qdB","b"],["qdC2","c"]], qd, qdUpd);
+// 7 cubic
+const pl = {r:2,p:1,q:2};
+function plUpd(){ $("plRo").textContent=mn(pl.r); $("plPo").textContent=mn(pl.p); $("plQo").textContent=pl.q; const {r,p,q}=pl, m=p*p+q*q, B=-2*p-r, Cc=m+2*p*r, D=-r*m;
+  const term=(v,s)=> v===0? "" : ` ${v<0?"−":"+"} ${Math.abs(v)===1&&s?"":Math.abs(v)}${s}`;
+  setReadout($("plOut"),[["Roots",`${mn(r)}, ${zs(Zc(p,q))}, ${zs(Zc(p,-q))}`],["Quadratic factor",`z²${term(-2*p,"z")}${term(m,"")}`],["Cubic",`z³${term(B,"z²")}${term(Cc,"z")}${term(D,"")}`],["Constant term",`−r(p² + q²) = ${mn(D)}`]]); if(plC) plC.redraw(); }
+slide([["plR","r"],["plP","p"],["plQ","q"]], pl, plUpd);
+// 8 polar
+const po = {r:4,t:60};
+function poUpd(){ $("poRo").textContent=dn(po.r,1); $("poTo").textContent=mn(po.t)+"°"; const z=cis(po.r,po.t);
+  setReadout($("poOut"),[["Polar",`${dn(po.r,1)}(cos ${mn(po.t)}° + i sin ${mn(po.t)}°)`],["a = r cos θ",`${dn(po.r,1)} × ${dn(Math.cos(po.t*Math.PI/180),4)} = ${dn(z.re,3)}`],["b = r sin θ",`${dn(po.r,1)} × ${dn(Math.sin(po.t*Math.PI/180),4)} = ${dn(z.im,3)}`],["Cartesian",zs(z)],["In radians",`θ = ${dn(po.t*Math.PI/180,3)}`]]); if(poC) poC.redraw(); }
+slide([["poR","r"],["poT","t"]], po, poUpd);
+// 9 De Moivre
+const dmv = {z:0,n:4};
+btnPick("dmPick", DMZ.map(d=>d.t), dmv, "z", ()=>dmUpd());
+function dmUpd(){ $("dmNo").textContent=dmv.n; const D=DMZ[dmv.z], n=dmv.n, zn=cis(D.r**n,D.th*n), red=((D.th*n+180)%360+360)%360-180;
+  setReadout($("dmOut"),[["z",`${D.rs}(cos ${D.th}° + i sin ${D.th}°)`],[`z${spw(n)}`,`${D.rs}${spw(n)}(cos ${D.th*n}° + i sin ${D.th*n}°)`],["Modulus",`${D.rs}${spw(n)} = ${dn(D.r**n,3)}`],["Angle",`${n} × ${D.th}° = ${D.th*n}°${red!==D.th*n?` (same as ${red}°)`:""}`],["Cartesian",zs(zn,3)]]); if(dmC) dmC.redraw(); }
+slide([["dmN","n"]], dmv, dmUpd);
+// 10 roots
+const rtv = {w:0,n:3};
+btnPick("rtPick", ROOTW.map(w=>w.t), rtv, "w", ()=>rtUpd());
+function rtUpd(){ $("rtNo").textContent=rtv.n; const W=ROOTW[rtv.w], n=rtv.n, L=rtList(W,n);
+  setReadout($("rtOut"),[["w",`${W.t} = ${W.R}(cos ${W.ph}° + i sin ${W.ph}°)`],["General root",`${W.R}^(1/${n}) cis((${W.ph}° + 360°k)/${n})`],["Modulus",dn(W.R**(1/n),4)],["Angles",L.map((_,k)=>dn((W.ph+360*k)/n,1)+"°").join(", ")],["z₀",zs(L[0],3)]]); if(rtC) rtC.redraw(); }
+slide([["rtN","n"]], rtv, rtUpd);
+
+/* ================= CREATE CANVASES ================= */
+let ipC=null, agC=null, asC=null, muC=null, zdC=null, qdC=null, plC=null, poC=null, dmC=null, rtC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const n=reduce?8:1+Math.floor((heroT*1.5)%12); drawDMV(s.ctx,s.w,s.h,{z:0,n,compact:true}); }, 440);
+ipC = makeCanvas($("ipC"), 0.55, 260, s => drawIP(s.ctx,s.w,s.h,ip), 440);
+agC = makeCanvas($("agC"), 0.6, 260, s => drawAG(s.ctx,s.w,s.h,ag), 460);
+asC = makeCanvas($("asC"), 0.6, 260, s => drawAS(s.ctx,s.w,s.h,as), 460);
+muC = makeCanvas($("muC"), 0.6, 260, s => drawMU(s.ctx,s.w,s.h,mu), 460);
+zdC = makeCanvas($("zdC"), 0.6, 260, s => drawZD(s.ctx,s.w,s.h,zd), 460);
+qdC = makeCanvas($("qdC"), 0.6, 260, s => drawQD(s.ctx,s.w,s.h,qd), 460);
+plC = makeCanvas($("plC"), 0.6, 260, s => drawPL(s.ctx,s.w,s.h,pl), 460);
+poC = makeCanvas($("poC"), 0.6, 260, s => drawPO(s.ctx,s.w,s.h,po), 460);
+dmC = makeCanvas($("dmC"), 0.6, 260, s => drawDMV(s.ctx,s.w,s.h,dmv), 460);
+rtC = makeCanvas($("rtC"), 0.6, 260, s => drawRT(s.ctx,s.w,s.h,rtv), 460);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  ip:(s,o)=>drawIP(s.ctx,s.w,s.h,{...o,compact:true}), ag:(s,o)=>drawAG(s.ctx,s.w,s.h,{...o,compact:true}), as:(s,o)=>drawAS(s.ctx,s.w,s.h,{...o,compact:true}),
+  mu:(s,o)=>drawMU(s.ctx,s.w,s.h,{...o,compact:true}), zd:(s,o)=>drawZD(s.ctx,s.w,s.h,{...o,compact:true}), qd:(s,o)=>drawQD(s.ctx,s.w,s.h,{...o,compact:true}),
+  pl:(s,o)=>drawPL(s.ctx,s.w,s.h,{...o,compact:true}), po:(s,o)=>drawPO(s.ctx,s.w,s.h,{...o,compact:true}), dm:(s,o)=>drawDMV(s.ctx,s.w,s.h,{...o,compact:true}),
+  rt:(s,o)=>drawRT(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["as",{op:0,z1:0,a:1,b:2,k:2}], n2:["mu",{z1:0,a:0,b:1}], n3:["rt",{w:0,n:6}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+ipUpd(); agUpd(); asUpd(); muUpd(); zdUpd(); qdUpd(); plUpd(); poUpd(); dmUpd(); rtUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

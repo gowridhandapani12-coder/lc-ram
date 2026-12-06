@@ -1,0 +1,772 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:6@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 6</span>
+          <h1 style="margin-top:12px">Functions.<br>One input,<br><em>exactly one output.</em></h1>
+          <p class="lede">What a function is, as a rule and as a mapping between sets. Composite functions. Linear, quadratic and cubic graphs, and the vertex form of a quadratic. Exponential and logarithmic graphs. Injective, surjective and bijective functions, inverse functions, and why the graph of an inverse is a reflection in y = x.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated graph of an exponential curve and its inverse, the logarithm, reflected in the line y equals x"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/11</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Eleven sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 6 (Functions) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. Before: Chapter 5 Real Numbers. Next: Chapter 7 Indices and Logarithms.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the function and watch the graph.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="intro">
+        <div class="labhead"><span class="pill t">Function machine</span><p class="goal">A function takes each input and gives back exactly one output. Feed a number into the machine and see where the pair (input, output) lands on the graph. The graph of f is all those points.</p></div>
+        <div class="panel sim">
+          <canvas id="imC" aria-label="A function machine turning the input into the output, beside the graph of the function"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Rule</span><div class="btns" id="imRule"></div></div>
+            <div class="ctl"><label for="imX">Input x <output id="imXo">2</output></label><input type="range" id="imX" min="-4" max="4" step="1" value="2"></div>
+          </div>
+          <div class="readout" id="imOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Which rules give the same output for two different inputs?</div><div class="try"><b>2</b>Find an input that gives output 0 for each rule.</div><div class="try"><b>3</b>Why can a machine never give two outputs for one input?</div></div>
+      </div>
+
+      <div class="lab" data-lab="mapping" hidden>
+        <div class="labhead"><span class="pill t">Arrow diagrams</span><p class="goal">A function maps every element of the domain to exactly one element of the codomain. The range is the set of outputs actually hit. If an input has two arrows, or none, it's not a function.</p></div>
+        <div class="panel sim">
+          <canvas id="mpC" aria-label="Arrow diagram from the domain to the codomain"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Mapping</span><div class="btns" id="mpPick"></div></div>
+          </div>
+          <div class="readout" id="mpOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Which mapping is not a function, and why?</div><div class="try"><b>2</b>For x ↦ x², why is the range smaller than the codomain?</div><div class="try"><b>3</b>Fix the last mapping by changing its domain.</div></div>
+      </div>
+
+      <div class="lab" data-lab="composite" hidden>
+        <div class="labhead"><span class="pill t">Machines in a row</span><p class="goal">f(g(x)), written fg(x) or f∘g(x), means do g first, then f. Usually f(g(x)) ≠ g(f(x)): order matters. Follow one number through both orders.</p></div>
+        <div class="panel sim">
+          <canvas id="cmC" aria-label="Two rows of function machines: g then f, and f then g"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="cmA">f(x) = ax + b: a <output id="cmAo">2</output></label><input type="range" id="cmA" min="-3" max="3" step="1" value="2"></div>
+            <div class="ctl"><label for="cmB">b <output id="cmBo">−3</output></label><input type="range" id="cmB" min="-5" max="5" step="1" value="-3"></div>
+            <div class="ctl"><label for="cmCc">g(x) = x² + c: c <output id="cmCo">1</output></label><input type="range" id="cmCc" min="-5" max="5" step="1" value="1"></div>
+            <div class="ctl"><label for="cmX">x <output id="cmXo">2</output></label><input type="range" id="cmX" min="-4" max="4" step="1" value="2"></div>
+          </div>
+          <div class="readout" id="cmOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find x where f(g(x)) = g(f(x)) for the starting functions.</div><div class="try"><b>2</b>Can you choose a, b, c so the two orders always agree?</div><div class="try"><b>3</b>Write f(g(x)) as a formula and check it with the machine.</div></div>
+      </div>
+
+      <div class="lab" data-lab="linquad" hidden>
+        <div class="labhead"><span class="pill t">Key features</span><p class="goal">A linear function y = mx + c is a straight line: slope m, y-intercept c. A quadratic y = ax² + bx + c is a parabola: ∪ if a &gt; 0, ∩ if a &lt; 0, symmetric about x = −b/2a. Read the intercepts and turning point.</p></div>
+        <div class="panel sim">
+          <canvas id="lqC" aria-label="Graph of the linear or quadratic function with its key points marked"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Type</span><div class="btns" id="lqMode"><button data-m="quad" aria-pressed="true">Quadratic</button><button data-m="lin" aria-pressed="false">Linear</button></div></div>
+            <div class="ctl"><label for="lqS1"><span id="lqL1">a</span> <output id="lqS1o">1</output></label><input type="range" id="lqS1" min="-3" max="3" step="0.5" value="1"></div>
+            <div class="ctl"><label for="lqS2"><span id="lqL2">b</span> <output id="lqS2o">−2</output></label><input type="range" id="lqS2" min="-8" max="8" step="1" value="-2"></div>
+            <div class="ctl"><label for="lqS3"><span id="lqL3">c</span> <output id="lqS3o">−3</output></label><input type="range" id="lqS3" min="-10" max="10" step="1" value="-3"></div>
+          </div>
+          <div class="readout" id="lqOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make a quadratic with its turning point on the y-axis.</div><div class="try"><b>2</b>What does c always tell you, for both types?</div><div class="try"><b>3</b>Make a line with a negative slope through (0, 4).</div></div>
+      </div>
+
+      <div class="lab" data-lab="vertex" hidden>
+        <div class="labhead"><span class="pill t">Move the parabola</span><p class="goal">y = a(x − h)² + k is y = x² (dashed) stretched by a, moved h to the right and k up. The turning point is (h, k), so this form shows the maximum or minimum value straight away.</p></div>
+        <div class="panel sim">
+          <canvas id="vxC" aria-label="The parabola y equals x squared dashed, and the transformed parabola with its turning point"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="vxA">a <output id="vxAo">1</output></label><input type="range" id="vxA" min="-3" max="3" step="0.5" value="1"></div>
+            <div class="ctl"><label for="vxH">h <output id="vxHo">3</output></label><input type="range" id="vxH" min="-6" max="6" step="1" value="3"></div>
+            <div class="ctl"><label for="vxK">k <output id="vxKo">−4</output></label><input type="range" id="vxK" min="-8" max="8" step="1" value="-4"></div>
+          </div>
+          <div class="readout" id="vxOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Write x² − 6x + 5 in vertex form. Set the sliders to check.</div><div class="try"><b>2</b>What happens when a is negative?</div><div class="try"><b>3</b>When does the parabola have no real roots?</div></div>
+      </div>
+
+      <div class="lab" data-lab="cubic" hidden>
+        <div class="labhead"><span class="pill t">Three roots</span><p class="goal">A cubic y = a(x − r₁)(x − r₂)(x − r₃) crosses the x-axis at its roots. If a &gt; 0 it rises to the right; if a &lt; 0 it falls. It has up to two turning points. A repeated root makes it touch the axis.</p></div>
+        <div class="panel sim">
+          <canvas id="cuC" aria-label="Graph of the cubic with roots and turning points marked"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="cuA">a <output id="cuAo">1</output></label><input type="range" id="cuA" min="-2" max="2" step="0.5" value="1"></div>
+            <div class="ctl"><label for="cuR1">r₁ <output id="cuR1o">−2</output></label><input type="range" id="cuR1" min="-5" max="5" step="1" value="-2"></div>
+            <div class="ctl"><label for="cuR2">r₂ <output id="cuR2o">1</output></label><input type="range" id="cuR2" min="-5" max="5" step="1" value="1"></div>
+            <div class="ctl"><label for="cuR3">r₃ <output id="cuR3o">3</output></label><input type="range" id="cuR3" min="-5" max="5" step="1" value="3"></div>
+          </div>
+          <div class="readout" id="cuOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make two roots equal. What does the graph do there?</div><div class="try"><b>2</b>How is the y-intercept related to the roots?</div><div class="try"><b>3</b>Make all three roots equal.</div></div>
+      </div>
+
+      <div class="lab" data-lab="expo" hidden>
+        <div class="labhead"><span class="pill t">Growth and decay</span><p class="goal">y = a·bˣ multiplies by b every time x goes up by 1. b &gt; 1 is growth, 0 &lt; b &lt; 1 is decay. Every such graph passes through (0, a) and gets closer and closer to the x-axis without touching it (an asymptote).</p></div>
+        <div class="panel sim">
+          <canvas id="exC" aria-label="Graph of the exponential function with its asymptote"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="exA">a <output id="exAo">1</output></label><input type="range" id="exA" min="0.5" max="5" step="0.5" value="1"></div>
+            <div class="ctl"><label for="exB">b <output id="exBo">2</output></label><input type="range" id="exB" min="0.2" max="3" step="0.1" value="2"></div>
+            <div class="ctl"><span class="lbl">Special base</span><div class="btns"><button id="exE">Use e ≈ 2.718</button></div></div>
+          </div>
+          <div class="readout" id="exOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Set b = 1. Why isn't that exponential?</div><div class="try"><b>2</b>Compare b = 2 and b = 0.5. What symmetry do you see?</div><div class="try"><b>3</b>Change a. Which point moves?</div></div>
+      </div>
+
+      <div class="lab" data-lab="logs" hidden>
+        <div class="labhead"><span class="pill t">Logs undo powers</span><p class="goal">y = log_b x asks "b to what power gives x?". Its graph is y = bˣ (dashed) reflected in y = x. It always passes through (1, 0) and (b, 1), only exists for x &gt; 0, and the y-axis is an asymptote.</p></div>
+        <div class="panel sim">
+          <canvas id="lgC" aria-label="Graph of the logarithm, the matching exponential dashed, and the line y equals x"></canvas>
+          <div class="controls">
+            <div class="ctl"><label for="lgB">Base b <output id="lgBo">2</output></label><input type="range" id="lgB" min="1.5" max="10" step="0.5" value="2"></div>
+            <div class="ctl"><label for="lgX">Evaluate at x = <output id="lgXo">8</output></label><input type="range" id="lgX" min="0.25" max="16" step="0.25" value="8"></div>
+            <div class="ctl"><span class="lbl">Special base</span><div class="btns"><button id="lgE">ln (base e)</button></div></div>
+          </div>
+          <div class="readout" id="lgOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Why is log_b 1 = 0 for every base?</div><div class="try"><b>2</b>Find log₂ 8 and log₂ 0.25 with the slider.</div><div class="try"><b>3</b>Where is log_b x negative?</div></div>
+      </div>
+
+      <div class="lab" data-lab="jective" hidden>
+        <div class="labhead"><span class="pill t">Horizontal line test</span><p class="goal">Injective (one-to-one): no horizontal line meets the graph more than once. Surjective (onto): every value in the codomain is hit, so the range equals the codomain. Bijective: both. Change the domain and codomain and drag the line.</p></div>
+        <div class="panel sim">
+          <canvas id="jcC" aria-label="Graph of the function over its domain, with a horizontal line and the codomain marked on the y-axis"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Function</span><div class="btns" id="jcFn"></div></div>
+            <div class="ctl"><span class="lbl">Domain</span><div class="btns" id="jcDom"><button data-v="R" aria-pressed="true">ℝ</button><button data-v="P" aria-pressed="false">x ≥ 0</button></div></div>
+            <div class="ctl"><span class="lbl">Codomain</span><div class="btns" id="jcCod"><button data-v="R" aria-pressed="false">ℝ</button><button data-v="P" aria-pressed="true">y ≥ 0</button></div></div>
+            <div class="ctl"><label for="jcK">Line y = <output id="jcKo">4</output></label><input type="range" id="jcK" min="-4" max="9" step="0.5" value="4"></div>
+          </div>
+          <div class="readout" id="jcOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Make x² bijective by choosing the domain and codomain.</div><div class="try"><b>2</b>Why is eˣ never surjective onto ℝ?</div><div class="try"><b>3</b>Which of these is bijective from ℝ to ℝ?</div></div>
+      </div>
+
+      <div class="lab" data-lab="inverse" hidden>
+        <div class="labhead"><span class="pill t">Undo it</span><p class="goal">The inverse f⁻¹ undoes f: f⁻¹(f(x)) = x. To find it, write y = f(x), make x the subject, then swap the letters. Only bijective functions have inverses, so sometimes the domain must be restricted.</p></div>
+        <div class="panel sim">
+          <canvas id="ivC" aria-label="The steps of finding the inverse function, one per line"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Function</span><div class="btns" id="ivPick"></div></div>
+            <div class="ctl"><span class="lbl">Step</span><div class="btns"><button id="ivBack">← Back</button><button class="primary" id="ivStep">Next step →</button></div></div>
+            <div class="ctl"><label for="ivX">Check with x = <output id="ivXo">4</output></label><input type="range" id="ivX" min="3" max="8" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="ivOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Cover the steps and find each inverse yourself.</div><div class="try"><b>2</b>Why does √(x − 1) need x ≥ 1, and its inverse x ≥ 0?</div><div class="try"><b>3</b>Check f(f⁻¹(x)) = x too.</div></div>
+      </div>
+
+      <div class="lab" data-lab="invgraph" hidden>
+        <div class="labhead"><span class="pill t">Mirror in y = x</span><p class="goal">If (a, b) is on the graph of f, then (b, a) is on the graph of f⁻¹. Swapping coordinates reflects the point in the line y = x, so the whole graph of f⁻¹ is the mirror image of f. Slide the point along f.</p></div>
+        <div class="panel sim">
+          <canvas id="igC" aria-label="The function, its inverse and the line y equals x, with a point and its mirror image"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">f</span><div class="btns" id="igFn"></div></div>
+            <div class="ctl"><label for="igT">Point on f <output id="igTo">50%</output></label><input type="range" id="igT" min="0" max="100" step="1" value="50"></div>
+          </div>
+          <div class="readout" id="igOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Where do f and f⁻¹ meet? Is it always on y = x?</div><div class="try"><b>2</b>Why is only half of x² used?</div><div class="try"><b>3</b>Sketch y = eˣ and y = ln x on one diagram.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Functions"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Know the shape</h2></div><p>Recognise each family of graphs.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Exponentials and logs</p><h2>Growth, decay and the inverse</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>y = 2ˣ</h3><p>Growth: doubles each step.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>y = (½)ˣ</h3><p>Decay: halves each step.</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>y = log₂ x</h3><p>The inverse of 2ˣ.</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">x² against 2ˣ</p><h2>Exponentials win in the end</h2></div><p>Values at x = 1 to 8.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Functions around you</p><h2>Where you'll use them</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. This chapter is Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Functions</h3>
+          <ol class="tips">
+            <li>f(g(x)): work from the inside out. Put brackets round what you substitute.</li>
+            <li>Vertex form: complete the square, then read the turning point (h, k) and the max or min value.</li>
+            <li>Sketching: mark intercepts, turning points and asymptotes, and label the axes.</li>
+            <li>Exponential graphs pass through (0, a); log graphs through (1, 0). Show the asymptote.</li>
+            <li>Injective: horizontal line test. Surjective: is the range the whole codomain?</li>
+            <li>Inverse: y = f(x), make x the subject, swap x and y. State any domain restriction.</li>
+            <li>Graph of f⁻¹: reflect f in y = x (use the same scale on both axes).</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in function questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Functions on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Function</span><span class="big">each input → exactly one output</span><dl><dt>Range</dt><dd>outputs actually hit (⊆ codomain)</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Composite</span><span class="big">fg(x) = f(g(x)): g first, then f</span></div>
+        <div class="panel fcell"><span class="pill">Linear</span><span class="big">y = mx + c</span><dl><dt>m</dt><dd>slope</dd><dt>c</dt><dd>y-intercept</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Quadratic</span><span class="big">axis x = −b/2a</span><dl><dt>a &gt; 0</dt><dd>∪, minimum</dd><dt>a &lt; 0</dt><dd>∩, maximum</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Vertex form</span><span class="big">a(x − h)² + k → turning point (h, k)</span></div>
+        <div class="panel fcell"><span class="pill">Exponential</span><span class="big">y = a·bˣ: through (0, a), asymptote y = 0</span><dl><dt>b &gt; 1</dt><dd>growth</dd><dt>0 &lt; b &lt; 1</dt><dd>decay</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Logarithm</span><span class="big">y = log_b x ⇔ bʸ = x</span><dl><dt>Through</dt><dd>(1, 0) and (b, 1)</dd><dt>Domain</dt><dd>x &gt; 0</dd></dl></div>
+        <div class="panel fcell"><span class="pill">-jective</span><span class="big">injective: one-to-one · surjective: onto · bijective: both</span></div>
+        <div class="panel fcell"><span class="pill a">Inverse</span><span class="big">f⁻¹(f(x)) = x; graph: reflect in y = x</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 6 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  intro:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M2 12h5M17 12h5M19 10l2 2-2 2"/>',
+  mapping:'<ellipse cx="6" cy="12" rx="4" ry="8"/><ellipse cx="18" cy="12" rx="4" ry="8"/><path d="M7 8l10 2M7 14l10 2"/>',
+  composite:'<rect x="2" y="8" width="7" height="8" rx="1.5"/><rect x="15" y="8" width="7" height="8" rx="1.5"/><path d="M9 12h6"/>',
+  linquad:'<path d="M3 20L21 4"/><path d="M3 4q9 26 18 0"/>',
+  vertex:'<path d="M3 4q9 26 18 0"/><circle cx="12" cy="17" r="2"/>',
+  cubic:'<path d="M3 20c4-20 6 4 9-8s5 12 9-8"/>',
+  expo:'<path d="M3 20h18M4 19q10 0 16-15"/>',
+  logs:'<path d="M4 3v18M5 21q2-14 16-15"/>',
+  jective:'<path d="M3 12h18"/><path d="M4 20c4-20 12-20 16 0"/>',
+  inverse:'<path d="M4 9h12l-3-3M20 15H8l3 3"/>',
+  invgraph:'<path d="M3 21L21 3" stroke-dasharray="3 3"/><path d="M4 18q8 0 12-12"/><path d="M6 20q12-4 12-16" opacity=".5"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"intro", name:"What is a function?", short:"A rule giving each input exactly one output.", tint:"var(--blush)"},
+  {id:"mapping", name:"Mappings between sets", short:"Domain, codomain, range; arrow diagrams.", tint:"var(--apricot)"},
+  {id:"composite", name:"Composite functions", short:"f(g(x)): g first, then f. Order matters.", tint:"var(--sage)"},
+  {id:"linquad", name:"Linear and quadratic", short:"Slope and intercept; roots, axis and turning point.", tint:"var(--cream)"},
+  {id:"vertex", name:"Vertex form", short:"a(x − h)² + k: turning point (h, k).", tint:"var(--blush)"},
+  {id:"cubic", name:"Cubic functions", short:"Up to three roots and two turning points.", tint:"var(--apricot)"},
+  {id:"expo", name:"Exponential functions", short:"a·bˣ: growth or decay, asymptote y = 0.", tint:"var(--sage)"},
+  {id:"logs", name:"Logarithmic graphs", short:"log_b x: through (1, 0), only for x > 0.", tint:"var(--cream)"},
+  {id:"jective", name:"Injective, surjective, bijective", short:"One-to-one, onto, both.", tint:"var(--blush)"},
+  {id:"inverse", name:"Inverse functions", short:"Make x the subject and swap.", tint:"var(--apricot)"},
+  {id:"invgraph", name:"Graphs of inverses", short:"Reflect in the line y = x.", tint:"var(--sage)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["intro","explain what a function is and evaluate it"],
+  ["mapping","use domain, codomain and range, and decide if a mapping is a function"],
+  ["composite","find and evaluate composite functions"],
+  ["linquad","find the key features of linear and quadratic graphs"],
+  ["vertex","write quadratics in vertex form and find the turning point"],
+  ["cubic","sketch and interpret cubic graphs"],
+  ["expo","graph exponential functions and model growth and decay"],
+  ["logs","graph logarithmic functions"],
+  ["jective","decide whether a function is injective, surjective or bijective"],
+  ["inverse","find the inverse of a function"],
+  ["invgraph","sketch the graph of an inverse by reflecting in y = x"],
+];
+const LO_HEAD = {intro:"6.1",mapping:"6.2",composite:"6.3",linquad:"6.4",vertex:"6.5",cubic:"6.6",expo:"6.7",logs:"6.8",jective:"6.9",inverse:"6.10",invgraph:"6.11"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Function","","A rule that assigns each input exactly one output.","intro"],
+  ["Input","","A value fed into a function (x).","intro"],
+  ["Output","image","The value a function gives back, f(x).","intro"],
+  ["Domain","","The set of allowed inputs.","mapping"],
+  ["Codomain","","The set the outputs are chosen from.","mapping"],
+  ["Range","","The set of outputs actually produced.","mapping"],
+  ["Mapping","","Pairing elements of one set with elements of another.","mapping"],
+  ["Composite function","","A function made by applying one function and then another: f(g(x)).","composite"],
+  ["Linear function","","f(x) = mx + c; its graph is a straight line.","linquad"],
+  ["Slope","gradient","How much y increases for each 1 increase in x.","linquad"],
+  ["Quadratic function","","f(x) = ax² + bx + c with a ≠ 0; its graph is a parabola.","linquad"],
+  ["Axis of symmetry","","The vertical line x = −b/2a through the turning point.","linquad"],
+  ["Roots","zeros","Values of x where f(x) = 0.","linquad"],
+  ["Turning point","vertex","The highest or lowest point of a parabola.","vertex"],
+  ["Vertex form","completed square form","a(x − h)² + k.","vertex"],
+  ["Transformation","","A shift, stretch or reflection of a graph.","vertex"],
+  ["Cubic function","","f(x) = ax³ + bx² + cx + d with a ≠ 0.","cubic"],
+  ["Repeated root","","A root that appears twice; the graph touches the axis there.","cubic"],
+  ["Exponential function","","f(x) = a·bˣ with b > 0, b ≠ 1.","expo"],
+  ["Asymptote","","A line a graph gets closer and closer to but never meets.","expo"],
+  ["e","","The number 2.71828…, the natural base for growth.","expo"],
+  ["Logarithm","log","log_b x is the power of b that gives x.","logs"],
+  ["Natural logarithm","ln","The logarithm to base e.","logs"],
+  ["Injective","one-to-one","Different inputs always give different outputs.","jective"],
+  ["Surjective","onto","Every element of the codomain is an output.","jective"],
+  ["Bijective","","Both injective and surjective.","jective"],
+  ["Horizontal line test","","If a horizontal line meets the graph more than once, the function isn't injective.","jective"],
+  ["Inverse function","f⁻¹","The function that undoes f.","inverse"],
+  ["Restricted domain","","A smaller domain chosen so a function becomes injective.","inverse"],
+  ["Reflection in y = x","","Swapping the coordinates of every point: (a, b) → (b, a).","invgraph"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["codomain","Codomain"],["injective","Injective"],["surjective","Surjective"],["asymptote","Asymptote"],["composite","Composite function"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const SUP = {2:"²",3:"³"};
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+function poly(cs, v="x"){ const n=cs.length-1; let s=""; cs.forEach((c,i)=>{ const p=n-i; if(Math.abs(c)<1e-12) return; const ac=Math.abs(c), num=dn(ac,3), body=(num==="1"&&p>0?"":num)+(p>0? v+(p>1?SUP[p]:"") : ""); s += s? (c<0?" − ":" + ")+body : (c<0?"−":"")+body; }); return s||"0"; }
+const br = k => k===0? "x" : `(x ${k<0?"+":"−"} ${Math.abs(k)})`; // (x − k)
+// Generic plotter
+function pathPar(ctx,fr,F_,clip,cp){ ctx.save(); ctx.beginPath(); ctx.rect(...clip); ctx.clip(); ctx.strokeStyle=F_.col; ctx.lineWidth=(F_.lw||3)*(cp?0.7:1); if(F_.dash) ctx.setLineDash(F_.dash); ctx.beginPath(); let pen=false;
+  for(let i=0;i<=240;i++){ const t=F_.t0+(F_.t1-F_.t0)*i/240, x=F_.fx(t), y=F_.fy(t); if(!isFinite(x)||!isFinite(y)||Math.abs(y)>1e4||Math.abs(x)>1e4){ pen=false; continue; } pen? ctx.lineTo(fr.X(x),fr.Y(y)) : ctx.moveTo(fr.X(x),fr.Y(y)); pen=true; } ctx.stroke(); ctx.restore(); }
+function gplot(ctx,w,h,o){ if(!o.noBg) bg(ctx,w,h,o.bgc); const cp=o.compact||w<440; let {x0,x1,y0,y1}=o; if(o.eq){ const pw=w-(cp?48:62), ph=h-(cp?36:50), yr=(x1-x0)*ph/pw, yc=(y0+y1)/2; y0=yc-yr/2; y1=yc+yr/2; }
+  const fr=frame(ctx,w,h,{x0,x1,y0,y1,xl:"x",yl:o.yl||"y",compact:cp,xt:o.xt,yt:o.yt}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B]; fr.y0=y0; fr.y1=y1; fr.clip=clip;
+  (o.hl||[]).forEach(([y,col])=>line(ctx,fr.L,fr.Y(y),w-fr.R,fr.Y(y),col,1.2,[5,5])); (o.vl||[]).forEach(([x,col])=>line(ctx,fr.X(x),fr.T,fr.X(x),h-fr.B,col,1.2,[5,5]));
+  (o.fns||[]).forEach(F_=>{ if(F_.par){ pathPar(ctx,fr,F_,clip,cp); return; } curve(ctx,F_.f,F_.a??x0,F_.b??x1,fr.X,fr.Y,F_.col,(F_.lw||3)*(cp?0.7:1),F_.dash,clip); });
+  (o.pts||[]).forEach(([x,y,col,lab])=>{ if(!isFinite(x)||!isFinite(y)||x<x0||x>x1||y<y0||y>y1) return; circle(ctx,fr.X(x),fr.Y(y),cp?3:6,col,C.ink,1.2); if(lab&&!cp) text(ctx,lab,fr.X(x)+8,fr.Y(y)-8,C.ink,F(12,800),"left"); });
+  return fr; }
+// Intro: function machine
+const IRULES = [{t:"f(x) = 2x + 3", f:x=>2*x+3},{t:"f(x) = x²", f:x=>x*x},{t:"f(x) = 5 − x", f:x=>5-x},{t:"f(x) = x² − 2x", f:x=>x*x-2*x}];
+function drawMachine(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, R=IRULES[o.r], y=R.f(o.x), w1=Math.floor(w*(cp?0.42:0.42)), cx=w1/2, fs=cp?11:17;
+  circle(ctx,cx,h*0.16,cp?14:26,C.apricot,C.ink,1.5); text(ctx,String(o.x),cx,h*0.16+fs*0.36,C.ink,F(fs,800),"center"); line(ctx,cx,h*0.16+(cp?14:26),cx,h*0.36,C.ink,2); arrowHead(ctx,cx,h*0.36,0,1,C.ink,cp?6:9);
+  rr(ctx,cx-w1*0.4,h*0.38,w1*0.8,h*0.24,cp?6:12); ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle=C.sage; ctx.fill(); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=1.5; ctx.stroke(); text(ctx,R.t,cx,h*0.5+fs*0.36,C.ink,F(cp?9:Math.min(16,w1/12),800),"center");
+  line(ctx,cx,h*0.62,cx,h*0.8,C.ink,2); arrowHead(ctx,cx,h*0.8,0,1,C.ink,cp?6:9); circle(ctx,cx,h*0.87,cp?14:26,C.terra,C.ink,1.5); text(ctx,String(y),cx,h*0.87+fs*0.36,C["on-accent"]||"#fff",F(fs,800),"center");
+  ctx.save(); ctx.translate(w1,0); const pts=[]; for(let k=-4;k<=4;k++) pts.push([k,R.f(k),k===o.x?C.terra:C.surface]); gplot(ctx,w-w1,h,{x0:-4.5,x1:4.5,y0:Math.min(-5,...pts.map(p=>p[1]))-1,y1:Math.max(9,...pts.map(p=>p[1]))+1,fns:[{f:R.f,col:C.sage,lw:2,dash:[5,4]}],pts,compact:true,noBg:true,xt:1}); ctx.restore(); }
+// Mapping diagrams
+const MAPS = [
+  {t:"x ↦ 2x − 1", dom:[1,2,3,4], cod:[1,3,5,7,9], ar:[[1,1],[2,3],[3,5],[4,7]]},
+  {t:"x ↦ x²", dom:[-2,-1,0,1,2], cod:[0,1,2,3,4], ar:[[-2,4],[-1,1],[0,0],[1,1],[2,4]]},
+  {t:"x ↦ ±√x", dom:[0,1,4,9], cod:[-3,-2,-1,0,1,2,3], ar:[[0,0],[1,1],[1,-1],[4,2],[4,-2],[9,3],[9,-3]]},
+  {t:"x ↦ 10 − x", dom:[1,2,3,4,5], cod:[5,6,7,8,9], ar:[[1,9],[2,8],[3,7],[4,6],[5,5]]},
+  {t:"x ↦ 1/(x − 2)", dom:[1,2,3,4], cod:[-1,0.5,1], ar:[[1,-1],[3,1],[4,0.5]]},
+];
+const mapInfo = M => { const cnt=M.dom.map(d=>M.ar.filter(a=>a[0]===d).length), fn=cnt.every(c=>c===1), rng=[...new Set(M.ar.map(a=>a[1]))].sort((a,b)=>a-b); return {cnt,fn,rng}; };
+function drawMap(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, M=MAPS[o.m], I=mapInfo(M), lx=w*0.25, rx=w*0.75, ry=h*0.4, fs=cp?11:16, py=(arr,i)=>h/2+(i-(arr.length-1)/2)*Math.min(cp?20:38,(h*0.75)/arr.length);
+  [[lx,C.apricot,"domain"],[rx,C.sage,"codomain"]].forEach(([x,col,l])=>{ ctx.save(); ctx.globalAlpha=0.3; ctx.fillStyle=col; ctx.beginPath(); ctx.ellipse(x,h/2,w*0.1,ry,0,0,7); ctx.fill(); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=1.3; ctx.beginPath(); ctx.ellipse(x,h/2,w*0.1,ry,0,0,7); ctx.stroke(); if(!cp) text(ctx,l,x,h/2-ry-8,C.muted,F(13,800),"center"); });
+  M.ar.forEach(([a,b])=>{ const i=M.dom.indexOf(a), j=M.cod.indexOf(b), bad=I.cnt[i]!==1, x1=lx+(cp?12:22), y1=py(M.dom,i), x2=rx-(cp?12:22), y2=py(M.cod,j), L=Math.hypot(x2-x1,y2-y1); line(ctx,x1,y1,x2,y2,bad?C.bad:C.terra,cp?1.4:2.2); arrowHead(ctx,x2,y2,(x2-x1)/L,(y2-y1)/L,bad?C.bad:C.terra,cp?6:9); });
+  M.dom.forEach((d,i)=>text(ctx,mn(d),lx,py(M.dom,i)+fs*0.36,I.cnt[i]!==1?C.bad:C.ink,F(fs,800),"center"));
+  M.cod.forEach((c,j)=>text(ctx,String(c).replace("-","−"),rx,py(M.cod,j)+fs*0.36,I.rng.includes(c)?C.ink:C.muted,F(fs,I.rng.includes(c)?800:500),"center")); }
+// Composite: machines in a row
+function drawChain(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, f=x=>o.a*x+o.b, g=x=>x*x+o.c, fs=cp?10:15, ft=`f: ${poly([o.a,o.b])}`, gt=`g: ${poly([1,0,o.c])}`;
+  const row=(y,first,second,v1,v2,lab)=>{ const xs=[0.08,0.3,0.5,0.7,0.92].map(t=>t*w), bw=w*0.16, bh=cp?24:44; text(ctx,lab,w/2,y-bh/2-(cp?6:12),C.muted,F(cp?10:13,800),"center");
+    [[xs[0],String(o.x),C.apricot],[xs[2],dn(v1),C.surface],[xs[4],dn(v2),C.terra]].forEach(([x,t,col],k)=>{ circle(ctx,x,y,cp?13:24,col,C.ink,1.5); text(ctx,t,x,y+fs*0.36,k===2?(C["on-accent"]||"#fff"):C.ink,F(cp?9:Math.min(15,320/t.length),800),"center"); });
+    [[xs[1],first],[xs[3],second]].forEach(([x,t])=>{ rr(ctx,x-bw/2,y-bh/2,bw,bh,cp?5:9); ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle=C.sage; ctx.fill(); ctx.restore(); ctx.strokeStyle=C.ink; ctx.lineWidth=1.3; ctx.stroke(); text(ctx,t,x,y+fs*0.36,C.ink,F(cp?8:Math.min(14,bw/9),800),"center"); });
+    [[xs[0],xs[1]],[xs[1],xs[2]],[xs[2],xs[3]],[xs[3],xs[4]]].forEach(([a,b],k)=>{ const s=k%2? a+bw/2 : a+(cp?13:24), e=k%2? b-(cp?13:24) : b-bw/2; line(ctx,s,y,e-4,y,C.ink,1.5); arrowHead(ctx,e-2,y,1,0,C.ink,cp?5:8); }); };
+  row(h*0.3,gt,ft,g(o.x),f(g(o.x)),"f(g(x)): g first"); row(h*0.75,ft,gt,f(o.x),g(f(o.x)),"g(f(x)): f first"); }
+// Cubic helper
+const cubicCs = o => { const [r1,r2,r3]=[o.r1,o.r2,o.r3]; return [o.a, -o.a*(r1+r2+r3), o.a*(r1*r2+r1*r3+r2*r3), -o.a*r1*r2*r3]; };
+function cubicTP(cs){ const [A,B,Cc]=[3*cs[0],2*cs[1],cs[2]], D=B*B-4*A*Cc; if(D<=1e-12) return []; return [(-B-Math.sqrt(D))/(2*A),(-B+Math.sqrt(D))/(2*A)]; }
+// Injective / surjective data
+const JFN = [
+  {t:"2x + 1", f:x=>2*x+1, rng:{R:[-Infinity,false],P:[1,true]}, inj:{R:true,P:true}},
+  {t:"x²", f:x=>x*x, rng:{R:[0,true],P:[0,true]}, inj:{R:false,P:true}},
+  {t:"x³", f:x=>x**3, rng:{R:[-Infinity,false],P:[0,true]}, inj:{R:true,P:true}},
+  {t:"eˣ", f:Math.exp, rng:{R:[0,false],P:[1,true]}, inj:{R:true,P:true}},
+];
+const setTxt = ([lo,inc]) => lo===-Infinity? "ℝ" : `y ${inc?"≥":">"} ${lo}`;
+function jcInfo(o){ const F_=JFN[o.fn], rng=F_.rng[o.dom], cod=o.cod==="R"?[-Infinity,false]:[0,true], fits = cod[0]===-Infinity || (rng[0]>cod[0] || (rng[0]===cod[0]&&(cod[1]||!rng[1]))), surj = fits && rng[0]===cod[0] && rng[1]===cod[1], inj=F_.inj[o.dom];
+  const a=o.dom==="R"?-3.2:0, b=3.2, xs=[]; let prev=F_.f(a)-o.k; for(let i=1;i<=1600;i++){ const x=a+(b-a)*i/1600, v=F_.f(x)-o.k; if(v===0||prev*v<0) xs.push(x); prev=v; } if(Math.abs(F_.f(a)-o.k)<1e-9) xs.unshift(a);
+  return {F_,rng,cod,fits,surj,inj,xs}; }
+// Inverses
+const INV = [
+  {t:"3x − 4", f:x=>3*x-4, fi:y=>(y+4)/3, lines:[["y = 3x − 4"],["y + 4 = 3x","add 4"],["x = (y + 4)/3","divide by 3"],["f⁻¹(x) = (x + 4)/3","swap x and y"]]},
+  {t:"(x + 2)/5", f:x=>(x+2)/5, fi:y=>5*y-2, lines:[["y = (x + 2)/5"],["5y = x + 2","multiply by 5"],["x = 5y − 2","subtract 2"],["f⁻¹(x) = 5x − 2","swap x and y"]]},
+  {t:"2x³ + 1", f:x=>2*x**3+1, fi:y=>Math.cbrt((y-1)/2), lines:[["y = 2x³ + 1"],["y − 1 = 2x³","subtract 1"],["(y − 1)/2 = x³","divide by 2"],["x = ∛((y − 1)/2)","cube root"],["f⁻¹(x) = ∛((x − 1)/2)","swap x and y"]]},
+  {t:"√(x − 1), x ≥ 1", f:x=>Math.sqrt(x-1), fi:y=>y*y+1, lines:[["y = √(x − 1)"],["y² = x − 1","square both sides"],["x = y² + 1","add 1"],["f⁻¹(x) = x² + 1, x ≥ 0","swap; domain = range of f"]]},
+  {t:"1/(x − 2), x ≠ 2", f:x=>1/(x-2), fi:y=>1/y+2, lines:[["y = 1/(x − 2)"],["x − 2 = 1/y","flip both sides"],["x = 1/y + 2","add 2"],["f⁻¹(x) = 1/x + 2, x ≠ 0","swap x and y"]]},
+];
+function drawSteps(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, L=o.lines, n=Math.max(L.length,5), rh=Math.min((h-16)/n, cp?22:40), fs=cp?11:18;
+  L.forEach((s,i)=>{ const y=8+i*rh, hl=i===L.length-1; if(hl){ rr(ctx,10,y+2,w-20,rh-4,cp?5:9); ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=C.apricot; ctx.fill(); ctx.restore(); }
+    text(ctx,s[0],cp?16:28,y+rh/2+fs*0.36,C.ink,F(fs,800),"left"); if(s[1]&&!cp) text(ctx,s[1],w-24,y+rh/2+fs*0.36,C.muted,F(13,700),"right"); }); }
+// Graphs of inverses
+const IFN = [
+  {t:"2x + 1", f:x=>2*x+1, fi:y=>(y-1)/2, d:[-3.5,3.5], it:"(x − 1)/2"},
+  {t:"x², x ≥ 0", f:x=>x*x, fi:Math.sqrt, d:[0,2.9], it:"√x"},
+  {t:"eˣ", f:Math.exp, fi:Math.log, d:[-6,2.05], it:"ln x"},
+  {t:"x³", f:x=>x**3, fi:Math.cbrt, d:[-1.95,1.95], it:"∛x"},
+  {t:"(x + 3)/2", f:x=>(x+3)/2, fi:y=>2*y-3, d:[-6,8], it:"2x − 3"},
+];
+function drawInvG(ctx,w,h,o){ const F_=IFN[o.fn], t=F_.d[0]+(F_.d[1]-F_.d[0])*o.t, P=[t,F_.f(t)];
+  const fr=gplot(ctx,w,h,{x0:-6,x1:8,y0:-6,y1:8,eq:true,compact:o.compact,bgc:o.bgc,xt:2,yt:2,fns:[{f:x=>x,col:C.muted,lw:1.5,dash:[6,5]},{par:true,fx:s=>s,fy:F_.f,t0:F_.d[0],t1:F_.d[1],col:C.terra},{par:true,fx:F_.f,fy:s=>s,t0:F_.d[0],t1:F_.d[1],col:C.olive}],pts:[[P[0],P[1],C.terra,o.compact?"":`(${dn(P[0])}, ${dn(P[1])})`],[P[1],P[0],C.olive,o.compact?"":`(${dn(P[1])}, ${dn(P[0])})`]]});
+  line(ctx,fr.X(P[0]),fr.Y(P[1]),fr.X(P[1]),fr.Y(P[0]),C.apricot,1.5,[4,4]); }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  intro:{ vis:[["machine",{r:0,x:2}]], cap:"Input 2 into f(x) = 2x + 3 and out comes 7: the point (2, 7) is on the graph.",
+    keys:[["f(x)","f(x) is the output when the input is x."],["1","Each input has exactly one output."],["(x, y)","The graph of f is the set of points (x, f(x))."]],
+    f:"y = f(x)", mistake:"Reading f(x) as f times x. It means f applied to x." },
+  mapping:{ vis:[["map",{m:1}]], cap:"x ↦ x² on {−2, …, 2}: two inputs can share an output, so it's still a function. Range {0, 1, 4}.",
+    keys:[["→","Domain: the inputs. Codomain: where outputs may land."],["R","Range: the outputs actually hit. It's part of the codomain."],["✗","Two arrows from one input, or none: not a function."]],
+    f:"range ⊆ codomain", mistake:"Mixing up codomain and range. The codomain can contain values that are never hit." },
+  composite:{ vis:[["chain",{a:2,b:-3,c:1,x:2}]], cap:"g first: 2 → 5 → f → 7. f first: 2 → 1 → g → 2. Different answers.",
+    keys:[["( )","f(g(x)): replace every x in f with g(x), in brackets."],["⇄","f(g(x)) and g(f(x)) are usually different."],["→","Evaluate from the inside out."]],
+    f:"fg(x) = f(g(x))", mistake:"Doing f first for f(g(x)). The inside function, g, goes first." },
+  linquad:{ vis:[["lq",{mode:"quad",s1:1,s2:-2,s3:-3}]], cap:"y = x² − 2x − 3: roots −1 and 3, y-intercept −3, axis x = 1, minimum (1, −4).",
+    keys:[["c","Put x = 0: the y-intercept is c for both lines and quadratics."],["=0","Roots: solve f(x) = 0."],["−b/2a","Axis of symmetry and the x of the turning point."]],
+    f:"axis x = −b/2a", mistake:"Taking the y-intercept as the turning point. They're only the same if b = 0." },
+  vertex:{ vis:[["vx",{a:1,h:3,k:-4}]], cap:"(x − 3)² − 4 is x² moved 3 right and 4 down: turning point (3, −4).",
+    keys:[["h","x − h inside the bracket moves the graph h to the right."],["k","+ k moves it up k."],["a","a stretches it; a negative a flips it upside down."]],
+    f:"a(x − h)² + k → (h, k)", mistake:"Reading (x + 3)² as a shift to the right. It's 3 to the left: h = −3." },
+  cubic:{ vis:[["cub",{a:1,r1:-2,r2:1,r3:3}]], cap:"y = (x + 2)(x − 1)(x − 3): three roots, two turning points, rises to the right.",
+    keys:[["3","Up to three real roots; at least one."],["a","a > 0 rises to the right, a < 0 falls."],["( )²","A repeated root touches the axis instead of crossing."]],
+    f:"y = a(x − r₁)(x − r₂)(x − r₃)", mistake:"Writing (x + 2) for the root x = 2. The root 2 gives the factor (x − 2)." },
+  expo:{ vis:[["ex",{a:1,b:2}]], cap:"y = 2ˣ doubles every step and never touches the x-axis.",
+    keys:[["(0,a)","a·bˣ passes through (0, a)."],["×b","Each step of 1 in x multiplies y by b."],["y=0","The x-axis is an asymptote: y > 0 always."]],
+    f:"y = a·bˣ", mistake:"Thinking 2ˣ is negative for negative x. 2⁻³ = 1/8, still positive." },
+  logs:{ vis:[["lg",{b:2,x:8}]], cap:"log₂ 8 = 3 because 2³ = 8. The log curve mirrors 2ˣ in y = x.",
+    keys:[["?","log_b x = the power of b that gives x."],["(1,0)","Every log graph passes through (1, 0) and (b, 1)."],["x>0","Logs only exist for positive x; the y-axis is an asymptote."]],
+    f:"y = log_b x ⇔ bʸ = x", mistake:"Trying to take the log of 0 or a negative number." },
+  jective:{ vis:[["jc",{fn:1,dom:"R",cod:"P",k:4}]], cap:"x² on ℝ: the line y = 4 meets it twice, so it isn't injective.",
+    keys:[["—","Injective: every horizontal line meets the graph at most once."],["⊇","Surjective: range = codomain."],["↔","Bijective: both, so it has an inverse."]],
+    f:"bijective = injective + surjective", mistake:"Forgetting that the answer depends on the domain and codomain, not just the formula." },
+  inverse:{ vis:[["steps",{lines:INV[0].lines}]], cap:"f(x) = 3x − 4: make x the subject, then swap: f⁻¹(x) = (x + 4)/3.",
+    keys:[["y","Write y = f(x)."],["x =","Rearrange to make x the subject."],["⇄","Swap x and y, and write f⁻¹(x)."]],
+    f:"f⁻¹(f(x)) = x", mistake:"Thinking f⁻¹(x) means 1/f(x). It means the inverse function." },
+  invgraph:{ vis:[["ig",{fn:2,t:0.6}]], cap:"y = eˣ and y = ln x are mirror images in y = x.",
+    keys:[["(a,b)","(a, b) on f means (b, a) on f⁻¹."],["y=x","So the graph of f⁻¹ is the reflection of f in y = x."],["="," Use equal scales on both axes or the reflection looks wrong."]],
+    f:"reflect in y = x", mistake:"Reflecting in the x-axis or y-axis instead of the line y = x." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["linquad","Polynomial graphs","var(--cream)",["Linear: straight line, slope m","Quadratic: parabola, one turning point","Cubic: S-shape, up to two turning points","Roots: where y = 0","y-intercept: put x = 0"]],
+  ["expo","Exponential and log graphs","var(--sage)",["a·bˣ: through (0, a), asymptote y = 0","b > 1 growth, b < 1 decay","log_b x: through (1, 0), asymptote x = 0","log is the inverse of the exponential","Reflect in y = x to get one from the other"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,3,4,5,6,7,8].map(x=>`<div class="barrow"><span><b>x = ${x}</b></span><div class="track"><i style="width:${(x*x/256*100).toFixed(1)}%;background:var(--apricot)"></i></div><span class="v">x² = ${x*x}</span></div><div class="barrow"><span></span><div class="track"><i style="width:${(2**x/256*100).toFixed(1)}%;background:var(--sage)"></i></div><span class="v">2ˣ = ${2**x}</span></div>`).join("") + `<p class="result">x² is bigger at first (x = 3), they're equal at x = 4, and 2ˣ is far ahead by x = 8.</p>`;
+const AROUND = [
+  ["chart","Population and money","Bacteria, investments and loans grow exponentially: N = N₀ × (1 + r)ᵗ.",[["Exponential","real"]],"var(--blush)"],
+  ["phone","Sound and earthquakes","Decibels and the Richter scale are logarithmic: each step is ten times bigger.",[["Logarithm","neutral"]],"var(--apricot)"],
+  ["bridge","Projectiles","The height of a thrown ball is a quadratic function of time; its vertex is the highest point.",[["Quadratic","neutral"]],"var(--sage)"],
+  ["pin","Codes","Encrypting a message is a function; decrypting it is the inverse function.",[["Inverse","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"intro",label:"Function",col:"var(--blush)",leaves:[["One output","Per input."]]},
+  {id:"mapping",label:"Mappings",col:"var(--apricot)",leaves:[["Range","⊆ codomain."]]},
+  {id:"composite",label:"Composite",col:"var(--sage)",leaves:[["f(g(x))","g first."]]},
+  {id:"linquad",label:"Lin & quad",col:"var(--cream)",leaves:[["−b/2a","Axis."]]},
+  {id:"vertex",label:"Vertex form",col:"var(--blush)",leaves:[["(h, k)","Turning point."]]},
+  {id:"cubic",label:"Cubics",col:"var(--apricot)",leaves:[["3 roots","At most."]]},
+  {id:"expo",label:"Exponential",col:"var(--sage)",leaves:[["(0, a)","Asymptote y = 0."]]},
+  {id:"logs",label:"Logarithms",col:"var(--cream)",leaves:[["(1, 0)","x > 0."]]},
+  {id:"jective",label:"-jective",col:"var(--blush)",leaves:[["Line test","Injective?"]]},
+  {id:"inverse",label:"Inverse",col:"var(--apricot)",leaves:[["Swap","x and y."]]},
+  {id:"invgraph",label:"Inverse graph",col:"var(--sage)",leaves:[["y = x","Mirror."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["intro","What makes a rule a function?","Every input gives exactly one output."],
+  ["intro","f(x) = x² − 3x. Find f(−2).","4 + 6 = 10."],
+  ["mapping","Define domain, codomain and range.","Inputs; the set outputs come from; the outputs actually produced."],
+  ["mapping","Is x ↦ ±√x a function?","No: most inputs give two outputs."],
+  ["composite","What does f(g(x)) mean?","Apply g first, then f."],
+  ["composite","f(x) = 2x, g(x) = x + 1. Find f(g(x)) and g(f(x)).","2x + 2 and 2x + 1."],
+  ["linquad","Axis of symmetry of y = ax² + bx + c?","x = −b/2a."],
+  ["linquad","How do you know if a quadratic has a max or a min?","a > 0: minimum (∪). a < 0: maximum (∩)."],
+  ["vertex","Turning point of y = 2(x + 1)² − 5?","(−1, −5), a minimum."],
+  ["vertex","Write x² + 6x + 2 in vertex form.","(x + 3)² − 7."],
+  ["cubic","How many roots can a cubic have?","1, 2 (one repeated) or 3 real roots."],
+  ["cubic","Roots −1, 2, 4 and a = 1: write the cubic.","(x + 1)(x − 2)(x − 4)."],
+  ["expo","Which point does y = a·bˣ always pass through?","(0, a)."],
+  ["expo","When is a·bˣ decay?","When 0 < b < 1."],
+  ["logs","log_b x = y means…","bʸ = x."],
+  ["logs","Two points on every log graph?","(1, 0) and (b, 1)."],
+  ["logs","Domain of y = ln x?","x > 0."],
+  ["jective","Injective means…","Different inputs give different outputs (one-to-one)."],
+  ["jective","Surjective means…","Every element of the codomain is hit (range = codomain)."],
+  ["jective","Is x² injective from ℝ to ℝ?","No: f(−2) = f(2)."],
+  ["inverse","Steps to find f⁻¹?","y = f(x), make x the subject, swap x and y."],
+  ["inverse","Find the inverse of f(x) = (x − 5)/3.","f⁻¹(x) = 3x + 5."],
+  ["invgraph","How are the graphs of f and f⁻¹ related?","Reflections of each other in y = x."],
+  ["invgraph","If (2, 9) is on f, what point is on f⁻¹?","(9, 2)."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["intro","f(x) = 3x − 1. f(4) =",["11","12","7","13"],0,"12 − 1."],
+  ["mapping","The range is:",["all possible inputs","the outputs actually produced","the codomain","the graph"],1,"Range ⊆ codomain."],
+  ["composite","f(x) = x + 3, g(x) = x². f(g(2)) =",["25","7","10","13"],1,"g(2) = 4, f(4) = 7."],
+  ["composite","With the same f and g, g(f(2)) =",["25","7","13","10"],0,"f(2) = 5, g(5) = 25."],
+  ["linquad","Axis of symmetry of y = x² − 8x + 3:",["x = 8","x = −4","x = 4","x = 3"],2,"−(−8)/2."],
+  ["vertex","Turning point of y = (x − 2)² + 5:",["(2, 5)","(−2, 5)","(5, 2)","(2, −5)"],0,"(h, k)."],
+  ["cubic","y = −(x − 1)(x − 2)(x − 3) as x gets large:",["rises","falls","levels off","oscillates"],1,"a < 0."],
+  ["expo","y = 3 × 2ˣ crosses the y-axis at:",["(0, 2)","(0, 3)","(0, 6)","(0, 1)"],1,"2⁰ = 1."],
+  ["expo","Which is exponential decay?",["y = 2ˣ","y = 0.7ˣ","y = x²","y = 1ˣ"],1,"0 < b < 1."],
+  ["logs","log₃ 81 =",["3","4","27","9"],1,"3⁴ = 81."],
+  ["logs","y = log₂ x passes through:",["(0, 1)","(1, 0)","(0, 0)","(2, 0)"],1,"log 1 = 0."],
+  ["jective","f(x) = x², domain x ≥ 0, codomain y ≥ 0 is:",["injective only","surjective only","bijective","neither"],2,"Half a parabola, hits every y ≥ 0."],
+  ["inverse","Inverse of f(x) = 2x + 6:",["(x − 6)/2","2x − 6","x/2 + 6","1/(2x + 6)"],0,"x = (y − 6)/2, then swap."],
+  ["invgraph","The graph of f⁻¹ is the reflection of f in:",["the x-axis","the y-axis","y = x","the origin"],2,"Coordinates swap."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Evaluate","Substitute and work out a number.","Evaluate f(−3)."],
+  ["Find fg(x)","Write the composite as a formula.","Find f(g(x)) in terms of x."],
+  ["Sketch","Show shape and key points, no need for exact plotting.","Sketch y = 2ˣ for −2 ≤ x ≤ 3."],
+  ["Write in the form a(x − h)² + k","Complete the square.","Hence write down the turning point."],
+  ["Show that … is (not) injective","Use the horizontal line test or find two inputs with the same output.","Show that g is not injective."],
+  ["Find f⁻¹(x)","Make x the subject, then swap.","State the domain of f⁻¹."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const PTYPES = {
+  evalf:{ name:"Evaluate", gen(){ const a=nz(-3,3), b=rnd(-6,6), c=rnd(-9,9), k=rnd(-5,5), ans=a*k*k+b*k+c;
+      return { q:`f(x) = <b>${poly([a,b,c])}</b>. Find <b>f(${k})</b>.`, ans, tol:0.4, unit:"", steps:[`Substitute x = ${k}, in brackets`,`${a}(${k})² + ${b}(${k}) + ${c}`,`= ${ans}`] }; } },
+  compose:{ name:"Composite", gen(){ const a=nz(-4,4), b=rnd(-6,6), c=rnd(-6,6), k=rnd(-4,4), fg=Math.random()<0.5, f=x=>a*x+b, g=x=>x*x+c, ans=fg?f(g(k)):g(f(k));
+      return { q:`f(x) = <b>${poly([a,b])}</b> and g(x) = <b>${poly([1,0,c])}</b>. Find <b>${fg?`f(g(${k}))`:`g(f(${k}))`}</b>.`, ans, tol:0.4, unit:"", steps: fg? [`Inside first: g(${k}) = ${g(k)}`,`Then f(${g(k)}) = ${a}(${g(k)}) + ${b}`,`= ${ans}`] : [`Inside first: f(${k}) = ${f(k)}`,`Then g(${f(k)}) = (${f(k)})² + ${c}`,`= ${ans}`] }; } },
+  vertexq:{ name:"Vertex form", gen(){ const p=nz(-7,7), q=rnd(-15,15), askMin=Math.random()<0.5;
+      return { q:`Write <b>${poly([1,2*p,p*p+q])}</b> in the form (x + p)² + q. Give the <b>${askMin?"minimum value":"x-coordinate of the turning point"}</b>.`, ans:askMin?q:-p, tol:0.4, unit:"", steps:[`Half the x coefficient: ${p}; (x ${p<0?"−":"+"} ${Math.abs(p)})² = ${poly([1,2*p,p*p])}`,`${poly([1,2*p,p*p+q])} = (x ${p<0?"−":"+"} ${Math.abs(p)})² ${q<0?"−":"+"} ${Math.abs(q)}`,`Turning point (${-p}, ${q}): ${askMin?`minimum ${q}`:`x = ${-p}`}`] }; } },
+  inverse:{ name:"Inverse", gen(){ const a=nz(-6,6), b=rnd(-10,10), k=rnd(-20,20), ans=(k-b)/a;
+      return { q:`f(x) = <b>${poly([a,b])}</b>. Find <b>f⁻¹(${k})</b> (two decimal places if needed).`, ans, unit:"", steps:[`y = ${poly([a,b])} → x = (y ${b<0?"+":"−"} ${Math.abs(b)})/${a}`,`f⁻¹(x) = (x ${b<0?"+":"−"} ${Math.abs(b)})/${a}`,`f⁻¹(${k}) = ${dn(ans)}`] }; } },
+  expo:{ name:"Exponential", gen(){ const a=rnd(50,900), b=pick([1.05,1.1,1.2,1.5,2,0.8,0.9,0.5]), t=rnd(1,8), ans=a*b**t;
+      return { q:`A quantity is modelled by <b>N = ${a} × ${b}<sup>t</sup></b>. Find N when t = <b>${t}</b> (two decimal places).`, ans, unit:"", steps:[`${b}^${t} = ${dn(b**t,5)}`,`${a} × ${dn(b**t,5)}`,`N = ${dn(ans)}`] }; } },
+  logs:{ name:"Logarithm", gen(){ const b=pick([2,3,4,5,10]), n=rnd(-3,4), val=n>=0? String(b**n) : `1/${b**-n}`;
+      return { q:`Evaluate <b>log<sub>${b}</sub>(${val})</b>.`, ans:n, tol:0.4, unit:"", steps:[`Ask: ${b} to what power is ${val}?`,`${b}${n<0?"⁻":""}${String(Math.abs(n)).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("")} = ${val}`,`log = ${n}`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["A function can give two different outputs for the same input.",0,"Exactly one output per input."],
+  ["The range of a function is always the whole codomain.",0,"Only if the function is surjective."],
+  ["f(g(x)) always equals g(f(x)).",0,"Order usually matters."],
+  ["The turning point of a(x − h)² + k is (h, k).",1,"That's what vertex form shows."],
+  ["A cubic always has at least one real root.",1,"It goes from −∞ to +∞ (or the reverse)."],
+  ["y = 2ˣ is negative when x is negative.",0,"2⁻ˣ = 1/2ˣ > 0."],
+  ["log_b 1 = 0 for any base b.",1,"b⁰ = 1."],
+  ["x² from ℝ to ℝ is injective.",0,"f(−3) = f(3)."],
+  ["Only bijective functions have inverses.",1,"Each output must come from exactly one input."],
+  ["The graph of f⁻¹ is the reflection of f in y = x.",1,"Coordinates are swapped."],
+  ["f⁻¹(x) means 1/f(x).",0,"It means the inverse function."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Composite and inverse functions", intro:"f(x) = 2x − 3 and g(x) = x² + 1.",
+    parts:[["a","Find f(4) and g(−2).",4,"f(4) = 5 (2); g(−2) = 5 (2)."],
+      ["b","Find f(g(x)) and g(f(x)).",8,"f(g(x)) = 2(x² + 1) − 3 = 2x² − 1 (4); g(f(x)) = (2x − 3)² + 1 = 4x² − 12x + 10 (4)."],
+      ["c","Solve f(g(x)) = g(f(x)), giving answers correct to two decimal places.",8,"2x² − 1 = 4x² − 12x + 10 (2); 2x² − 12x + 11 = 0 (2); x = (12 ± √56)/4 (2); x = 4.87 or 1.13 (2)."],
+      ["d","Find f⁻¹(x).",6,"y = 2x − 3, x = (y + 3)/2 (4); f⁻¹(x) = (x + 3)/2 (2)."]] },
+  { title:"Quadratic functions", intro:"h(x) = x² − 6x + 5.",
+    parts:[["a","Write h(x) in the form (x − p)² + q.",6,"(x − 3)² − 9 + 5 (3) = (x − 3)² − 4 (3)."],
+      ["b","Write down the turning point of the graph of h, and say whether it's a maximum or minimum.",4,"(3, −4) (2), minimum since the coefficient of x² is positive (2)."],
+      ["c","Find the roots of h(x) = 0.",4,"(x − 1)(x − 5) = 0: x = 1 or 5 (4)."],
+      ["d","Find the range of h on ℝ, and show that h is not injective.",6,"Range y ≥ −4 (3); h(1) = h(5) = 0, two inputs, same output (3)."]] },
+  { title:"Exponential and logarithmic functions", intro:"",
+    parts:[["a","Copy and complete the table for y = 2ˣ at x = −1, 0, 1, 2, 3, and sketch the graph.",6,"0.5, 1, 2, 4, 8 (3); smooth curve through (0, 1), approaching the x-axis on the left (3)."],
+      ["b","On the same diagram sketch y = log₂ x, and explain how the two graphs are related.",6,"Through (1, 0), (2, 1), (4, 2) (3); reflection of y = 2ˣ in y = x, since they are inverse functions (3)."],
+      ["c","A bacteria culture grows as N = 500 × 1.2ᵗ, t in hours. Find N after 5 hours.",4,"500 × 1.2⁵ = 500 × 2.48832 (2) = 1244 (2)."],
+      ["d","How long does the culture take to double? Give your answer to two decimal places.",6,"1.2ᵗ = 2 (2); t = log 2 ÷ log 1.2 (2) = 3.80 hours (2)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Evaluate functions","Domain, codomain and range","Composite functions","Key features of linear and quadratic graphs","Vertex form and turning points","Cubic graphs","Exponential graphs and models","Logarithmic graphs","Injective, surjective, bijective","Find inverse functions","Graphs of inverses"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Bracket substitutions","Put brackets round negatives and expressions when substituting.","Machines in a row lab"],["Label key points","Mark intercepts, turning points and asymptotes on sketches.","Key features lab"],["Complete the square","Halve the x coefficient, square it, adjust the constant.","Move the parabola lab"],["State the domain","Say when a domain must be restricted.","Undo it lab"],["Equal scales","Use the same scale on both axes when reflecting in y = x.","Mirror in y = x lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+const btnPick = (id, items, st, key, upd, sel=0) => { $(id).innerHTML = items.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">${t}</button>`).join(""); $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; st[key]=+b.dataset.i; pressGroup([...$(id).querySelectorAll("button")],b); upd(); }); };
+const slide = (pairs, st, upd) => pairs.forEach(([id,k])=>$(id).addEventListener("input",e=>{ st[k]=+e.target.value; upd(); }));
+// Intro
+const im = {r:0,x:2};
+btnPick("imRule", IRULES.map(r=>r.t), im, "r", ()=>imUpd());
+function imUpd(){ $("imXo").textContent=mn(im.x); const R=IRULES[im.r]; setReadout($("imOut"),[["Rule",R.t],["Input",mn(im.x)],["Output",`f(${mn(im.x)}) = ${mn(R.f(im.x))}`],["Point on the graph",`(${mn(im.x)}, ${mn(R.f(im.x))})`]]); if(imC) imC.redraw(); }
+slide([["imX","x"]], im, imUpd);
+// Mapping
+const mp = {m:0};
+btnPick("mpPick", MAPS.map(m=>m.t), mp, "m", ()=>mpUpd());
+function mpUpd(){ const M=MAPS[mp.m], I=mapInfo(M), fmt=a=>"{"+a.map(v=>String(v).replace("-","−")).join(", ")+"}"; const bad=M.dom.filter((d,i)=>I.cnt[i]!==1);
+  setReadout($("mpOut"),[["Domain",fmt(M.dom)],["Codomain",fmt(M.cod)],["Range",fmt(I.rng)],["Function?",I.fn? "yes: each input has exactly one arrow" : `no: ${bad.map(mn).join(", ")} ${bad.length>1?"have":"has"} ${I.cnt[M.dom.indexOf(bad[0])]===0?"no arrow":"two arrows"}`]]); if(mpC) mpC.redraw(); }
+// Composite
+const cm = {a:2,b:-3,c:1,x:2};
+function cmUpd(){ [["cmAo",cm.a],["cmBo",cm.b],["cmCo",cm.c],["cmXo",cm.x]].forEach(([id,v])=>$(id).textContent=mn(v)); const {a,b,c,x}=cm, f=t=>a*t+b, g=t=>t*t+c;
+  setReadout($("cmOut"),[["f(g(x))",`${poly([a,0,a*c+b])}`],["g(f(x))",`${poly([a*a,2*a*b,b*b+c])}`],[`At x = ${mn(x)}`,`f(g(${mn(x)})) = ${mn(f(g(x)))}, g(f(${mn(x)})) = ${mn(g(f(x)))}`],["Same?",f(g(x))===g(f(x))?"equal at this x":"different: order matters"]]); if(cmC) cmC.redraw(); }
+slide([["cmA","a"],["cmB","b"],["cmCc","c"],["cmX","x"]], cm, cmUpd);
+// Linear / quadratic
+const lq = {mode:"quad",s1:1,s2:-2,s3:-3};
+const LQM = {quad:[["a",-3,3,0.5,1],["b",-8,8,1,-2],["c",-10,10,1,-3]], lin:[["slope m",-5,5,0.5,2],["intercept c",-8,8,1,-3],null]};
+$("lqMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; lq.mode=b.dataset.m; pressGroup([...$("lqMode").querySelectorAll("button")],b);
+  LQM[lq.mode].forEach((d,i)=>{ const ctl=$("lqS"+(i+1)).closest(".ctl"); ctl.hidden=!d; if(!d) return; const [l,mi,ma,st,v]=d; $("lqL"+(i+1)).textContent=l; Object.assign($("lqS"+(i+1)),{min:mi,max:ma,step:st,value:v}); lq["s"+(i+1)]=v; }); lqUpd(); });
+slide([["lqS1","s1"],["lqS2","s2"],["lqS3","s3"]], lq, ()=>lqUpd());
+function lqInfo(o){ if(o.mode==="lin"){ const m=o.s1, c=o.s2; return {f:x=>m*x+c, pts:[[0,c,C.apricot,"y-int"]].concat(m?[[-c/m,0,C.good,"root"]]:[])}; }
+  const a=o.s1||1, b=o.s2, c=o.s3, f=x=>a*x*x+b*x+c, xv=-b/(2*a), D=b*b-4*a*c, rts=D<0?[]:[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)]; return {f,xv,yv:f(xv),D,rts,pts:[[0,c,C.apricot,"y-int"],[xv,f(xv),C.terra,"turning point"],...rts.map(r=>[r,0,C.good,""])]}; }
+function drawLQ(ctx,w,h,o){ const I=lqInfo(o); let lo=Infinity,hi=-Infinity; for(let x=-8;x<=8;x+=0.1){ const y=I.f(x); lo=Math.min(lo,y); hi=Math.max(hi,y); } lo=Math.max(Math.min(lo,-2),-30); hi=Math.min(Math.max(hi,2),30);
+  gplot(ctx,w,h,{x0:-8,x1:8,y0:lo-1,y1:hi+1,xt:2,compact:o.compact,bgc:o.bgc,vl:o.mode==="quad"?[[I.xv,C.muted]]:[],fns:[{f:I.f,col:C.terra}],pts:I.pts}); }
+function lqUpd(){ if(lq.mode==="quad"&&lq.s1===0){ lq.s1=1; $("lqS1").value=1; } [1,2,3].forEach(i=>$("lqS"+i+"o").textContent=dn(lq["s"+i])); const I=lqInfo(lq); let rows;
+  if(lq.mode==="lin"){ const m=lq.s1, c=lq.s2; rows=[["Function",`y = ${poly([m,c])}`],["Slope",`${dn(m)}: ${m>0?"increasing":m<0?"decreasing":"constant"}`],["y-intercept",`(0, ${mn(c)})`],["Root",m?`x = ${dn(-c/m)}`:c?"none":"every x"]]; }
+  else { const {s1:a,s2:b,s3:c}=lq; rows=[["Function",`y = ${poly([a,b,c])}`],["y-intercept",`(0, ${mn(c)})`],["Roots",I.rts.length? I.rts.map(r=>dn(r)).join(" and ") : "none (b² − 4ac < 0)"],["Axis of symmetry",`x = ${dn(I.xv)}`],["Turning point",`(${dn(I.xv)}, ${dn(I.yv)}), ${a>0?"minimum":"maximum"}`]]; }
+  setReadout($("lqOut"),rows); if(lqC) lqC.redraw(); }
+// Vertex form
+const vx = {a:1,h:3,k:-4};
+function drawVX(ctx,w,h,o){ const a=o.a||1, f=x=>a*(x-o.h)**2+o.k; gplot(ctx,w,h,{x0:-8,x1:8,y0:-10,y1:12,xt:2,yt:2,compact:o.compact,bgc:o.bgc,fns:[{f:x=>x*x,col:C.muted,lw:2,dash:[6,5]},{f,col:C.terra}],pts:[[0,0,C.surface,""],[o.h,o.k,C.apricot,`(${o.h}, ${o.k})`]]}); }
+function vxUpd(){ if(vx.a===0){ vx.a=1; $("vxA").value=1; } $("vxAo").textContent=dn(vx.a); $("vxHo").textContent=mn(vx.h); $("vxKo").textContent=mn(vx.k); const {a,h,k}=vx, A=a===1?"":a===-1?"−":dn(a);
+  setReadout($("vxOut"),[["Vertex form",`y = ${A}${br(h)}² ${k<0?"−":"+"} ${Math.abs(k)}`],["Expanded",`y = ${poly([a,-2*a*h,a*h*h+k])}`],["Turning point",`(${h}, ${k}), ${a>0?"minimum":"maximum"} value ${k}`],["From y = x²",`${Math.abs(a)!==1?`stretch × ${dn(Math.abs(a))}, `:""}${a<0?"flip, ":""}${h?`${Math.abs(h)} ${h>0?"right":"left"}, `:""}${k?`${Math.abs(k)} ${k>0?"up":"down"}`:"no vertical shift"}`],["Range",`y ${a>0?"≥":"≤"} ${k}`]]); if(vxC) vxC.redraw(); }
+slide([["vxA","a"],["vxH","h"],["vxK","k"]], vx, vxUpd);
+// Cubic
+const cu = {a:1,r1:-2,r2:1,r3:3};
+function drawCU(ctx,w,h,o){ const cs=cubicCs(o), f=x=>((cs[0]*x+cs[1])*x+cs[2])*x+cs[3], tp=cubicTP(cs); let lo=Infinity,hi=-Infinity; for(let x=-6;x<=6;x+=0.05){ const y=f(x); lo=Math.min(lo,y); hi=Math.max(hi,y); } lo=Math.max(lo,-40); hi=Math.min(hi,40);
+  gplot(ctx,w,h,{x0:-6,x1:6,y0:Math.min(lo,-3)*1.1,y1:Math.max(hi,3)*1.1,xt:1,compact:o.compact,bgc:o.bgc,fns:[{f,col:C.terra}],pts:[...[o.r1,o.r2,o.r3].map(r=>[r,0,C.good,""]),...tp.map(x=>[x,f(x),C.apricot,""]),[0,cs[3],C.surface,""]]}); }
+function cuUpd(){ if(cu.a===0){ cu.a=1; $("cuA").value=1; } $("cuAo").textContent=dn(cu.a); ["r1","r2","r3"].forEach(k=>$("cu"+k.toUpperCase()+"o").textContent=mn(cu[k])); const cs=cubicCs(cu), f=x=>((cs[0]*x+cs[1])*x+cs[2])*x+cs[3], tp=cubicTP(cs), A=cu.a===1?"":cu.a===-1?"−":dn(cu.a), rs=[...new Set([cu.r1,cu.r2,cu.r3])];
+  setReadout($("cuOut"),[["Factored",`y = ${A}${[cu.r1,cu.r2,cu.r3].map(br).join("")}`],["Expanded",`y = ${poly(cs)}`],["Roots",rs.sort((a,b)=>a-b).map(mn).join(", ")+(rs.length<3?" (repeated root: touches the axis)":"")],["y-intercept",`(0, ${dn(cs[3])})`],["Turning points",tp.length? tp.map(x=>`(${dn(x)}, ${dn(f(x))})`).join(" and ") : "none (a point of inflection)"]]); if(cuC) cuC.redraw(); }
+slide([["cuA","a"],["cuR1","r1"],["cuR2","r2"],["cuR3","r3"]], cu, cuUpd);
+// Exponential
+const ex = {a:1,b:2,e:false};
+function drawEX(ctx,w,h,o){ const b=o.e?Math.E:o.b, f=x=>o.a*b**x; gplot(ctx,w,h,{x0:-5,x1:5,y0:-1,y1:12,xt:1,yt:2,compact:o.compact,bgc:o.bgc,hl:[[0,C.muted]],fns:[{f,col:C.terra}],pts:[[0,o.a,C.apricot,`(0, ${dn(o.a)})`],[1,o.a*b,C.surface,""]]}); }
+function exUpd(){ $("exAo").textContent=dn(ex.a); $("exBo").textContent=ex.e?"e":dn(ex.b); const b=ex.e?Math.E:ex.b, bt=ex.e?"e":dn(b);
+  setReadout($("exOut"),[["Function",`y = ${ex.a===1?"":dn(ex.a)+" × "}${bt}ˣ`],["Type",Math.abs(b-1)<1e-9?"b = 1: constant, not exponential":b>1?"growth (b > 1)":"decay (0 < b < 1)"],["y-intercept",`(0, ${dn(ex.a)})`],["Values",`f(1) = ${dn(ex.a*b,3)}, f(2) = ${dn(ex.a*b*b,3)}, f(−1) = ${dn(ex.a/b,3)}`],["Asymptote and range","y = 0; y > 0"]]); if(exC) exC.redraw(); }
+$("exE").addEventListener("click",()=>{ ex.e=!ex.e; $("exE").setAttribute("aria-pressed",ex.e); exUpd(); });
+slide([["exA","a"],["exB","b"]], ex, ()=>{ ex.e=false; $("exE").setAttribute("aria-pressed",false); exUpd(); });
+// Logs
+const lg = {b:2,x:8,e:false};
+function drawLG(ctx,w,h,o){ const b=o.e?Math.E:o.b, L=x=>Math.log(x)/Math.log(b); gplot(ctx,w,h,{x0:-4,x1:10,y0:-4,y1:8,eq:true,xt:2,yt:2,compact:o.compact,bgc:o.bgc,vl:[[0,C.muted]],fns:[{f:x=>x,col:C.muted,lw:1.2,dash:[3,4]},{f:x=>b**x,col:C.olive,lw:2,dash:[6,5]},{f:L,a:0.005,b:10,col:C.terra}],pts:[[1,0,C.surface,"(1, 0)"],[b,1,C.surface,o.compact?"":`(${o.e?"e":dn(b)}, 1)`],[o.x,L(o.x),C.apricot,""]]}); }
+function lgUpd(){ $("lgBo").textContent=lg.e?"e":dn(lg.b); $("lgXo").textContent=dn(lg.x); const b=lg.e?Math.E:lg.b, v=Math.log(lg.x)/Math.log(b), nm=lg.e?"ln":`log${String(dn(b)).split("").map(c=>"₀₁₂₃₄₅₆₇₈₉"[c]||(c==="."?".":c)).join("")}`;
+  setReadout($("lgOut"),[["Function",`y = ${nm} x`],[`At x = ${dn(lg.x)}`,`${nm} ${dn(lg.x)} = ${dn(v,4)}`],["Check",`${lg.e?"e":dn(b)}^${dn(v,4)} = ${dn(b**v,3)}`],["Key points",`(1, 0), (${lg.e?"e":dn(b)}, 1), (1/${lg.e?"e":dn(b)}, −1)`],["Domain and asymptote","x > 0; the y-axis"]]); if(lgC) lgC.redraw(); }
+$("lgE").addEventListener("click",()=>{ lg.e=!lg.e; $("lgE").setAttribute("aria-pressed",lg.e); lgUpd(); });
+$("lgB").addEventListener("input",e=>{ lg.b=+e.target.value; lg.e=false; $("lgE").setAttribute("aria-pressed",false); lgUpd(); });
+slide([["lgX","x"]], lg, lgUpd);
+// Injective / surjective
+const jc = {fn:1,dom:"R",cod:"P",k:4};
+btnPick("jcFn", JFN.map(f=>`f(x) = ${f.t}`), jc, "fn", ()=>jcUpd(), 1);
+["jcDom","jcCod"].forEach(id=>$(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; jc[id==="jcDom"?"dom":"cod"]=b.dataset.v; pressGroup([...$(id).querySelectorAll("button")],b); jcUpd(); }));
+function drawJC(ctx,w,h,o){ const I=jcInfo(o), a=o.dom==="R"?-3.2:0; const fr=gplot(ctx,w,h,{x0:-3.5,x1:3.5,y0:-4,y1:9,xt:1,yt:1,compact:o.compact,bgc:o.bgc,hl:[[o.k,C.olive]],fns:[{f:I.F_.f,a,b:3.2,col:C.terra}],pts:I.xs.map(x=>[x,o.k,C.apricot,""])});
+  const yl=Math.max(fr.y0,I.cod[0]===-Infinity?fr.y0:I.cod[0]); ctx.save(); ctx.strokeStyle=C.good; ctx.globalAlpha=0.7; ctx.lineWidth=o.compact?4:7; ctx.beginPath(); ctx.moveTo(fr.X(0),fr.Y(yl)); ctx.lineTo(fr.X(0),fr.Y(fr.y1)); ctx.stroke(); ctx.restore(); }
+function jcUpd(){ $("jcKo").textContent=dn(jc.k); const I=jcInfo(jc), inCod = jc.cod==="R" || jc.k>=0;
+  setReadout($("jcOut"),[["f",`f(x) = ${I.F_.t}, domain ${jc.dom==="R"?"ℝ":"x ≥ 0"}, codomain ${jc.cod==="R"?"ℝ":"y ≥ 0"}`],["Range",setTxt(I.rng)],[`Line y = ${dn(jc.k)}`,`meets the graph ${I.xs.length} time${I.xs.length===1?"":"s"}${inCod&&!I.xs.length?" (a codomain value that is missed)":""}`],["Injective?",I.inj?"yes: every horizontal line meets it at most once":"no: some lines meet it twice"],["Surjective?",!I.fits?"outputs fall outside this codomain: it isn't a function into y ≥ 0":I.surj?"yes: range = codomain":"no: the range is smaller than the codomain"],["Bijective?",I.fits&&I.inj&&I.surj?"yes, so it has an inverse":"no"]]); if(jcC) jcC.redraw(); }
+slide([["jcK","k"]], jc, jcUpd);
+// Inverse
+const iv = {i:0, step:0, x:4};
+btnPick("ivPick", INV.map(f=>`f(x) = ${f.t}`), iv, "i", ()=>{ iv.step=0; ivUpd(); });
+function ivUpd(){ $("ivXo").textContent=iv.x; const F_=INV[iv.i], last=F_.lines.length-1, y=F_.f(iv.x);
+  setReadout($("ivOut"),[["Step",`${iv.step+1} of ${last+1}`],["Doing",iv.step?F_.lines[iv.step][1]:"start with y = f(x)"],["Check",`f(${iv.x}) = ${dn(y,4)}; f⁻¹(${dn(y,4)}) = ${dn(F_.fi(y),4)} ✓`]]); if(ivC) ivC.redraw(); }
+$("ivStep").addEventListener("click",()=>{ iv.step=Math.min(INV[iv.i].lines.length-1,iv.step+1); ivUpd(); });
+$("ivBack").addEventListener("click",()=>{ iv.step=Math.max(0,iv.step-1); ivUpd(); });
+slide([["ivX","x"]], iv, ivUpd);
+// Inverse graphs
+const ig = {fn:2,t:0.5};
+btnPick("igFn", IFN.map(f=>f.t), ig, "fn", ()=>igUpd(), 2);
+function igUpd(){ $("igTo").textContent=Math.round(ig.t*100)+"%"; const F_=IFN[ig.fn], t=F_.d[0]+(F_.d[1]-F_.d[0])*ig.t, y=F_.f(t);
+  setReadout($("igOut"),[["f(x)",F_.t],["f⁻¹(x)",F_.it],["Point on f",`(${dn(t)}, ${dn(y)})`],["Mirror point on f⁻¹",`(${dn(y)}, ${dn(t)})`],["Midpoint",`(${dn((t+y)/2)}, ${dn((t+y)/2)}): on y = x`]]); if(igC) igC.redraw(); }
+$("igT").addEventListener("input",e=>{ ig.t=+e.target.value/100; igUpd(); });
+
+/* ================= CREATE CANVASES ================= */
+let imC=null, mpC=null, cmC=null, lqC=null, vxC=null, cuC=null, exC=null, lgC=null, jcC=null, ivC=null, igC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const t=reduce?0.55:(Math.sin(heroT*0.5)+1)/2; drawInvG(s.ctx,s.w,s.h,{fn:2,t:0.15+0.8*t,compact:true}); }, 440);
+imC = makeCanvas($("imC"), 0.5, 260, s => drawMachine(s.ctx,s.w,s.h,im), 440);
+mpC = makeCanvas($("mpC"), 0.5, 260, s => drawMap(s.ctx,s.w,s.h,mp), 420);
+cmC = makeCanvas($("cmC"), 0.42, 220, s => drawChain(s.ctx,s.w,s.h,cm), 360);
+lqC = makeCanvas($("lqC"), 0.5, 260, s => drawLQ(s.ctx,s.w,s.h,lq), 440);
+vxC = makeCanvas($("vxC"), 0.5, 260, s => drawVX(s.ctx,s.w,s.h,vx), 440);
+cuC = makeCanvas($("cuC"), 0.5, 260, s => drawCU(s.ctx,s.w,s.h,cu), 440);
+exC = makeCanvas($("exC"), 0.5, 260, s => drawEX(s.ctx,s.w,s.h,ex), 440);
+lgC = makeCanvas($("lgC"), 0.55, 260, s => drawLG(s.ctx,s.w,s.h,lg), 460);
+jcC = makeCanvas($("jcC"), 0.5, 260, s => drawJC(s.ctx,s.w,s.h,jc), 440);
+ivC = makeCanvas($("ivC"), 0.45, 240, s => drawSteps(s.ctx,s.w,s.h,{lines:INV[iv.i].lines.slice(0,iv.step+1)}), 400);
+igC = makeCanvas($("igC"), 0.6, 280, s => drawInvG(s.ctx,s.w,s.h,ig), 480);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  machine:(s,o)=>drawMachine(s.ctx,s.w,s.h,{...o,compact:true}), map:(s,o)=>drawMap(s.ctx,s.w,s.h,{...o,compact:true}), chain:(s,o)=>drawChain(s.ctx,s.w,s.h,{...o,compact:true}),
+  lq:(s,o)=>drawLQ(s.ctx,s.w,s.h,{...o,compact:true}), vx:(s,o)=>drawVX(s.ctx,s.w,s.h,{...o,compact:true}), cub:(s,o)=>drawCU(s.ctx,s.w,s.h,{...o,compact:true}),
+  ex:(s,o)=>drawEX(s.ctx,s.w,s.h,{...o,compact:true}), lg:(s,o)=>drawLG(s.ctx,s.w,s.h,{...o,compact:true}), jc:(s,o)=>drawJC(s.ctx,s.w,s.h,{...o,compact:true}),
+  steps:(s,o)=>drawSteps(s.ctx,s.w,s.h,{...o,compact:true}), ig:(s,o)=>drawInvG(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["ex",{a:1,b:2}], n2:["ex",{a:1,b:0.5}], n3:["lg",{b:2,x:4}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+imUpd(); mpUpd(); cmUpd(); lqUpd(); vxUpd(); cuUpd(); exUpd(); lgUpd(); jcUpd(); ivUpd(); igUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@

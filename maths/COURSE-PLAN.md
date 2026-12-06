@@ -12,7 +12,7 @@ Only titles and structure come from the book; explanations, labs and questions a
 | 3 | Algebra III (6) | `ch3-algebra-iii.html` | Done (2026-12-06) |
 | 4 | Length, Area and Volume (4) | `ch4-length-area-and-volume.html` | Done (2026-12-06) |
 | 5 | Real Numbers (6) | `ch5-real-numbers.html` | Done (2026-12-06) |
-| 6 | Functions (11) | `ch6-functions.html` | Not started |
+| 6 | Functions (11) | `ch6-functions.html` | Done (2026-12-06) |
 | 7 | Indices and Logarithms (6) | `ch7-indices-and-logarithms.html` | Not started |
 | 8 | Number Patterns, Sequences and Series (6) | `ch8-number-patterns-sequences-and-series.html` | Not started |
 | 9 | Arithmetic (4) | `ch9-arithmetic.html` | Not started |
@@ -71,6 +71,10 @@ with landmarks, order of magnitude). 6 goals, 20 flashcards, 12 quiz questions, 
 (each sampled 1500×, 0 wrong; exact answers use a per-question tolerance `tol`, added to build-page.js), true/false
 drill, 3 long questions.
 
+## Chapter 6 contents
+
+Labs: function machine, arrow diagrams (domain, codomain, range), composite machines, linear/quadratic key features, vertex form, cubic roots and turning points, exponential growth/decay, log graphs, horizontal line test (injective/surjective/bijective), inverse steps, inverse graphs reflected in y = x. Trainer: evaluate, composite, vertex form, inverse, exponential, logarithm.
+
 ## Run log
 
 | Date | Built | Usage |
@@ -80,3 +84,4 @@ drill, 3 long questions.
 | 2026-12-06 | Chapter 3 Algebra III | (same session) |
 | 2026-12-06 | Chapter 4 Length, Area and Volume | 5-hour window 4% at start; weekly 35% at start |
 | 2026-12-06 | Chapter 5 Real Numbers | (same session) |
+| 2026-12-06 | Chapter 6 Functions | (same session) |

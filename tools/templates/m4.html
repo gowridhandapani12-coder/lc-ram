@@ -1,0 +1,563 @@
+@@INC <title> ||| <!-- ================= TOP BAR@@@@INC <!-- ================= TOP BAR ||| <!-- ================= SIDEBAR@@<!-- ================= SIDEBAR ================= -->
+  <aside class="side" id="side" aria-label="Course navigation">
+    <div>
+      <h4>This chapter</h4>
+      <div class="topiclist" id="topicList"></div>
+    </div>
+    <div class="course">
+      <h4>Chapters</h4>
+@@SIDEBAR:4@@
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ================= OVERVIEW ================= -->
+    <section class="view" data-view="overview">
+      <div class="hero">
+        <div>
+          <span class="pill t">Maths · Chapter 4</span>
+          <h1 style="margin-top:12px">Length, Area and Volume.<br>Measure anything,<br><em>even curves.</em></h1>
+          <p class="lede">Triangles, sectors and trapezia. Boxes and prisms. Cylinders, cones, spheres and hemispheres, including melting one shape and recasting it as another. And the trapezoidal rule, which estimates the area of shapes with curved edges by slicing them into strips.</p>
+          <div class="cta"><button class="primary" data-go="learn">Start learning</button><button data-go="labs">Open the labs</button><button data-go="quiz">Test yourself</button></div>
+        </div>
+        <div class="herobox"><canvas id="heroCanvas" aria-label="Animated area under a curve split into more and more trapezium strips"></canvas></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>Goals ticked</span><b id="stLO">0/4</b><div class="prog"><i id="stLOb"></i></div></div>
+        <div class="panel stat"><span>Flashcards you know</span><b id="stFC">0</b><div class="prog"><i id="stFCb"></i></div></div>
+        <div class="panel stat"><span>Best quiz score</span><b id="stQZ">–</b><div class="prog"><i id="stQZb"></i></div></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:14px"><h2>Four sections</h2><p>Each one has a visual summary, a lab, flashcards and quiz questions.</p></div>
+        <div class="topics" id="topicCards"></div>
+      </div>
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">By the end of this chapter</p><h2>You should be able to</h2></div><p style="font-size:.88rem">Tick each one when you're confident. Saved on this device.</p></div>
+        <ul class="lo-list" id="loList"></ul>
+        <p class="result" style="margin-top:10px">This page follows the sections of Chapter 4 (Length, Area and Volume) in Active Maths 4, Book 1. The explanations, labs and questions here are our own. The formulae and tables booklet gives many of these formulae: know where to find them. Before: Chapter 3 Algebra III. Next: Chapter 5 Real Numbers.</p>
+      </div>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section class="view" data-view="learn" hidden>
+      <div class="head"><div><p class="eyebrow">Visual notes</p><h2>Learn</h2></div><p>Picture first, three key ideas, one common mistake. Then open the lab and try it.</p></div>
+      <div class="learn" id="learnList"></div>
+    </section>
+
+    <!-- ================= LABS ================= -->
+    <section class="view" data-view="labs" hidden>
+      <div class="head"><div><p class="eyebrow">Interactive</p><h2>Labs</h2></div><p>One lab for each section. Change the measurements and watch the numbers.</p></div>
+      <div class="labtabs" id="labTabs"></div>
+
+      <div class="lab" data-lab="shapes">
+        <div class="labhead"><span class="pill t">Flat shapes</span><p class="goal">Pick a shape and change its measurements. A triangle with two sides and the angle between them has area ½ab sin C. A sector is a fraction θ/360 of a circle, so its arc and area are that fraction of 2πr and πr². A trapezium's area is the average of the parallel sides times the height.</p></div>
+        <div class="panel sim">
+          <canvas id="shC" aria-label="The chosen shape drawn to scale with its measurements"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Shape</span><div class="btns" id="shMode"><button data-m="tri" aria-pressed="true">Triangle</button><button data-m="sec" aria-pressed="false">Sector</button><button data-m="trap" aria-pressed="false">Trapezium</button></div></div>
+            <div class="ctl"><label for="shS1"><span id="shL1">Side a (cm)</span> <output id="shS1o">8</output></label><input type="range" id="shS1" min="2" max="20" step="1" value="8"></div>
+            <div class="ctl"><label for="shS2"><span id="shL2">Side b (cm)</span> <output id="shS2o">11</output></label><input type="range" id="shS2" min="2" max="20" step="1" value="11"></div>
+            <div class="ctl" id="shCtl3"><label for="shS3"><span id="shL3">Angle C (°)</span> <output id="shS3o">40</output></label><input type="range" id="shS3" min="10" max="170" step="1" value="40"></div>
+          </div>
+          <div class="readout" id="shOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Triangle: which angle C gives the largest area for fixed a and b?</div><div class="try"><b>2</b>Sector: set θ = 360. What do the formulas become?</div><div class="try"><b>3</b>Trapezium: make a = b. What shape is it now?</div></div>
+      </div>
+
+      <div class="lab" data-lab="prism" hidden>
+        <div class="labhead"><span class="pill t">Boxes and prisms</span><p class="goal">A prism has the same cross-section all the way along, so volume = cross-section area × length. Surface area is the total area of all the faces: imagine unfolding the net. The dashed line in the box is its longest diagonal, √(l² + w² + h²).</p></div>
+        <div class="panel sim">
+          <canvas id="pbC" aria-label="A cuboid or triangular prism drawn in 3D with its measurements"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Solid</span><div class="btns" id="pbMode"><button data-m="cub" aria-pressed="true">Cuboid</button><button data-m="tri" aria-pressed="false">Triangular prism</button></div></div>
+            <div class="ctl"><label for="pbS1"><span id="pbL1">Length l (cm)</span> <output id="pbS1o">12</output></label><input type="range" id="pbS1" min="1" max="20" step="1" value="12"></div>
+            <div class="ctl"><label for="pbS2"><span id="pbL2">Width w (cm)</span> <output id="pbS2o">4</output></label><input type="range" id="pbS2" min="1" max="20" step="1" value="4"></div>
+            <div class="ctl"><label for="pbS3"><span id="pbL3">Height h (cm)</span> <output id="pbS3o">3</output></label><input type="range" id="pbS3" min="1" max="20" step="1" value="3"></div>
+          </div>
+          <div class="readout" id="pbOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Find a cuboid with volume 60 cm³ and the smallest surface area you can.</div><div class="try"><b>2</b>Double every length. What happens to the volume? The surface area?</div><div class="try"><b>3</b>Find the cuboid 12 × 4 × 3. Why is its diagonal a whole number?</div></div>
+      </div>
+
+      <div class="lab" data-lab="round" hidden>
+        <div class="labhead"><span class="pill t">Round solids</span><p class="goal">Cylinder: V = πr²h. Cone: one third of that cylinder, V = ⅓πr²h, with curved surface πrl where the slant height l = √(r² + h²). Sphere: V = 4⁄3πr³ and surface 4πr². A hemisphere is half a sphere, plus its flat circular face.</p></div>
+        <div class="panel sim">
+          <canvas id="rdC" aria-label="The chosen round solid drawn with its radius and height"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Solid</span><div class="btns" id="rdMode"><button data-m="cyl" aria-pressed="true">Cylinder</button><button data-m="cone" aria-pressed="false">Cone</button><button data-m="sph" aria-pressed="false">Sphere</button><button data-m="hemi" aria-pressed="false">Hemisphere</button></div></div>
+            <div class="ctl"><label for="rdR">Radius r (cm) <output id="rdRo">5</output></label><input type="range" id="rdR" min="1" max="10" step="1" value="5"></div>
+            <div class="ctl" id="rdHctl"><label for="rdH">Height h (cm) <output id="rdHo">12</output></label><input type="range" id="rdH" min="1" max="20" step="1" value="12"></div>
+          </div>
+          <div class="readout" id="rdOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Set h = 2r. Compare the cone, sphere and cylinder volumes.</div><div class="try"><b>2</b>Cone with r = 6, h = 8: find the slant height first.</div><div class="try"><b>3</b>What radius of sphere has the same volume as a 5 × 12 cylinder?</div></div>
+      </div>
+
+      <div class="lab" data-lab="trap" hidden>
+        <div class="labhead"><span class="pill t">Strips under a curve</span><p class="goal">Slice the area into n strips of equal width h. Each strip is nearly a trapezium, so area ≈ h⁄2 [first + last + 2(all the others)]. The heights are the ordinates (or offsets). More strips, smaller error. Compare with the true area.</p></div>
+        <div class="panel sim">
+          <canvas id="tpC" aria-label="Area under a curve split into trapezium strips"></canvas>
+          <div class="controls">
+            <div class="ctl"><span class="lbl">Curve</span><div class="btns" id="tpFn"></div></div>
+            <div class="ctl"><label for="tpN">Number of strips n <output id="tpNo">4</output></label><input type="range" id="tpN" min="1" max="16" step="1" value="4"></div>
+          </div>
+          <div class="readout" id="tpOut"></div>
+        </div>
+        <div class="tries"><div class="try"><b>1</b>Does the rule over- or underestimate for y = 0.15x² + 1? Why?</div><div class="try"><b>2</b>Double n. Roughly how much smaller does the error get?</div><div class="try"><b>3</b>Write out the estimate for n = 4 by hand.</div></div>
+      </div>
+    </section>
+
+    <!-- ================= MIND MAP ================= -->
+    <section class="view" data-view="mindmap" hidden>
+      <div class="head"><div><p class="eyebrow">See the big picture</p><h2>Mind map</h2></div><p>Tap any bubble to see what it means and jump to its lab.</p></div>
+      <div class="panel pad mmdetail" id="mmDetail"></div>
+      <div class="panel mmwrap"><svg id="mm" viewBox="0 0 1100 780" role="img" aria-label="Mind map of Length, Area and Volume"></svg></div>
+    </section>
+
+    <!-- ================= INFOGRAPHICS ================= -->
+    <section class="view" data-view="infographics" hidden>
+      <div class="head"><div><p class="eyebrow">Picture it</p><h2>Which formula?</h2></div><p>Match the shape to the formula.</p></div>
+      <div class="cases" id="cases"></div>
+
+      <div class="head"><div><p class="eyebrow">Same radius, height 2r</p><h2>Cone : sphere : cylinder = 1 : 2 : 3</h2></div></div>
+      <div class="boundary">
+        <div class="panel case"><canvas class="mini" data-mini="n1"></canvas><h3>Cone</h3><p>⅓πr²(2r) = ⅔πr³</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n2"></canvas><h3>Sphere</h3><p>4⁄3πr³</p></div>
+        <div class="panel case"><canvas class="mini" data-mini="n3"></canvas><h3>Cylinder</h3><p>πr²(2r) = 2πr³</p></div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:16px"><div><p class="eyebrow">Area under y = x² from 0 to 4</p><h2>Trapezoidal rule: error as n grows</h2></div><p>True area 21⅓. Percentage error.</p></div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="head"><div><p class="eyebrow">Measurement around you</p><h2>Where you'll use it</h2></div></div>
+      <div class="around" id="around"></div>
+    </section>
+
+@@INC <!-- ================= FLASHCARDS ||| <!-- ================= EXAM PREP@@<!-- ================= EXAM PREP ================= -->
+    <section class="view" data-view="exam" hidden>
+      <div class="head"><div><p class="eyebrow">Get exam ready</p><h2>Exam prep</h2></div><p>How Higher Level Maths is assessed, what the question words mean, and practice with feedback.</p></div>
+
+      <div class="exgrid">
+        <div class="panel pad donutbox">
+          <svg viewBox="0 0 160 160" class="donut" aria-label="Assessment split: Paper 1 50%, Paper 2 50%">
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--sage)" stroke-width="26"/>
+            <circle cx="80" cy="80" r="58" fill="none" stroke="var(--terra)" stroke-width="26" stroke-dasharray="182.2 364.4" transform="rotate(-90 80 80)"/>
+            <text x="80" y="76" text-anchor="middle" class="dn1">50 / 50</text><text x="80" y="96" text-anchor="middle" class="dn2">two papers</text>
+          </svg>
+          <div class="splits">
+            <div><i style="background:var(--terra)"></i><div><b>Paper 1 · 300 marks</b><p>2½ hours. Algebra, functions, number, sequences, financial maths, complex numbers and calculus. Length, area and volume can appear on Paper 1.</p></div></div>
+            <div><i style="background:var(--sage)"></i><div><b>Paper 2 · 300 marks</b><p>2½ hours. Geometry, trigonometry, coordinate geometry, probability and statistics.</p></div></div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 style="margin-bottom:10px">Top exam tips for Length, Area and Volume</h3>
+          <ol class="tips">
+            <li>Find the formula in the <b>formulae and tables</b> booklet before you start, and write it down.</li>
+            <li>Check units: all lengths in the same unit; area in units², volume in units³. 1 litre = 1000 cm³.</li>
+            <li>"In terms of π" means leave π in: 96π, not 301.59.</li>
+            <li>Cone: you usually need the <b>slant height</b> l = √(r² + h²) for the curved surface.</li>
+            <li>Melting and recasting: the <b>volume stays the same</b>. Set the two volumes equal.</li>
+            <li>Trapezoidal rule: count strips, not ordinates. n strips need n + 1 ordinates.</li>
+            <li>Round only at the very end.</li>
+            <li>The questions here are practice questions, not official SEC papers.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Read the question</p><h2>Question words</h2></div><p>Common instructions in measurement questions.</p></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+
+      <div class="exgrid">
+        <div class="panel pad practice">
+          <div class="head"><div><p class="eyebrow">Work it out</p><h2>Calculation trainer</h2></div></div>
+          <div class="btns" id="prType"></div>
+          <div class="pq" id="pq"></div>
+          <div class="pa"><input id="paIn" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer" autocomplete="off"><span id="paUnit" class="mono"></span><button class="primary" id="paCheck">Check</button><button id="paShow">Show solution</button><button id="paNext">New question</button></div>
+          <div id="paFb"></div>
+          <p class="result" id="paScore"></p>
+        </div>
+        <div class="panel pad predict">
+          <div class="head"><div><p class="eyebrow">Quick-fire drill</p><h2>True or false?</h2></div></div>
+          <canvas id="predC" aria-label="True and false boxes; the right one lights up after you check"></canvas>
+          <p class="result" id="predQ"></p>
+          <div class="predopts" id="predOpts"><div class="btns"><button data-a="1">True</button><button data-a="0">False</button></div></div>
+          <div class="btns"><button class="primary" id="predCheck">Check</button><button id="predNext">Next one</button></div>
+          <div id="predFb"></div>
+        </div>
+      </div>
+
+@@INC <div class="panel pad">
+        <div class="head" style="margin-bottom:14px"><div><p class="eyebrow">Practice questions ||| <!-- ================= FORMULAE@@<!-- ================= FORMULAE ================= -->
+    <section class="view" data-view="formulae" hidden>
+      <div class="head"><div><p class="eyebrow">Revision</p><h2>Formula sheet</h2></div><p>Length, area and volume on one page.</p></div>
+      <div class="sheet">
+        <div class="panel fcell"><span class="pill">Triangle</span><span class="big">A = ½ab sin C</span><dl><dt>Base, height</dt><dd>½bh</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Sector</span><span class="big">A = (θ/360)πr² · arc = (θ/360)2πr</span></div>
+        <div class="panel fcell"><span class="pill">Trapezium · parallelogram</span><span class="big">A = ½(a + b)h · A = bh</span></div>
+        <div class="panel fcell"><span class="pill">Prism</span><span class="big">V = cross-section area × length</span><dl><dt>Cuboid</dt><dd>V = lwh, SA = 2(lw + lh + wh)</dd><dt>Diagonal</dt><dd>√(l² + w² + h²)</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Cylinder</span><span class="big">V = πr²h</span><dl><dt>Curved</dt><dd>2πrh</dd><dt>Total</dt><dd>2πrh + 2πr²</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Cone</span><span class="big">V = ⅓πr²h</span><dl><dt>Curved</dt><dd>πrl</dd><dt>Slant</dt><dd>l = √(r² + h²)</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Sphere · hemisphere</span><span class="big">V = 4⁄3πr³ · SA = 4πr²</span><dl><dt>Hemisphere</dt><dd>V = ⅔πr³, curved 2πr², total 3πr²</dd></dl></div>
+        <div class="panel fcell"><span class="pill a">Trapezoidal rule</span><span class="big">A ≈ h⁄2 [y₀ + yₙ + 2(y₁ + y₂ + … + yₙ₋₁)]</span><dl><dt>h</dt><dd>strip width</dd></dl></div>
+        <div class="panel fcell"><span class="pill">Units</span><span class="big">1 m³ = 1000 L · 1 L = 1000 cm³</span></div>
+      </div>
+      <footer>
+        <p>Follows the sections of Chapter 4 of Active Maths 4, Book 1 (2nd edition). All explanations, labs and questions on this page are original.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+</div>
+
+@@INC <script> ||| /* ---------- icons + topics@@/* ---------- icons + topics ---------- */
+const ICON = {
+  shapes:'<path d="M3 20L10 5l11 15z"/>',
+  prism:'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>',
+  round:'<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3 2.5 7 2.5s7-1.1 7-2.5V6"/>',
+  trap:'<path d="M3 20V12l4-4 4 2 4-5 6 3v12z"/><path d="M7 20V8M11 20V10M15 20V5"/>',
+  bridge:'<path d="M2 18h20M4 18V9M20 18V9M4 9q8 8 16 0"/>',
+  chart:'<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+};
+const svg = (k,extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[k]}</svg>`;
+const TOPICS = [
+  {id:"shapes", name:"2D shapes", short:"Triangles (½ab sin C), sectors, trapezia and composite shapes.", tint:"var(--blush)"},
+  {id:"prism", name:"Rectangular solids and prisms", short:"Volume = cross-section × length; surface area from the net.", tint:"var(--apricot)"},
+  {id:"round", name:"Cylinders, cones, spheres", short:"πr²h, ⅓πr²h, 4⁄3πr³. Melt and recast: volume stays.", tint:"var(--sage)"},
+  {id:"trap", name:"Trapezoidal rule", short:"Estimate curved areas with strips: h⁄2[ends + 2(middles)].", tint:"var(--cream)"},
+];
+const tname = id => TOPICS.find(t=>t.id===id).name;
+const LO = [
+  ["shapes","find the area and perimeter of triangles, sectors, trapezia and composite shapes"],
+  ["prism","find the volume and surface area of rectangular solids and prisms"],
+  ["round","find the volume and surface area of cylinders, cones, spheres and hemispheres, and solve recasting problems"],
+  ["trap","use the trapezoidal rule to estimate areas"],
+];
+const LO_HEAD = {shapes:"4.1",prism:"4.2",round:"4.3",trap:"4.4"};
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+  ["Perimeter","","The total length around the outside of a shape.","shapes"],
+  ["Area","","The amount of flat surface a shape covers, in square units.","shapes"],
+  ["Sector","","A slice of a circle between two radii.","shapes"],
+  ["Arc","","Part of the circumference of a circle.","shapes"],
+  ["Included angle","","The angle between two given sides of a triangle.","shapes"],
+  ["Trapezium","","A four-sided shape with one pair of parallel sides.","shapes"],
+  ["Composite shape","","A shape made by joining or removing simpler shapes.","shapes"],
+  ["Volume","","The amount of space a solid takes up, in cubic units.","prism"],
+  ["Capacity","","How much a container holds, often in litres.","prism"],
+  ["Prism","","A solid with the same cross-section all along its length.","prism"],
+  ["Cross-section","","The shape you see when you cut straight across a solid.","prism"],
+  ["Cuboid","rectangular solid","A box with six rectangular faces.","prism"],
+  ["Net","","A flat pattern that folds up into a solid.","prism"],
+  ["Surface area","","The total area of all the faces of a solid.","prism"],
+  ["Space diagonal","","The longest diagonal of a cuboid, from one corner to the opposite one.","prism"],
+  ["Cylinder","","A prism with a circular cross-section.","round"],
+  ["Cone","","A solid with a circular base tapering to a point (the vertex).","round"],
+  ["Slant height","l","The distance from the vertex of a cone to the edge of its base: √(r² + h²).","round"],
+  ["Sphere","","A perfectly round ball: every point on its surface is r from the centre.","round"],
+  ["Hemisphere","","Half a sphere.","round"],
+  ["Curved surface area","","The area of the curved part only, not the flat ends.","round"],
+  ["Recast","","Melt a solid and reshape it: the volume is unchanged.","round"],
+  ["In terms of π","","Leave π as a symbol in the answer, e.g. 96π cm³.","round"],
+  ["Trapezoidal rule","","Area ≈ h⁄2[y₀ + yₙ + 2(y₁ + … + yₙ₋₁)].","trap"],
+  ["Ordinate","offset","A height measured at equal intervals, used in the trapezoidal rule.","trap"],
+  ["Strip width","h","The equal distance between neighbouring ordinates.","trap"],
+  ["Percentage error","","(error ÷ true value) × 100%.","trap"],
+].map(([t,aka,d,topic,f])=>({t,aka,d,topic,f,id:"g-"+t.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+t.length}));
+const glossBy = t => GLOSS.find(g=>g.t===t);
+const GL_LINKS = [["slant height","Slant height"],["trapezoidal rule","Trapezoidal rule"],["cross-section","Cross-section"],["recast","Recast"],["sector","Sector"]];
+@@INC function autoLink(str){ ||| /* ================= MODELS + DRAWINGS@@/* ================= MODELS + DRAWINGS ================= */
+const mn = n => n<0? "−"+Math.abs(n) : String(n);
+const dn = (x,d=2) => { const r=Math.round(x*10**d)/10**d; return mn(Number.isInteger(r)? r : +r.toFixed(d)); };
+const PI = Math.PI, rad = d => d*PI/180;
+const piT = k => `${dn(k,3)}π`;
+// Fit a set of world points (y up) into the canvas
+function fitPts(pts,w,h,m){ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity; pts.forEach(([x,y])=>{ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+  const s=Math.min((w-2*m)/Math.max(x1-x0,1e-6),(h-2*m)/Math.max(y1-y0,1e-6)), ox=(w-(x1-x0)*s)/2, oy=(h+(y1-y0)*s)/2; return {s, X:x=>ox+(x-x0)*s, Y:y=>oy-(y-y0)*s}; }
+function poly2(ctx,P,fill,alpha,stroke,lw,dash){ ctx.save(); ctx.beginPath(); P.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.closePath(); if(fill){ ctx.globalAlpha=alpha; ctx.fillStyle=fill; ctx.fill(); ctx.globalAlpha=1; } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw||2; if(dash) ctx.setLineDash(dash); ctx.stroke(); } ctx.restore(); }
+// 2D shapes
+function shapeCalc(o){ if(o.mode==="tri"){ const a=o.s1,b=o.s2,C=rad(o.s3), c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(C)); return {area:0.5*a*b*Math.sin(C), perim:a+b+c, c, h:b*Math.sin(C)}; }
+  if(o.mode==="sec"){ const r=o.s1, t=o.s2, arc=2*PI*r*t/360; return {area:PI*r*r*t/360, perim:arc+(t<360?2*r:0), arc}; }
+  const a=o.s1,b=o.s2,h=o.s3, leg=Math.sqrt(((a-b)/2)**2+h*h); return {area:(a+b)/2*h, perim:a+b+2*leg, leg}; }
+function drawShape(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, m=cp?18:56, fs=cp?10:14;
+  if(o.mode==="tri"){ const a=o.s1,b=o.s2,C=rad(o.s3), P=[[0,0],[a,0],[b*Math.cos(C),b*Math.sin(C)]], T=fitPts(P,w,h,m), Q=P.map(([x,y])=>[T.X(x),T.Y(y)]);
+    poly2(ctx,Q,C.sage,0.45,C.ink,2); line(ctx,Q[2][0],Q[2][1],Q[2][0],T.Y(0),C.muted,1.2,[5,4]); if(Q[2][0]<Q[0][0]||Q[2][0]>Q[1][0]) line(ctx,Q[2][0],T.Y(0),Q[2][0]<Q[0][0]?Q[0][0]:Q[1][0],T.Y(0),C.muted,1.2,[5,4]);
+    ctx.save(); ctx.strokeStyle=C.terra; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(Q[0][0],Q[0][1],cp?12:26,-C,0); ctx.stroke(); ctx.restore();
+    text(ctx,`a = ${a}`,(Q[0][0]+Q[1][0])/2,Q[0][1]+(cp?13:22),C.ink,F(fs,800),"center"); text(ctx,`b = ${b}`,(Q[0][0]+Q[2][0])/2-(cp?8:14),(Q[0][1]+Q[2][1])/2,C.ink,F(fs,800),"right"); text(ctx,`${o.s3}°`,Q[0][0]+(cp?16:32),Q[0][1]-(cp?4:8),C.terra,F(fs,800),"left"); return; }
+  if(o.mode==="sec"){ const r=o.s1, t=o.s2, P=[[0,0]]; for(let i=0;i<=60;i++){ const a=rad(t)*i/60; P.push([r*Math.cos(a),r*Math.sin(a)]); } const T=fitPts([[-r,-r],[r,r]],w,h,m), cx=T.X(0), cy=T.Y(0), R=r*T.s;
+    ctx.save(); ctx.strokeStyle=C.line; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.restore();
+    poly2(ctx,P.map(([x,y])=>[T.X(x),T.Y(y)]),C.sage,0.45,C.ink,2); ctx.save(); ctx.strokeStyle=C.terra; ctx.lineWidth=cp?3:5; ctx.beginPath(); ctx.arc(cx,cy,R,-rad(t),0); ctx.stroke(); ctx.restore();
+    text(ctx,`r = ${r}`,cx+R/2,cy+(cp?13:20),C.ink,F(fs,800),"center"); text(ctx,`${t}°`,cx+(cp?6:14),cy-(cp?6:14),C.ink,F(fs,800),"left"); return; }
+  const a=o.s1,b=o.s2,ht=o.s3, P=[[0,0],[a,0],[(a+b)/2,ht],[(a-b)/2,ht]], T=fitPts(P,w,h,m), Q=P.map(([x,y])=>[T.X(x),T.Y(y)]);
+  poly2(ctx,Q,C.sage,0.45,C.ink,2); line(ctx,Q[3][0],Q[3][1],Q[3][0],Q[0][1],C.muted,1.2,[5,4]);
+  text(ctx,`a = ${a}`,(Q[0][0]+Q[1][0])/2,Q[0][1]+(cp?13:22),C.ink,F(fs,800),"center"); text(ctx,`b = ${b}`,(Q[2][0]+Q[3][0])/2,Q[3][1]-(cp?6:10),C.ink,F(fs,800),"center"); text(ctx,`h = ${ht}`,Q[3][0]+(cp?4:8),(Q[3][1]+Q[0][1])/2,C.muted,F(fs,800),"left"); }
+// Boxes and prisms (oblique view)
+function boxCalc(o){ if(o.mode==="cub"){ const l=o.s1,w=o.s2,h=o.s3; return {V:l*w*h, SA:2*(l*w+l*h+w*h), diag:Math.sqrt(l*l+w*w+h*h), cs:w*h}; }
+  const b=o.s1,ht=o.s2,L=o.s3, hyp=Math.sqrt(b*b+ht*ht), cs=0.5*b*ht; return {V:cs*L, SA:2*cs+L*(b+ht+hyp), hyp, cs}; }
+function drawBox(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, k=0.5, ca=Math.cos(rad(35))*k, sa=Math.sin(rad(35))*k, fs=cp?10:14;
+  const pj=([x,y,z])=>[x+z*ca, y+z*sa];
+  if(o.mode==="cub"){ const l=o.s1,wd=o.s2,ht=o.s3, V=[[0,0,0],[l,0,0],[l,ht,0],[0,ht,0],[0,0,wd],[l,0,wd],[l,ht,wd],[0,ht,wd]], P=V.map(pj), T=fitPts(P,w,h,cp?16:46), S=P.map(([x,y])=>[T.X(x),T.Y(y)]);
+    [[4,5],[4,7],[0,4]].forEach(([i,j])=>line(ctx,S[i][0],S[i][1],S[j][0],S[j][1],C.muted,1.2,[5,4]));
+    poly2(ctx,[S[3],S[2],S[6],S[7]],C.apricot,0.4,C.ink,1.8); poly2(ctx,[S[1],S[5],S[6],S[2]],C.sage,0.35,C.ink,1.8); poly2(ctx,[S[0],S[1],S[2],S[3]],C.sage,0.55,C.ink,1.8);
+    line(ctx,S[0][0],S[0][1],S[6][0],S[6][1],C.terra,cp?1.5:2.5,[7,5]);
+    text(ctx,`l = ${l}`,(S[0][0]+S[1][0])/2,S[0][1]+(cp?13:22),C.ink,F(fs,800),"center"); text(ctx,`h = ${ht}`,S[0][0]-(cp?5:10),(S[0][1]+S[3][1])/2,C.ink,F(fs,800),"right"); text(ctx,`w = ${wd}`,(S[1][0]+S[5][0])/2+(cp?5:10),(S[1][1]+S[5][1])/2+(cp?8:12),C.ink,F(fs,800),"left"); return; }
+  const b=o.s1,ht=o.s2,L=o.s3, V=[[0,0,0],[b,0,0],[0,ht,0],[0,0,L],[b,0,L],[0,ht,L]], P=V.map(pj), T=fitPts(P,w,h,cp?16:46), S=P.map(([x,y])=>[T.X(x),T.Y(y)]);
+  [[0,3],[3,4],[3,5]].forEach(([i,j])=>line(ctx,S[i][0],S[i][1],S[j][0],S[j][1],C.muted,1.2,[5,4]));
+  poly2(ctx,[S[1],S[4],S[5],S[2]],C.apricot,0.4,C.ink,1.8); poly2(ctx,[S[0],S[1],S[2]],C.sage,0.55,C.ink,1.8);
+  text(ctx,`b = ${b}`,(S[0][0]+S[1][0])/2,S[0][1]+(cp?13:22),C.ink,F(fs,800),"center"); text(ctx,`h = ${ht}`,S[0][0]-(cp?5:10),(S[0][1]+S[2][1])/2,C.ink,F(fs,800),"right"); text(ctx,`length ${L}`,(S[1][0]+S[4][0])/2+(cp?5:10),(S[1][1]+S[4][1])/2+(cp?8:12),C.ink,F(fs,800),"left"); }
+// Round solids
+function roundCalc(o){ const r=o.r, h=o.h; if(o.mode==="cyl") return {V:PI*r*r*h, Vk:r*r*h, CSA:2*PI*r*h, TSA:2*PI*r*h+2*PI*r*r};
+  if(o.mode==="cone"){ const l=Math.sqrt(r*r+h*h); return {V:PI*r*r*h/3, Vk:r*r*h/3, CSA:PI*r*l, TSA:PI*r*l+PI*r*r, l}; }
+  if(o.mode==="sph") return {V:4/3*PI*r**3, Vk:4/3*r**3, CSA:4*PI*r*r, TSA:4*PI*r*r};
+  return {V:2/3*PI*r**3, Vk:2/3*r**3, CSA:2*PI*r*r, TSA:3*PI*r*r}; }
+function ell(ctx,cx,cy,rx,ry,col,lw,part,dash){ ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=lw; if(dash) ctx.setLineDash(dash); ctx.beginPath(); if(part==="front") ctx.ellipse(cx,cy,rx,ry,0,0,PI); else if(part==="back") ctx.ellipse(cx,cy,rx,ry,0,PI,2*PI); else ctx.ellipse(cx,cy,rx,ry,0,0,2*PI); ctx.stroke(); ctx.restore(); }
+function drawRound(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, r=o.r, H=o.mode==="sph"?2*r:o.mode==="hemi"?r:o.h, fs=cp?10:14, ryf=0.28;
+  const s=Math.min((w-(cp?30:120))/(2*r),(h-(cp?30:70))/(H+2*r*ryf)), R=r*s, cx=w/2, ry=R*ryf, by=h/2+H*s/2;
+  ctx.save(); ctx.globalAlpha=0.4; ctx.fillStyle=C.sage;
+  if(o.mode==="cyl"){ ctx.fillRect(cx-R,by-H*s,2*R,H*s); ctx.beginPath(); ctx.ellipse(cx,by,R,ry,0,0,PI); ctx.fill(); }
+  else if(o.mode==="cone"){ ctx.beginPath(); ctx.moveTo(cx-R,by); ctx.lineTo(cx,by-H*s); ctx.lineTo(cx+R,by); ctx.ellipse(cx,by,R,ry,0,0,PI); ctx.fill(); }
+  else if(o.mode==="sph"){ ctx.beginPath(); ctx.arc(cx,by-R,R,0,7); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(cx,by,R,PI,2*PI); ctx.ellipse(cx,by,R,ry,0,0,PI); ctx.fill(); }
+  ctx.restore(); const lw=cp?1.5:2.2;
+  if(o.mode==="cyl"){ line(ctx,cx-R,by,cx-R,by-H*s,C.ink,lw); line(ctx,cx+R,by,cx+R,by-H*s,C.ink,lw); ell(ctx,cx,by,R,ry,C.ink,lw,"front"); ell(ctx,cx,by,R,ry,C.muted,1.2,"back",[5,4]);
+    ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=C.apricot; ctx.beginPath(); ctx.ellipse(cx,by-H*s,R,ry,0,0,2*PI); ctx.fill(); ctx.restore(); ell(ctx,cx,by-H*s,R,ry,C.ink,lw);
+    line(ctx,cx,by-H*s,cx+R,by-H*s,C.terra,lw); line(ctx,cx+R+(cp?6:14),by,cx+R+(cp?6:14),by-H*s,C.muted,1.2,[4,4]);
+    text(ctx,`r = ${r}`,cx+R/2,by-H*s-(cp?4:8),C.terra,F(fs,800),"center"); text(ctx,`h = ${o.h}`,cx+R+(cp?10:20),by-H*s/2,C.ink,F(fs,800),"left"); return; }
+  if(o.mode==="cone"){ line(ctx,cx-R,by,cx,by-H*s,C.ink,lw); line(ctx,cx+R,by,cx,by-H*s,C.ink,lw); ell(ctx,cx,by,R,ry,C.ink,lw,"front"); ell(ctx,cx,by,R,ry,C.muted,1.2,"back",[5,4]);
+    line(ctx,cx,by,cx,by-H*s,C.muted,1.2,[4,4]); line(ctx,cx,by,cx+R,by,C.terra,lw);
+    text(ctx,`r = ${r}`,cx+R/2,by+(cp?13:22),C.terra,F(fs,800),"center"); text(ctx,`h = ${o.h}`,cx-(cp?4:8),by-H*s/2,C.ink,F(fs,800),"right"); text(ctx,`l = ${dn(roundCalc(o).l)}`,cx+R/2+(cp?6:12),by-H*s/2,C.olive,F(fs,800),"left"); return; }
+  if(o.mode==="sph"){ ctx.save(); ctx.strokeStyle=C.ink; ctx.lineWidth=lw; ctx.beginPath(); ctx.arc(cx,by-R,R,0,7); ctx.stroke(); ctx.restore(); ell(ctx,cx,by-R,R,ry,C.ink,1.4,"front"); ell(ctx,cx,by-R,R,ry,C.muted,1.2,"back",[5,4]);
+    line(ctx,cx,by-R,cx+R,by-R,C.terra,lw); circle(ctx,cx,by-R,cp?2:3,C.ink); text(ctx,`r = ${r}`,cx+R/2,by-R-(cp?5:10),C.terra,F(fs,800),"center"); return; }
+  ctx.save(); ctx.strokeStyle=C.ink; ctx.lineWidth=lw; ctx.beginPath(); ctx.arc(cx,by,R,PI,2*PI); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=C.apricot; ctx.beginPath(); ctx.ellipse(cx,by,R,ry,0,0,2*PI); ctx.fill(); ctx.restore(); ell(ctx,cx,by,R,ry,C.ink,lw);
+  line(ctx,cx,by,cx+R,by,C.terra,lw); text(ctx,`r = ${r}`,cx+R/2,by+ry+(cp?12:20),C.terra,F(fs,800),"center"); }
+// Trapezoidal rule
+const TFN = [
+  {name:"y = 4 + 2 sin x", f:x=>4+2*Math.sin(x)},
+  {name:"y = 0.15x² + 1", f:x=>0.15*x*x+1},
+  {name:"Field edge", f:x=>3+1.6*Math.sin(0.8*x+0.4)+0.7*Math.cos(1.9*x)},
+];
+const simpson = (f,a,b,n=2000) => { const h=(b-a)/n; let s=f(a)+f(b); for(let i=1;i<n;i++) s+=(i%2?4:2)*f(a+i*h); return s*h/3; };
+const trapRule = (ys,h) => h/2*(ys[0]+ys[ys.length-1]+2*ys.slice(1,-1).reduce((a,b)=>a+b,0));
+function drawTrap(ctx,w,h,o){ bg(ctx,w,h,o.bgc); const cp=o.compact||w<440, f=TFN[o.fn].f, n=o.n, hh=8/n; let mx=0; for(let x=0;x<=8;x+=0.05) mx=Math.max(mx,f(x));
+  const fr=frame(ctx,w,h,{x0:0,x1:8,y0:0,y1:mx*1.18,xl:"x",yl:"y",compact:cp,xt:1}), clip=[fr.L,fr.T,w-fr.L-fr.R,h-fr.T-fr.B];
+  for(let i=0;i<n;i++){ const a=i*hh, b=a+hh; poly2(ctx,[[fr.X(a),fr.Y(0)],[fr.X(a),fr.Y(f(a))],[fr.X(b),fr.Y(f(b))],[fr.X(b),fr.Y(0)]],C.apricot,0.4,C.ink,cp?1:1.4); }
+  curve(ctx,f,0,8,fr.X,fr.Y,C.terra,cp?2:3,null,clip);
+  if(!cp&&n<=8) for(let i=0;i<=n;i++){ const x=i*hh; text(ctx,dn(f(x)),fr.X(x),fr.Y(f(x))-8,C.ink,F(11,800),"center"); } }
+
+@@INC /* ================= ROUTER ||| /* ================= OVERVIEW@@@@INC /* ================= OVERVIEW ||| let heroT=0;@@let heroT=0;
+
+/* ================= LEARN ================= */
+const LEARN = {
+  shapes:{ vis:[["shape",{mode:"tri",s1:8,s2:11,s3:40}]], cap:"Sides 8 and 11 with 40° between them: area = ½ × 8 × 11 × sin 40° ≈ 28.28 cm².",
+    keys:[["½ab","Triangle: ½ab sin C, where C is the angle between sides a and b."],["θ/360","Sector: arc = (θ/360)2πr, area = (θ/360)πr²."],["+ −","Composite shapes: add the pieces, or subtract the holes."]],
+    f:"A = ½ab sin C", mistake:"Using an angle that isn't between the two sides you're using." },
+  prism:{ vis:[["box",{mode:"cub",s1:12,s2:4,s3:3}]], cap:"12 × 4 × 3 cuboid: volume 144 cm³, surface area 192 cm², diagonal 13 cm.",
+    keys:[["V","Prism: volume = cross-section area × length."],["SA","Surface area: add the areas of every face (think of the net)."],["√","Cuboid diagonal: √(l² + w² + h²)."]],
+    f:"V = (cross-section) × length", mistake:"Counting only three faces of a cuboid. There are six, in three equal pairs." },
+  round:{ vis:[["round",{mode:"cone",r:6,h:8}]], cap:"Cone r = 6, h = 8: slant l = 10, V = 96π cm³, curved surface 60π cm².",
+    keys:[["πr²h","Cylinder V = πr²h; cone is a third of that."],["l","Cone curved surface πrl needs the slant height l = √(r² + h²)."],["=","Melting and recasting: set the old volume equal to the new one."]],
+    f:"V = ⅓πr²h · V = 4⁄3πr³", mistake:"Using the vertical height h instead of the slant height l in πrl." },
+  trap:{ vis:[["trap",{fn:1,n:4}]], cap:"Four strips under y = 0.15x² + 1: the straight tops sit slightly above the curve, so this overestimates.",
+    keys:[["h","Strip width h = (total width) ÷ (number of strips)."],["y₀…yₙ","n strips need n + 1 ordinates."],["½","A ≈ h⁄2 [first + last + 2 × (sum of the rest)]."]],
+    f:"A ≈ h⁄2 [y₀ + yₙ + 2(y₁ + … + yₙ₋₁)]", mistake:"Doubling the first and last ordinates too. Only the middle ones are doubled." },
+};
+@@INC $("learnList").innerHTML ||| /* ================= INFOGRAPHICS@@/* ================= INFOGRAPHICS ================= */
+const CASES = [
+  ["shapes","Area (flat)","var(--blush)",["Triangle: ½ab sin C","Sector: (θ/360)πr²","Trapezium: ½(a + b)h","Curved edge: trapezoidal rule","Composite: add and subtract"]],
+  ["round","Volume (solid)","var(--sage)",["Prism / cylinder: cross-section × length","Cone: ⅓πr²h","Sphere: 4⁄3πr³","Hemisphere: ⅔πr³","Recast: volumes equal"]],
+];
+$("cases").innerHTML = CASES.map(([i,n,tn,rows])=>`<div class="panel sh-card"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:${tn}">${svg(i)}</div><h3>${n}</h3></div><ul>${rows.map(r=>`<li>${r}</li>`).join("")}</ul></div>`).join("");
+$("bars").innerHTML = [1,2,4,8,16].map(n=>{ const e=50/(n*n); return `<div class="barrow"><span><b>n = ${n}</b></span><div class="track"><i style="width:${(e/50*100).toFixed(1)}%;background:var(--${n<4?"terra":n<8?"apricot":"sage"})"></i></div><span class="v">${dn(e)}%</span></div>`; }).join("") + `<p class="result">Doubling the number of strips cuts the error to about a quarter.</p>`;
+const AROUND = [
+  ["pin","Land surveying","Surveyors measure offsets to an irregular boundary and use the trapezoidal rule for the field's area.",[["Trapezoidal","real"]],"var(--blush)"],
+  ["chart","Packaging","Manufacturers choose box and can sizes that hold a set volume with the least material (surface area).",[["Prisms","neutral"]],"var(--apricot)"],
+  ["bridge","Construction","Concrete for pillars and domes is ordered by volume: cylinders and hemispheres.",[["Round solids","neutral"]],"var(--sage)"],
+  ["phone","Design","Pie charts and gauges use sectors; the arc length sets the size of each slice.",[["Sectors","alert"]],"var(--cream)"],
+];
+$("around").innerHTML = AROUND.map(([i,t,p,ch,tn])=>`<div class="panel"><div class="ico" style="background:${tn}">${svg(i)}</div><div><h3>${t}</h3><p>${p}</p><div class="chips">${chipsHTML(ch)}</div></div></div>`).join("");
+
+/* ================= MIND MAP ================= */
+const MM = [
+  {id:"shapes",label:"2D shapes",col:"var(--blush)",leaves:[["½ab sin C","Triangle."],["Sector","θ/360 of a circle."],["Trapezium","½(a + b)h."]]},
+  {id:"prism",label:"Prisms",col:"var(--apricot)",leaves:[["Volume","Cross-section × length."],["Surface","Add the faces."],["Diagonal","√(l² + w² + h²)."]]},
+  {id:"round",label:"Round solids",col:"var(--sage)",leaves:[["Cone","⅓πr²h, πrl."],["Sphere","4⁄3πr³, 4πr²."],["Recast","Volume stays."]]},
+  {id:"trap",label:"Trapezoidal rule",col:"var(--cream)",leaves:[["Strips","Width h."],["Ends + 2 × middle","Then × h⁄2."],["More strips","Less error."]]},
+];
+@@INC let mmSel ||| /* ================= FLASHCARDS@@/* ================= FLASHCARDS ================= */
+const CARDS = [
+  ["shapes","Area of a triangle from two sides and the included angle?","½ab sin C."],
+  ["shapes","Arc length of a sector, radius r, angle θ°?","(θ/360) × 2πr."],
+  ["shapes","Area of a sector?","(θ/360) × πr²."],
+  ["shapes","Area of a trapezium?","½(a + b)h, where a and b are the parallel sides."],
+  ["shapes","Perimeter of a sector?","Arc length + 2r."],
+  ["prism","Volume of any prism?","Area of cross-section × length."],
+  ["prism","Surface area of a cuboid l × w × h?","2(lw + lh + wh)."],
+  ["prism","Longest diagonal of a cuboid?","√(l² + w² + h²)."],
+  ["prism","How many cm³ in a litre?","1000."],
+  ["round","Volume of a cylinder?","πr²h."],
+  ["round","Volume of a cone?","⅓πr²h."],
+  ["round","Curved surface area of a cone?","πrl, where l = √(r² + h²)."],
+  ["round","Volume and surface area of a sphere?","4⁄3πr³ and 4πr²."],
+  ["round","Total surface area of a solid hemisphere?","2πr² (curved) + πr² (flat) = 3πr²."],
+  ["round","Key idea in melting and recasting?","The volume stays the same."],
+  ["trap","The trapezoidal rule?","A ≈ h⁄2[y₀ + yₙ + 2(y₁ + … + yₙ₋₁)]."],
+  ["trap","How many ordinates for 6 strips?","7."],
+  ["trap","How do you reduce the error?","Use more, narrower strips."],
+];
+@@INC let fcKnown ||| /* ================= QUIZ@@/* ================= QUIZ ================= */
+const QUIZ = [
+  ["shapes","Area of a triangle with sides 6 and 10 and included angle 30°:",["15","30","60","7.5"],0,"½ × 6 × 10 × 0.5 = 15."],
+  ["shapes","A sector has r = 6 and θ = 60°. Its area is:",["6π","12π","3π","36π"],0,"(60/360) × 36π = 6π."],
+  ["shapes","A trapezium has parallel sides 5 and 9, height 4. Area:",["28","56","14","36"],0,"½(5 + 9) × 4."],
+  ["prism","Volume of a 5 × 4 × 3 cuboid:",["47","60","94","12"],1,"5 × 4 × 3."],
+  ["prism","A prism with cross-section 12 cm² and length 10 cm has volume:",["22 cm³","120 cm³","1200 cm³","60 cm³"],1,"12 × 10."],
+  ["round","Volume of a cylinder with r = 3, h = 10:",["30π","90π","60π","9π"],1,"π × 9 × 10."],
+  ["round","Slant height of a cone with r = 5, h = 12:",["13","17","7","60"],0,"√(25 + 144)."],
+  ["round","Volume of a sphere with r = 3:",["36π","27π","12π","108π"],0,"4⁄3 × 27π."],
+  ["round","A sphere is melted and recast as a cylinder. What stays the same?",["surface area","height","volume","radius"],2,"No metal is lost."],
+  ["trap","Offsets 2, 4, 6 at 1 m intervals. Trapezoidal area:",["8","12","6","10"],0,"½[2 + 6 + 2(4)] = 8."],
+  ["trap","How many strips do 9 ordinates make?",["9","8","10","4.5"],1,"Strips = ordinates − 1."],
+];
+@@INC let qz = ||| /* ================= EXAM PREP@@/* ================= EXAM PREP ================= */
+const CMDS = [
+  ["Find","Work out the value, with units.","Find the volume of the cone."],
+  ["In terms of π","Leave π in the answer.","Give the volume in terms of π."],
+  ["Correct to … decimal places","Round only at the end.","Give your answer correct to two decimal places."],
+  ["Estimate","Use an approximate method such as the trapezoidal rule.","Estimate the area of the field."],
+  ["Calculate the percentage error","(error ÷ true value) × 100.","Find the percentage error in your estimate."],
+  ["Show that","Prove the given value step by step.","Show that the height of the cylinder is 18 cm."],
+];
+@@INC $("cmds").innerHTML ||| // Calculation trainer@@// Calculation trainer
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)], nz=(a,b)=>{ let v; do{ v=rnd(a,b); }while(!v); return v; };
+const PTYPES = {
+  sector:{ name:"Sector", gen(){ const r=rnd(3,15), t=5*rnd(4,60), ar=Math.random()<0.5, ans=ar? PI*r*r*t/360 : 2*PI*r*t/360;
+      return { q:`A sector has radius <b>${r}</b> cm and angle <b>${t}°</b>. Find its <b>${ar?"area":"arc length"}</b> (two decimal places).`, ans, unit:ar?"cm²":"cm", steps:[ar?`Area = (θ/360) × πr²`:`Arc = (θ/360) × 2πr`, ar?`= (${t}/360) × π × ${r*r}`:`= (${t}/360) × 2π × ${r}`, `= ${dn(ans)} ${ar?"cm²":"cm"}`] }; } },
+  triangle:{ name:"Triangle ½ab sin C", gen(){ const a=rnd(4,20), b=rnd(4,20), Cd=rnd(20,150), ans=0.5*a*b*Math.sin(rad(Cd));
+      return { q:`A triangle has sides <b>${a}</b> cm and <b>${b}</b> cm with included angle <b>${Cd}°</b>. Find its area (two decimal places).`, ans, unit:"cm²", steps:[`Area = ½ab sin C`,`= ½ × ${a} × ${b} × sin ${Cd}°`,`= ${dn(ans)} cm²`] }; } },
+  cuboid:{ name:"Cuboid", gen(){ const l=rnd(2,15), w=rnd(2,12), h=rnd(2,12), v=rnd(1,3);
+      if(v===1) return { q:`A cuboid has volume <b>${l*w*h}</b> cm³, length <b>${l}</b> cm and width <b>${w}</b> cm. Find its <b>height</b>.`, ans:h, unit:"cm", steps:[`V = lwh`,`${l*w*h} = ${l} × ${w} × h = ${l*w}h`,`h = ${h} cm`] };
+      if(v===2) return { q:`A cuboid measures <b>${l}</b> × <b>${w}</b> × <b>${h}</b> cm. Find its <b>total surface area</b>.`, ans:2*(l*w+l*h+w*h), unit:"cm²", steps:[`SA = 2(lw + lh + wh)`,`= 2(${l*w} + ${l*h} + ${w*h})`,`= ${2*(l*w+l*h+w*h)} cm²`] };
+      const d=Math.sqrt(l*l+w*w+h*h); return { q:`A cuboid measures <b>${l}</b> × <b>${w}</b> × <b>${h}</b> cm. Find the length of its <b>diagonal</b> (two decimal places).`, ans:d, unit:"cm", steps:[`d = √(l² + w² + h²)`,`= √(${l*l} + ${w*w} + ${h*h}) = √${l*l+w*w+h*h}`,`= ${dn(d)} cm`] }; } },
+  roundk:{ name:"Volume in terms of π", gen(){ const sh=pick(["cylinder","cone","sphere","hemisphere"]); let r,h,k,f;
+      if(sh==="cylinder"){ r=rnd(2,10); h=rnd(2,15); k=r*r*h; f=`πr²h = π × ${r*r} × ${h}`; } else if(sh==="cone"){ r=rnd(2,10); h=3*rnd(1,6); k=r*r*h/3; f=`⅓πr²h = ⅓ × π × ${r*r} × ${h}`; }
+      else if(sh==="sphere"){ r=3*rnd(1,4); k=4*r**3/3; f=`4⁄3πr³ = 4⁄3 × π × ${r**3}`; } else { r=3*rnd(1,4); k=2*r**3/3; f=`⅔πr³ = ⅔ × π × ${r**3}`; }
+      return { q:`Find the volume of a <b>${sh}</b> with radius <b>${r}</b> cm${h?` and height <b>${h}</b> cm`:""}. The answer is kπ cm³: give <b>k</b>.`, ans:k, unit:"", steps:[`V = ${f}`,`= ${k}π cm³`,`k = ${k}`] }; } },
+  recast:{ name:"Melt and recast", gen(){ const R=rnd(3,9), r=rnd(2,6), ans=4*R**3/(3*r*r);
+      return { q:`A solid metal sphere of radius <b>${R}</b> cm is melted and recast as a cylinder of radius <b>${r}</b> cm. Find the height of the cylinder (two decimal places).`, ans, unit:"cm", steps:[`Volumes equal: πr²h = 4⁄3πR³`,`${r*r}h = 4⁄3 × ${R**3} = ${dn(4*R**3/3)}`,`h = ${dn(ans)} cm`] }; } },
+  trap:{ name:"Trapezoidal rule", gen(){ const n=pick([4,6]), h=pick([2,5,10]), ys=Array.from({length:n+1},(_,i)=>(i===0||i===n)&&Math.random()<0.4?0:rnd(3,30)), ans=trapRule(ys,h);
+      return { q:`Offsets at intervals of <b>${h}</b> m are <b>${ys.join(", ")}</b> m. Estimate the area with the trapezoidal rule.`, ans, unit:"m²", steps:[`A ≈ h⁄2 [first + last + 2(rest)]`,`= ${h}/2 × [${ys[0]} + ${ys[n]} + 2(${ys.slice(1,-1).join(" + ")})]`,`= ${dn(ans)} m²`] }; } },
+};
+@@INC let pType= ||| // Which stage is this?@@// True or false? [statement, 1 true / 0 false, why]
+const PRED = [
+  ["The area of a triangle with sides a, b and included angle C is ½ab sin C.",1,"Base a, height b sin C."],
+  ["A sector with angle 90° is a quarter of the circle.",1,"90/360 = ¼."],
+  ["A cuboid has four faces.",0,"It has six."],
+  ["Doubling every length of a cuboid doubles its volume.",0,"It multiplies the volume by 8."],
+  ["A cone has one third the volume of the cylinder with the same base and height.",1,"⅓πr²h."],
+  ["The curved surface area of a cone is πrh.",0,"It's πrl, with the slant height l."],
+  ["When a solid is melted and recast, its surface area stays the same.",0,"The volume stays the same."],
+  ["1 litre = 1000 cm³.",1,"A 10 cm cube."],
+  ["In the trapezoidal rule, the first and last ordinates are doubled.",0,"Only the middle ones are doubled."],
+  ["Using more strips in the trapezoidal rule usually gives a better estimate.",1,"Narrow strips hug the curve."],
+];
+let pd = { k:-1, shown:false, sel:null, streak:0 };
+let predC=null;
+function pdNew(){ let k; do{ k=Math.floor(Math.random()*PRED.length); }while(k===pd.k); pd={...pd,k,shown:false,sel:null};
+  document.querySelectorAll("#predOpts button").forEach(b=>b.classList.remove("sel")); $("predFb").innerHTML="";
+  $("predQ").innerHTML=`<b>${PRED[k][0]}</b>`; if(predC) predC.redraw(); }
+$("predOpts").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||pd.shown) return; pd.sel=+b.dataset.a; b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b)); });
+$("predCheck").addEventListener("click",()=>{
+  if(pd.sel==null){ $("predFb").innerHTML=`<div class="fb no">Pick an answer first.</div>`; return; }
+  const [,ans,why]=PRED[pd.k], ok=pd.sel===ans; pd.streak = ok? pd.streak+1 : 0; pd.shown=true; predC.redraw();
+  $("predFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b style="color:var(--${ok?"good":"bad"})">${ok?"Correct!":"Not quite."}</b> ${why}${ok?` Streak: ${pd.streak} 🔥`:""}</div>`;
+});
+$("predNext").addEventListener("click",pdNew);
+
+// Long questions
+const LONGQ = [
+  { title:"Flat shapes", intro:"Give answers correct to two decimal places where needed.",
+    parts:[["a","A triangle has sides 8 cm and 11 cm with an included angle of 40°. Find its area.",6,"½ × 8 × 11 × sin 40° (3) = 44 × 0.6428 = 28.28 cm² (3)."],
+      ["b","A sector has radius 6 cm and angle 75°. Find its arc length and its area.",8,"Arc = (75/360) × 2π × 6 = 7.85 cm (4); area = (75/360) × π × 36 = 23.56 cm² (4)."],
+      ["c","A trapezium has parallel sides 9 cm and 15 cm, 6 cm apart. Find its area.",4,"½(9 + 15) × 6 = 72 cm² (4)."]] },
+  { title:"Solids", intro:"",
+    parts:[["a","A cylinder has radius 5 cm and height 12 cm. Find its volume and curved surface area, in terms of π.",6,"V = π × 25 × 12 = 300π cm³ (3); curved = 2π × 5 × 12 = 120π cm² (3)."],
+      ["b","A cone has radius 6 cm and height 8 cm. Find its slant height, volume and curved surface area.",9,"l = √(36 + 64) = 10 cm (3); V = ⅓π × 36 × 8 = 96π cm³ (3); curved = π × 6 × 10 = 60π cm² (3)."],
+      ["c","A solid sphere of radius 6 cm is melted and recast as a cylinder of radius 4 cm. Find the height of the cylinder.",8,"Sphere V = 4⁄3π × 216 = 288π (3); π × 16 × h = 288π (3); h = 18 cm (2)."],
+      ["d","Find the length of the diagonal of a 12 cm × 4 cm × 3 cm box.",4,"√(144 + 16 + 9) = √169 = 13 cm (4)."]] },
+  { title:"Trapezoidal rule", intro:"",
+    parts:[["a","Offsets to a curved boundary, 10 m apart, are 0, 12, 18, 20, 16, 10 and 0 m. Estimate the area.",8,"h = 10 (2); 10/2 × [0 + 0 + 2(12 + 18 + 20 + 16 + 10)] (4) = 5 × 152 = 760 m² (2)."],
+      ["b","Use the trapezoidal rule with 4 strips to estimate the area under y = x² from x = 0 to x = 4.",8,"h = 1; ordinates 0, 1, 4, 9, 16 (3); ½[0 + 16 + 2(1 + 4 + 9)] (3) = 22 (2)."],
+      ["c","The true area in (b) is 21⅓. Find the percentage error.",6,"Error = 22 − 21⅓ = ⅔ (2); (⅔ ÷ 21⅓) × 100 (2) = 3.125% (2)."],
+      ["d","Offsets 10 m apart are 20, x, 26, 2x and 14 m. The estimated area is 970 m². Find x.",8,"5[20 + 14 + 2(x + 26 + 2x)] = 970 (3); 5(86 + 6x) = 970 (2); 430 + 30x = 970, x = 18 m (3)."]] },
+];
+@@INC $("longqs").innerHTML ||| const RAG@@const RAG = ["Area of a triangle using ½ab sin C","Arc length and area of a sector","Area of trapezia and composite shapes","Volume and surface area of cuboids","Volume of prisms","Cylinders: volume and surface area","Cones: slant height, volume, surface area","Spheres and hemispheres","Melting and recasting","Trapezoidal rule","Percentage error"];
+@@INC const ragState ||| const SKILLS@@const SKILLS = [["Quote the formula","Write the formula from the tables before substituting.","Round solids lab"],["Check units","Same units throughout; cm² for area, cm³ for volume.","Boxes and prisms lab"],["Keep π","Leave answers in terms of π when asked.","Round solids lab"],["Count the strips","n strips need n + 1 ordinates.","Strips under a curve lab"],["Label the diagram","Mark r, h, l and θ on a sketch before calculating.","Flat shapes lab"]];
+@@INC const skState ||| /* ================= LAB STATE@@/* ================= LAB STATE + WIRING ================= */
+function modeLab(prefix, state, defs, upd, hideId){ $(prefix+"Mode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; state.mode=b.dataset.m; pressGroup([...$(prefix+"Mode").querySelectorAll("button")],b);
+    defs[state.mode].forEach((d,i)=>{ const ctl=$(prefix+"S"+(i+1)).closest(".ctl"); ctl.hidden=!d; if(!d) return; const [l,mi,ma,st,v]=d; $(prefix+"L"+(i+1)).textContent=l; Object.assign($(prefix+"S"+(i+1)),{min:mi,max:ma,step:st,value:v}); state["s"+(i+1)]=v; }); upd(); });
+  [1,2,3].forEach(i=>$(prefix+"S"+i).addEventListener("input",e=>{ state["s"+i]=+e.target.value; upd(); })); }
+// 2D shapes
+const sh = {mode:"tri",s1:8,s2:11,s3:40};
+const SHM = {tri:[["Side a (cm)",2,20,1,8],["Side b (cm)",2,20,1,11],["Angle C (°)",10,170,1,40]], sec:[["Radius r (cm)",1,15,1,6],["Angle θ (°)",10,360,5,75],null], trap:[["Bottom a (cm)",2,20,1,15],["Top b (cm)",1,20,1,9],["Height h (cm)",1,15,1,6]]};
+function shUpd(){ [1,2,3].forEach(i=>$("shS"+i+"o").textContent=sh["s"+i]); const K=shapeCalc(sh); let rows;
+  if(sh.mode==="tri") rows=[["Area = ½ab sin C",`½ × ${sh.s1} × ${sh.s2} × sin ${sh.s3}° = ${dn(K.area)} cm²`],["Third side (cosine rule)",`${dn(K.c)} cm`],["Perimeter",`${dn(K.perim)} cm`]];
+  else if(sh.mode==="sec") rows=[["Fraction of the circle",`${sh.s2}/360 = ${dn(sh.s2/360,3)}`],["Arc = (θ/360)2πr",`${dn(K.arc)} cm`],["Area = (θ/360)πr²",`${dn(K.area)} cm² = ${dn(sh.s1*sh.s1*sh.s2/360,3)}π`],["Perimeter",`${dn(K.perim)} cm`]];
+  else rows=[["Area = ½(a + b)h",`½(${sh.s1} + ${sh.s2}) × ${sh.s3} = ${dn(K.area)} cm²`],["Each slanted side",`${dn(K.leg)} cm`],["Perimeter",`${dn(K.perim)} cm`]];
+  setReadout($("shOut"),rows); if(shC) shC.redraw(); }
+modeLab("sh",sh,SHM,shUpd);
+// Prisms
+const pb = {mode:"cub",s1:12,s2:4,s3:3};
+const PBM = {cub:[["Length l (cm)",1,20,1,12],["Width w (cm)",1,20,1,4],["Height h (cm)",1,20,1,3]], tri:[["Base b (cm)",1,20,1,6],["Height h (cm)",1,20,1,8],["Length (cm)",1,25,1,15]]};
+function pbUpd(){ [1,2,3].forEach(i=>$("pbS"+i+"o").textContent=pb["s"+i]); const K=boxCalc(pb), {s1,s2,s3}=pb; let rows;
+  if(pb.mode==="cub") rows=[["Volume = lwh",`${s1} × ${s2} × ${s3} = ${K.V} cm³ = ${dn(K.V/1000,3)} L`],["Surface area = 2(lw + lh + wh)",`2(${s1*s2} + ${s1*s3} + ${s2*s3}) = ${K.SA} cm²`],["Diagonal √(l² + w² + h²)",`√${s1*s1+s2*s2+s3*s3} = ${dn(K.diag)} cm`]];
+  else rows=[["Cross-section ½bh",`½ × ${s1} × ${s2} = ${dn(K.cs)} cm²`],["Volume = cross-section × length",`${dn(K.cs)} × ${s3} = ${dn(K.V)} cm³`],["Sloping side",`√(${s1*s1} + ${s2*s2}) = ${dn(K.hyp)} cm`],["Surface area",`2 × ${dn(K.cs)} + ${s3}(${s1} + ${s2} + ${dn(K.hyp)}) = ${dn(K.SA)} cm²`]];
+  setReadout($("pbOut"),rows); if(pbC) pbC.redraw(); }
+modeLab("pb",pb,PBM,pbUpd);
+// Round solids
+const rd = {mode:"cyl",r:5,h:12};
+function rdUpd(){ $("rdRo").textContent=rd.r; $("rdHo").textContent=rd.h; $("rdHctl").hidden = rd.mode==="sph"||rd.mode==="hemi"; const K=roundCalc(rd), r=rd.r, h=rd.h; let rows;
+  if(rd.mode==="cyl") rows=[["Volume πr²h",`${piT(K.Vk)} = ${dn(K.V)} cm³`],["Curved 2πrh",`${piT(2*r*h)} = ${dn(K.CSA)} cm²`],["Total 2πrh + 2πr²",`${piT(2*r*h+2*r*r)} = ${dn(K.TSA)} cm²`]];
+  else if(rd.mode==="cone") rows=[["Slant l = √(r² + h²)",`√${r*r+h*h} = ${dn(K.l)} cm`],["Volume ⅓πr²h",`${piT(K.Vk)} = ${dn(K.V)} cm³`],["Curved πrl",`${dn(K.CSA)} cm²`],["Total πrl + πr²",`${dn(K.TSA)} cm²`]];
+  else if(rd.mode==="sph") rows=[["Volume 4⁄3πr³",`${piT(K.Vk)} = ${dn(K.V)} cm³`],["Surface 4πr²",`${piT(4*r*r)} = ${dn(K.CSA)} cm²`]];
+  else rows=[["Volume ⅔πr³",`${piT(K.Vk)} = ${dn(K.V)} cm³`],["Curved 2πr²",`${piT(2*r*r)} = ${dn(K.CSA)} cm²`],["Total 3πr²",`${piT(3*r*r)} = ${dn(K.TSA)} cm²`]];
+  rows.push(["Capacity",`${dn(K.V/1000,3)} litres`]); setReadout($("rdOut"),rows); if(rdC) rdC.redraw(); }
+$("rdMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; rd.mode=b.dataset.m; pressGroup([...$("rdMode").querySelectorAll("button")],b); rdUpd(); });
+[["rdR","r"],["rdH","h"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{ rd[k]=+e.target.value; rdUpd(); }));
+// Trapezoidal rule
+const tp = {fn:1,n:4};
+$("tpFn").innerHTML = TFN.map((f,i)=>`<button data-i="${i}" aria-pressed="${i===1}">${f.name}</button>`).join("");
+$("tpFn").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; tp.fn=+b.dataset.i; pressGroup([...$("tpFn").querySelectorAll("button")],b); tpUpd(); });
+function tpUpd(){ $("tpNo").textContent=tp.n; const f=TFN[tp.fn].f, h=8/tp.n, ys=Array.from({length:tp.n+1},(_,i)=>f(i*h)), est=trapRule(ys,h), tru=simpson(f,0,8), err=est-tru;
+  setReadout($("tpOut"),[["Strip width h",`8 ÷ ${tp.n} = ${dn(h,3)}`],["Ordinates",tp.n<=8? ys.map(y=>dn(y)).join(", ") : `${tp.n+1} of them`],["Estimate",`${dn(h,3)}/2 × [${dn(ys[0])} + ${dn(ys[tp.n])} + 2 × ${dn(ys.slice(1,-1).reduce((a,b)=>a+b,0))}] = ${dn(est,3)}`],["True area",dn(tru,3)],["Error",`${err>=0?"+":"−"}${dn(Math.abs(err),3)} (${dn(Math.abs(err)/tru*100)}%), ${Math.abs(err)<5e-4?"exact":err>0?"overestimate":"underestimate"}`]]); if(tpC) tpC.redraw(); }
+$("tpN").addEventListener("input",e=>{ tp.n=+e.target.value; tpUpd(); });
+
+/* ================= CREATE CANVASES ================= */
+let shC=null, pbC=null, rdC=null, tpC=null;
+const hero = makeCanvas($("heroCanvas"), 0.75, 240, s => { const n=reduce?6:1+Math.floor(heroT*0.6)%12; drawTrap(s.ctx,s.w,s.h,{fn:2,n,compact:true}); }, 440);
+shC = makeCanvas($("shC"), 0.5, 260, s => drawShape(s.ctx,s.w,s.h,sh), 440);
+pbC = makeCanvas($("pbC"), 0.5, 260, s => drawBox(s.ctx,s.w,s.h,pb), 440);
+rdC = makeCanvas($("rdC"), 0.5, 260, s => drawRound(s.ctx,s.w,s.h,rd), 440);
+tpC = makeCanvas($("tpC"), 0.5, 260, s => drawTrap(s.ctx,s.w,s.h,tp), 440);
+predC = makeCanvas($("predC"), 0.42, 160, s => { bg(s.ctx,s.w,s.h,C["surface-2"]); const cw=(s.w-32)/2;
+  [["✓","True",1],["✗","False",0]].forEach(([sym,l,v],i)=>{ const x=16+i*cw, hit=pd.shown&&PRED[pd.k][1]===v; rr(s.ctx,x+4,16,cw-8,s.h-32,14); s.ctx.fillStyle=hit?C.terra:C.surface; s.ctx.fill(); s.ctx.strokeStyle=C.line; s.ctx.stroke();
+    text(s.ctx,sym,x+cw/2,s.h/2-2,hit?C["on-accent"]||"#fff":C.ink,F(s.w<380?18:24,800),"center"); text(s.ctx,l,x+cw/2,s.h/2+22,hit?C["on-accent"]||"#fff":C.muted,F(12),"center"); }); }, 240);
+pdNew();
+const MINI = {
+  shape:(s,o)=>drawShape(s.ctx,s.w,s.h,{...o,compact:true}),
+  box:(s,o)=>drawBox(s.ctx,s.w,s.h,{...o,compact:true}),
+  round:(s,o)=>drawRound(s.ctx,s.w,s.h,{...o,compact:true}),
+  trap:(s,o)=>drawTrap(s.ctx,s.w,s.h,{...o,compact:true}),
+};
+document.querySelectorAll("canvas[data-learn]").forEach(el=>{ const [kind,o]=LEARN[el.dataset.learn].vis[+el.dataset.k]; makeCanvas(el, 0.62, 150, s=>MINI[kind](s,o), 380); });
+const INFO = { n1:["round",{mode:"cone",r:3,h:6}], n2:["round",{mode:"sph",r:3,h:6}], n3:["round",{mode:"cyl",r:3,h:6}] };
+document.querySelectorAll("canvas[data-mini]").forEach(el=>{ const [k,o]=INFO[el.dataset.mini]; makeCanvas(el,0.7,160,s=>MINI[k](s,{...o,bgc:C["surface-2"]})); });
+shUpd(); pbUpd(); rdUpd(); tpUpd();
+
+@@INC /* ================= LOOP / THEME / START ||| </html>@@
